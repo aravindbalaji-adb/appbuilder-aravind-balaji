@@ -15,3 +15,33 @@ application:
             annotations:
               require-adobe-auth: true
               final: true
+          register:
+            function: actions/users/register/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
+              CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET
+              SCOPES: $IMS_OAUTH_S2S_SCOPES
+              DB_REGION: $DB_REGION
+              ALLOWED_ORIGINS: $ALLOWED_ORIGINS
+            annotations:
+              require-adobe-auth: false
+              final: true
+          login:
+            function: actions/users/login/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              JWT_SECRET: $JWT_SECRET
+              JWT_EXPIRES_IN: $JWT_EXPIRES_IN
+              CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
+              CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET
+              SCOPES: $IMS_OAUTH_S2S_SCOPES
+              DB_REGION: $DB_REGION
+              ALLOWED_ORIGINS: $ALLOWED_ORIGINS
+            annotations:
+              require-adobe-auth: false
+              final: true

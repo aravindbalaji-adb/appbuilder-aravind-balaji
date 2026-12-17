@@ -4,6 +4,9 @@
   "private": true,
   "dependencies": {
     "@adobe/aio-sdk": "^6",
+    "@adobe/aio-lib-db": "^1.0.0",
+    "crypto-js": "^4.2.0",
+    "jsonwebtoken": "^9.0.2",
     "node-fetch": "^2.6.0",
     "core-js": "^3.6.4",
     "react": "^16.13.1",
@@ -33,6 +36,6 @@
     "lint:fix": "npm run lint -- --fix"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }
