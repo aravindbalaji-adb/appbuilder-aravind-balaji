@@ -49,3 +49,13 @@ application:
             annotations:
               require-adobe-auth: false
               final: true
+          profile:
+            function: actions/users/profile/index.js
+            web: "yes"
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              JWT_SECRET: $JWT_SECRET
+            annotations:
+              require-adobe-auth: false
+              final: true
