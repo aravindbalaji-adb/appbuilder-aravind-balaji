@@ -1,7 +1,7 @@
 'use strict'
-
+const { errorResponse, successResponse } = require('./utils')
 // Allows only origins listed in ALLOWED_ORIGINS (comma-separated). No wildcard fallback.
-function corsHeaders (params) {
+function corsHeaders(params) {
   const headers = {
     'Content-Type': 'application/json',
     'Cache-Control': 'no-store',
@@ -15,16 +15,17 @@ function corsHeaders (params) {
   return headers
 }
 
-function response (params, statusCode, body) {
-  return { statusCode, headers: corsHeaders(params), body }
-}
 
 // Returns an early response for OPTIONS/non-POST, otherwise null.
-function guardMethod (params) {
+function guardMethod(params) {
   const method = String(params.__ow_method || 'post').toLowerCase()
-  if (method === 'options') return response(params, 204, '')
-  if (method !== 'post') return response(params, 405, { error: 'Method not allowed' })
+  if (method === 'options') {
+    return successResponse(204, '')
+  }
+  if (method !== 'post') {
+    return errorResponse(405, 'Method not allowed', logger)
+  }
   return null
 }
 
-module.exports = { response, guardMethod }
+module.exports = { guardMethod, corsHeaders }

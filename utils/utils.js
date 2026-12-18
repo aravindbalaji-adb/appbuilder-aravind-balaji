@@ -123,26 +123,38 @@ function getBearerToken (params) {
  *        e.g. 'missing xyz parameter'
  * @param {*} [logger] an optional logger instance object with an `info` method
  *        e.g. `new require('@adobe/aio-sdk').Core.Logger('name')`
+ * @param {object} [options] optional headers and additional body fields.
  *
  * @returns {object} the error object, ready to be returned from the action main's function.
  *
  */
-function errorResponse (statusCode, message, logger) {
+function errorResponse (statusCode, message, logger, options = {}) {
   if (logger && typeof logger.info === 'function') {
     logger.info(`${statusCode}: ${message}`)
   }
   return {
     error: {
       statusCode,
+      ...(options.headers ? { headers: options.headers } : {}),
       body: {
+        ...options.body,
         error: message
       }
     }
   }
 }
 
+function successResponse (statusCode, body, headers) {
+  return {
+    statusCode,
+    ...(headers ? { headers } : {}),
+    body
+  }
+}
+
 module.exports = {
   errorResponse,
+  successResponse,
   getBearerToken,
   stringParameters,
   checkMissingRequestInputs

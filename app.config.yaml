@@ -21,6 +21,7 @@ application:
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
+              ENCRYPTION_KEY: $ENCRYPTION_KEY
               CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
               CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET
               SCOPES: $IMS_OAUTH_S2S_SCOPES
@@ -36,6 +37,7 @@ application:
             inputs:
               LOG_LEVEL: debug
               JWT_SECRET: $JWT_SECRET
+              ENCRYPTION_KEY: $ENCRYPTION_KEY
               JWT_EXPIRES_IN: $JWT_EXPIRES_IN
               CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
               CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET

@@ -1,12 +1,12 @@
 'use strict'
 
 // Document shape stored in the "users" collection.
-// password is never a string: it holds { algorithm, iterations, salt, hash }.
-// min/max are string lengths. The password max also bounds PBKDF2 input size (DoS guard).
+// password is stored as a single hash string (scrypt$cost$salt$hash), never plain text.
+// min/max are string lengths. The password max also bounds hashing input size (DoS guard).
 const userSchema = {
   username: { type: 'string', required: true, min: 3, max: 50 },
   email: { type: 'string', required: true, unique: true, min: 5, max: 254 },
-  password: { type: 'object', required: true, min: 8, max: 128 }
+  password: { type: 'string', required: true, min: 8, max: 128 }
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

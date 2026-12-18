@@ -12,6 +12,20 @@ test('interface', () => {
 })
 
 describe('errorResponse', () => {
+  test('preserves headers and error details', () => {
+    const headers = { 'Access-Control-Allow-Origin': 'https://example.com' }
+    expect(utils.errorResponse(400, 'Validation failed', undefined, {
+      headers,
+      body: { details: ['email is required'] }
+    })).toEqual({
+      error: {
+        statusCode: 400,
+        headers,
+        body: { error: 'Validation failed', details: ['email is required'] }
+      }
+    })
+  })
+
   test('(400, errorMessage)', () => {
     const res = utils.errorResponse(400, 'errorMessage')
     expect(res).toEqual({
@@ -34,6 +48,20 @@ describe('errorResponse', () => {
         body: { error: 'errorMessage' }
       }
     })
+  })
+})
+
+describe('successResponse', () => {
+  test('returns a successful action response', () => {
+    expect(utils.successResponse(201, { message: 'Created' })).toEqual({
+      statusCode: 201,
+      body: { message: 'Created' }
+    })
+  })
+
+  test('preserves headers and empty preflight bodies', () => {
+    const headers = { 'Access-Control-Allow-Origin': 'https://example.com' }
+    expect(utils.successResponse(204, '', headers)).toEqual({ statusCode: 204, headers, body: '' })
   })
 })
 

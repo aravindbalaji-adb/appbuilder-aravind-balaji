@@ -20,6 +20,13 @@ For more information on the difference between `aio app run` and `aio app dev`, 
 - Run `aio app test` to run unit tests for ui and actions
 - Run `aio app test --e2e` to run e2e tests
 
+## Registration Responses
+
+Registration uses `successResponse` and `errorResponse` from `actions/utils.js`.
+Success returns `{ statusCode, headers, body }`; errors return
+`{ error: { statusCode, headers, body } }`. CORS headers and validation details
+are preserved. Internal error causes are included only when `LOG_LEVEL` is `debug`.
+
 ## Deploy & Cleanup
 
 - `aio app deploy` to build and deploy all actions on Runtime and static files to CDN
@@ -78,3 +85,12 @@ and make sure you have the below config added
     }
   } 
 ```
+
+
+db commands
+aio app add db  -  create db
+aio app db status - Show database status
+aio app db ping - Check database connection
+aio app db col list - List all collections
+aio app db col create users - Create a collection
+aio app db document find users "{}" - View documents in the users collection
