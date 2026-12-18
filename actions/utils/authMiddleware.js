@@ -12,6 +12,12 @@ function authMiddleware(handler) {
             params.__ow_headers?.Authorization
 
         const headers = corsHeaders(params)
+        if (params.__ow_method?.toUpperCase() === 'OPTIONS') {
+            return {
+                statusCode: 204,
+                headers
+            }
+        }
         const logger = Core.Logger('auth-middleware', {
             level: params.LOG_LEVEL || 'info'
         })
