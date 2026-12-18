@@ -18,7 +18,13 @@ async function main(params) {
 
 
   const headers = corsHeaders(params)
-
+  // Handle CORS preflight
+  if (params.__ow_method?.toUpperCase() === 'OPTIONS') {
+    return {
+      statusCode: 204,
+      headers
+    }
+  }
   const validationError = validateRequest(
     'register',
     params,

@@ -3,6 +3,7 @@
 const { Core } = require('@adobe/aio-sdk')
 const { verifyToken } = require('./jwt')
 const { errorResponse } = require('./utils')
+const { corsHeaders } = require('./http')
 
 function authMiddleware(handler) {
     return async function (params) {
@@ -10,12 +11,13 @@ function authMiddleware(handler) {
             params.__ow_headers?.authorization ||
             params.__ow_headers?.Authorization
 
+        const headers = corsHeaders(params)
         const logger = Core.Logger('auth-middleware', {
             level: params.LOG_LEVEL || 'info'
         })
 
         if (!authorization || !/^Bearer\s+\S+$/i.test(authorization)) {
-            return errorResponse(401, 'Authorization token required', logger)
+            return errorResponse(401, 'Authorization token required', logger, { headers })
         }
 
         const token = authorization.replace(/^Bearer\s+/i, '').trim()
@@ -37,10 +39,10 @@ function authMiddleware(handler) {
                 error.name === 'JsonWebTokenError' ||
                 error.name === 'NotBeforeError'
             ) {
-                return errorResponse(401, 'Invalid or expired token', logger)
+                return errorResponse(401, 'Invalid or expired token', logger, { headers })
             }
 
-            return errorResponse(500, 'Internal server error', logger)
+            return errorResponse(500, 'Internal server error', logger, { headers })
         }
     }
 }

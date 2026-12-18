@@ -1,25 +1,23 @@
 'use strict'
 
-function corsHeaders(params) {
-  const headers = {
-    'Content-Type': 'application/json',
-    'Cache-Control': 'no-store',
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    Vary: 'Origin'
-  }
+function corsHeaders(params = {}) {
+  const origin = params.__ow_headers?.origin
 
-  const origin = params.__ow_headers && params.__ow_headers.origin
-  const allowed = String(params.ALLOWED_ORIGINS || '')
+  const allowedOrigins = String(params.ALLOWED_ORIGINS || '')
     .split(',')
-    .map(o => o.trim())
+    .map(value => value.trim())
     .filter(Boolean)
 
-  if (origin && allowed.includes(origin)) {
-    headers['Access-Control-Allow-Origin'] = origin
+  return {
+    'Content-Type': 'application/json',
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': allowedOrigins.includes(origin)
+      ? origin
+      : 'null',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Ow-Extra-Logging', 'Access-Control-Max-Age': '86400',
+    Vary: 'Origin'
   }
-
-  return headers
 }
 
 module.exports = { corsHeaders }

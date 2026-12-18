@@ -47,7 +47,7 @@ async function main(params) {
     }
 
     if (!valid) {
-      return errorResponse(401, 'Invalid email or password', logger)
+      return errorResponse(401, 'Invalid email or password', logger, { headers })
     }
 
     // Generate JWT token
@@ -59,12 +59,13 @@ async function main(params) {
     return successResponse(200, {
       message: 'Login successful',
       token
-    })
+    }, headers)
 
   } catch (error) {
     logger.error(`login failed: ${error.message}`)
 
     return errorResponse(500, 'Internal server error', logger, {
+      headers,
       body: params.LOG_LEVEL === 'debug'
         ? { cause: error.message }
         : {}
