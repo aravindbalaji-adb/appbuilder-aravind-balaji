@@ -2,7 +2,7 @@
 * <license header>
 */
 
-const utils = require('./../actions/utils.js')
+const utils = require('./../actions/utils/utils.js')
 
 test('interface', () => {
   expect(typeof utils.errorResponse).toBe('function')

@@ -8,7 +8,7 @@ application:
         actions:
           generic:
             function: actions/generic/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
@@ -17,13 +17,14 @@ application:
               final: true
           register:
             function: actions/users/register/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
               ENCRYPTION_KEY: $ENCRYPTION_KEY
               CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
               CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET
+              ORG_ID: $IMS_OAUTH_S2S_ORG_ID
               SCOPES: $IMS_OAUTH_S2S_SCOPES
               DB_REGION: $DB_REGION
               ALLOWED_ORIGINS: $ALLOWED_ORIGINS
@@ -32,7 +33,7 @@ application:
               final: true
           login:
             function: actions/users/login/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
@@ -41,6 +42,7 @@ application:
               JWT_EXPIRES_IN: $JWT_EXPIRES_IN
               CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
               CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET
+              ORG_ID: $IMS_OAUTH_S2S_ORG_ID
               SCOPES: $IMS_OAUTH_S2S_SCOPES
               DB_REGION: $DB_REGION
               ALLOWED_ORIGINS: $ALLOWED_ORIGINS

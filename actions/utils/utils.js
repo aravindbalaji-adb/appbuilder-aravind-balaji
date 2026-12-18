@@ -152,10 +152,35 @@ function successResponse(statusCode, body, headers) {
   }
 }
 
+
+
+function isNotFoundError (error) {
+  return Boolean(error) && (error.httpStatusCode === 404 || /not found/i.test(String(error.message)))
+}
+
+// The DB library throws on "no match"; normalize that to null.
+async function findUserByEmail (users, email) {
+  try {
+    return (await users.findOne({ email })) || null
+  } catch (error) {
+    if (isNotFoundError(error)) return null
+    throw error
+  }
+}
+
+function isDuplicateKeyError (error) {
+  const text = `${error && error.message}`.toLowerCase()
+  return Boolean(error) && (error.code === 11000 || error.httpStatusCode === 409 || text.includes('duplicate') || text.includes('e11000'))
+}
+
 module.exports = {
   errorResponse,
   successResponse,
   getBearerToken,
   stringParameters,
-  checkMissingRequestInputs
+  checkMissingRequestInputs,
+  isNotFoundError,
+  findUserByEmail,
+  isDuplicateKeyError
 }
+

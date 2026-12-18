@@ -16,7 +16,7 @@
 
 const fetch = require('node-fetch')
 const { Core } = require('@adobe/aio-sdk')
-const { errorResponse, getBearerToken, stringParameters, checkMissingRequestInputs } = require('../../utils/utils')
+const { errorResponse, getBearerToken, stringParameters, checkMissingRequestInputs } = require('../utils/utils')
 
 // main function that will be executed by Adobe I/O Runtime
 async function main (params) {
