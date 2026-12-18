@@ -16,7 +16,7 @@
  *
  */
 
-async function actionWebInvoke (actionUrl, headers = {}, params = {}, options = { method: 'POST' }) {
+async function actionWebInvoke(actionUrl, headers = {}, params = {}, options = { method: 'POST' }) {
   const actionHeaders = {
     'Content-Type': 'application/json',
     ...headers
@@ -43,15 +43,33 @@ async function actionWebInvoke (actionUrl, headers = {}, params = {}, options = 
 
   let content = await response.text()
 
+  // if (!response.ok) {
+  //   throw new Error(`failed request to '${actionUrl}' with status: ${response.status} and message: ${content}`)
+  // }
   if (!response.ok) {
-    throw new Error(`failed request to '${actionUrl}' with status: ${response.status} and message: ${content}`)
+    return {
+      error: {
+        statusCode: response.status,
+        body: {
+          ...(typeof content === 'object' && content !== null
+            ? content
+            : { error: String(content) })
+        }
+      }
+    }
   }
   try {
     content = JSON.parse(content)
+    console.log("content: ", content);
   } catch (e) {
     // response is not json
   }
-  return content
+  return {
+    statusCode: response.status,
+    body: content
+  }
+
+
 }
 
 export default actionWebInvoke
