@@ -25,7 +25,7 @@ async function main(params) {
 
     let valid
     if (user) {
-      valid = verifyPassword(params.password, params.ENCRYPTION_KEY)
+      valid = verifyPassword(params.password ,user.password , params.ENCRYPTION_KEY)
     }
 
     if (!valid) return errorResponse(401, 'Invalid email or password', params)
@@ -35,7 +35,6 @@ async function main(params) {
     return successResponse(200, {
       message: 'Login successful',
       token,
-      user: toPublicUser(user)
     })
   } catch (error) {
     logger.error(`login failed: ${error.message}`)

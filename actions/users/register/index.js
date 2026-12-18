@@ -31,7 +31,7 @@ async function main (params) {
     const doc = buildUserDocument({
       username: params.username,
       email,
-      passwordRecord: hashPassword(params.password, params.ENCRYPTION_KEY)
+      passwordRecord: hashPassword(params.password , params.ENCRYPTION_KEY)
     })
     const result = await connection.users.insertOne(doc)
     doc._id = result.insertedId

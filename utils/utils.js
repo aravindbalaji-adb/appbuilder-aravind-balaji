@@ -14,7 +14,7 @@
  * @returns {string}
  *
  */
-function stringParameters (params) {
+function stringParameters(params) {
   // shallow copy to not override first level references
   const paramsShallowCopy = { ...params }
   // hide credentials from the include-ims-credentials annotation without
@@ -48,7 +48,7 @@ function stringParameters (params) {
  * @returns {array}
  * @private
  */
-function getMissingKeys (obj, required) {
+function getMissingKeys(obj, required) {
   return required.filter(r => {
     const splits = r.split('.')
     const last = splits[splits.length - 1]
@@ -71,7 +71,7 @@ function getMissingKeys (obj, required) {
  * @returns {string} if the return value is not null, then it holds an error message describing the missing inputs.
  *
  */
-function checkMissingRequestInputs (params, requiredParams = [], requiredHeaders = []) {
+function checkMissingRequestInputs(params, requiredParams = [], requiredHeaders = []) {
   let errorMessage = null
 
   // input headers are always lowercase
@@ -105,10 +105,10 @@ function checkMissingRequestInputs (params, requiredParams = [], requiredHeaders
  * @returns {string|undefined} the token string or undefined if not set in request headers.
  *
  */
-function getBearerToken (params) {
+function getBearerToken(params) {
   if (params.__ow_headers &&
-      params.__ow_headers.authorization &&
-      params.__ow_headers.authorization.startsWith('Bearer ')) {
+    params.__ow_headers.authorization &&
+    params.__ow_headers.authorization.startsWith('Bearer ')) {
     return params.__ow_headers.authorization.substring('Bearer '.length)
   }
   return undefined
@@ -128,7 +128,7 @@ function getBearerToken (params) {
  * @returns {object} the error object, ready to be returned from the action main's function.
  *
  */
-function errorResponse (statusCode, message, logger, options = {}) {
+function errorResponse(statusCode, message, logger, options = {}) {
   if (logger && typeof logger.info === 'function') {
     logger.info(`${statusCode}: ${message}`)
   }
@@ -144,11 +144,11 @@ function errorResponse (statusCode, message, logger, options = {}) {
   }
 }
 
-function successResponse (statusCode, body, headers) {
+function successResponse(statusCode, body, headers) {
   return {
     statusCode,
     ...(headers ? { headers } : {}),
-    body
+    ...(body !== undefined ? { body } : {})
   }
 }
 

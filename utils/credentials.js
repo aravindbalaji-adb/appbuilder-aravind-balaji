@@ -2,15 +2,15 @@
 
 const { encrypt, decrypt } = require('./cryptoUtils')
 
-function hashPassword (password) {
-  return encrypt(password)
+function hashPassword (password ,encryptionKey) {
+  return encrypt(password ,encryptionKey)
 }
 
-function verifyPassword (password, stored) {
+function verifyPassword (password, stored ,encryptionKey) {
   if (typeof stored !== 'string') return false
 
   try {
-    return decrypt(password, stored)
+    return decrypt(password, stored ,encryptionKey)
   } catch (e) {
     return false
   }
