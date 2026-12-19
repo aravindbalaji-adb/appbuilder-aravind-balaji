@@ -4,7 +4,7 @@ const { Core } = require('@adobe/aio-sdk')
 const { corsHeaders } = require('../../utils/http')
 const connectDB = require('../../utils/config')
 const { hashPassword } = require('../../utils/credentials')
-const { validateRegistration, normalizeEmail } = require('../../../schemas/userSchema')
+const { normalizeEmail } = require('../../utils/validators/userValidator')
 const { errorResponse, successResponse, isDuplicateKeyError } = require('../../utils/utils')
 
 const {
@@ -13,18 +13,12 @@ const {
 } = require('../../utils/db')
 const { validateRequest } = require('../../utils/validation')
 
-async function main(params) {
+async function register(params) {
   const logger = Core.Logger('users-register', { level: params.LOG_LEVEL || 'info' })
 
 
   const headers = corsHeaders(params)
   // Handle CORS preflight
-  if (params.__ow_method?.toUpperCase() === 'OPTIONS') {
-    return {
-      statusCode: 204,
-      headers
-    }
-  }
   const validationError = validateRequest(
     'register',
     params,
@@ -59,7 +53,7 @@ async function main(params) {
     const user = {
       username: params.username.trim(),
       email,
-      passwordRecord: hashPassword(params.password, params.ENCRYPTION_KEY),
+      password: hashPassword(params.password, params.ENCRYPTION_KEY),
       createdAt: now,
       updatedAt: now
     }
@@ -104,4 +98,4 @@ async function main(params) {
   }
 }
 
-exports.main = main
+exports.main = register

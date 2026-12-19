@@ -14,8 +14,8 @@ function corsHeaders(params = {}) {
     'Access-Control-Allow-Origin': allowedOrigins.includes(origin)
       ? origin
       : 'null',
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Ow-Extra-Logging', 'Access-Control-Max-Age': '86400',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     Vary: 'Origin'
   }
 }

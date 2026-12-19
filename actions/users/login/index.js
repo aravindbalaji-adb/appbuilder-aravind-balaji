@@ -4,13 +4,13 @@ const { Core } = require('@adobe/aio-sdk')
 const connectDB = require('../../utils/config')
 const { verifyPassword } = require('../../utils/credentials')
 const { generateToken } = require('../../utils/jwt')
-const { validateLogin, normalizeEmail } = require('../../../schemas/userSchema')
+const { normalizeEmail } = require('../../utils/validators/userValidator')
 const { errorResponse, successResponse } = require('../../utils/utils')
 const { getDocumentFromCollection } = require('../../utils/db')
 const { validateRequest } = require('../../utils/validation')
 const { corsHeaders } = require('../../utils/http')
 
-async function main(params) {
+async function login(params) {
   const logger = Core.Logger('users-login', { level: params.LOG_LEVEL || 'info' })
   const headers = corsHeaders(params)
   const validationError = validateRequest(
@@ -41,7 +41,7 @@ async function main(params) {
     if (user) {
       valid = verifyPassword(
         params.password,
-        user.passwordRecord,
+        user.password,
         params.ENCRYPTION_KEY
       )
     }
@@ -80,4 +80,4 @@ async function main(params) {
   }
 }
 
-exports.main = main
+exports.main = login

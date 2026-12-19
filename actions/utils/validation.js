@@ -2,15 +2,18 @@
 
 const {
   validateRegistration,
-  validateLogin
-} = require('../../schemas/userSchema')
+  validateLogin,
+} = require('../utils/validators/userValidator')
+const { validateCategories } = require('../utils/validators/categoryValidator')
+
 
 const { errorResponse } = require('./utils')
 
 function validateRequest(type, params, logger, headers) {
   const validators = {
     register: validateRegistration,
-    login: validateLogin
+    login: validateLogin,
+    category: validateCategories
   }
 
   const validator = validators[type]
