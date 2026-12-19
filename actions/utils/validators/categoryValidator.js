@@ -1,3 +1,5 @@
+'use strict'
+
 function validateCategories(categories) {
     const errors = []
 
@@ -5,7 +7,7 @@ function validateCategories(categories) {
         return ['categories must be a non-empty array']
     }
 
-    const ids = new Set()
+    const categoryIds = new Set()
     const slugs = new Set()
 
     categories.forEach((category, index) => {
@@ -14,26 +16,35 @@ function validateCategories(categories) {
             return
         }
 
-        for (const field of ['id', 'name', 'slug']) {
+        for (const field of ['categoryId', 'name', 'slug']) {
             if (typeof category[field] !== 'string' || !category[field].trim()) {
                 errors.push(`categories[${index}].${field} is required`)
             }
         }
 
-        const id = category.id?.trim()
-        const slug = category.slug?.trim()
+        const categoryId = typeof category.categoryId === 'string'
+            ? category.categoryId.trim()
+            : ''
 
-        if (typeof id === 'string' && id) {
-            if (ids.has(id)) errors.push(`Duplicate category id: ${id}`)
-            ids.add(id)
+        const slug = typeof category.slug === 'string'
+            ? category.slug.trim()
+            : ''
+
+        if (categoryId) {
+            if (categoryIds.has(categoryId)) {
+                errors.push(`Duplicate categoryId: ${categoryId}`)
+            }
+            categoryIds.add(categoryId)
         }
 
-        if (typeof slug === 'string' && slug) {
-            if (slugs.has(slug)) errors.push(`Duplicate category slug: ${slug}`)
+        if (slug) {
+            if (slugs.has(slug)) {
+                errors.push(`Duplicate category slug: ${slug}`)
+            }
             slugs.add(slug)
         }
 
-        const order = category.sortOrder ?? category['sort-order']
+        const order = category.sortOrder
 
         if (
             order === undefined ||
