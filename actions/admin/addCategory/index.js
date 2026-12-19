@@ -1,7 +1,7 @@
 'use strict'
 
 const { Core } = require('@adobe/aio-sdk')
-const { connectDB } = require('../../utils/config')
+const connectDB  = require('../../utils/config')
 const { addDocumentsToCollection } = require('../../utils/db')
 const { successResponse, errorResponse } = require('../../utils/utils')
 const { validateRequest } = require('../../utils/validation')
@@ -9,7 +9,7 @@ const { corsHeaders } = require('../../utils/http')
 async function addCategory(params) {
   const logger = Core.Logger('category', { level: params.LOG_LEVEL || 'info' })
   const headers = corsHeaders(params)
- 
+
   try {
     const { categories } = params
 
@@ -19,9 +19,16 @@ async function addCategory(params) {
       logger,
       headers
     )
+    console.log("params.categories: ", params.categories);
+    logger.info(`Is Array: ${Array.isArray(params.categories)}`)
+    logger.info(`Category Count: ${params.categories?.length}`)
 
-    if (validationError) return validationError
+    // if (validationError) return validationError
 
+    if (validationError) {
+      logger.info(`Category validation result: ${JSON.stringify(validationError)}`)
+      return validationError
+    }
     const now = new Date().toISOString()
 
     const documents = categories.map(category => ({
@@ -49,7 +56,6 @@ async function addCategory(params) {
 
     return successResponse(201, {
       message: 'Categories inserted successfully',
-      insertedCount: result.insertedCount
     }, headers)
 
   } catch (error) {
@@ -59,4 +65,4 @@ async function addCategory(params) {
   }
 }
 
-exports.addCategory = addCategory
+exports.main = addCategory

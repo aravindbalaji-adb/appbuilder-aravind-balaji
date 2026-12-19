@@ -12,7 +12,7 @@ function generateToken (user, { secret, expiresIn = '1d' }) {
   return jwt.sign(
     { sub: String(user._id || user.id), email: user.email, username: user.username },
     getSecret(secret),
-    { algorithm: 'HS256', expiresIn: '1m'  }
+    { algorithm: 'HS256', expiresIn: expiresIn  }
   )
 }
 
