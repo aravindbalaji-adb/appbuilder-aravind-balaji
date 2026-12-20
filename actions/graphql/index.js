@@ -1,113 +1,147 @@
 'use strict'
 
 const { Core } = require('@adobe/aio-sdk')
-const { graphql } = require('graphql')
+const { ApolloServer } = require('@apollo/server')
 
-const schema = require('./schema')
+const { typeDefs, resolvers } = require('./schema')
 
-const productResolver = require('./resolvers/productResolver')
+const {
+  successResponse,
+  errorResponse
+} = require('../utils/utils')
 
-const { successResponse, errorResponse } = require('../utils/utils')
 const { corsHeaders } = require('../utils/http')
 
-// Main GraphQL Action
-async function main(params) {
-    const logger = Core.Logger('graphql', {
-        level: params.LOG_LEVEL || 'info'
+// Create Apollo Server
+const server = new ApolloServer({
+  typeDefs,
+  resolvers
+})
+
+// Start Apollo Server only once per runtime instance
+let serverStarted
+
+async function ensureServerStarted() {
+  if (!serverStarted) {
+    serverStarted = server.start().catch(error => {
+      serverStarted = null
+      throw error
     })
+  }
 
-    const headers = corsHeaders(params)
+  await serverStarted
+}
 
-    try {
-        const method = (params.__ow_method || 'POST').toUpperCase()
+// Main Adobe App Builder Action
+async function main(params) {
+  const logger = Core.Logger('graphql', {
+    level: params.LOG_LEVEL || 'info'
+  })
 
-        // Handle CORS preflight
-        if (method === 'OPTIONS') {
-            return {
-                statusCode: 204,
-                headers,
-                body: ''
-            }
-        }
+  const headers = corsHeaders(params)
 
-        // Allow GET and POST
-        if (!['GET', 'POST'].includes(method)) {
-            return errorResponse(
-                405,
-                'Method not allowed',
-                logger,
-                { headers }
-            )
-        }
+  try {
+    const method = (params.__ow_method || 'POST').toUpperCase()
 
-        let body = {}
-
-        // Parse request body
-        if (params.__ow_body) {
-            body = typeof params.__ow_body === 'string'
-                ? JSON.parse(params.__ow_body)
-                : params.__ow_body
-        }
-
-        // Extract GraphQL query
-        const query = params.query || body.query
-
-        const variables = params.variables || body.variables || {}
-
-        const operationName =
-            params.operationName || body.operationName
-
-        if (!query || typeof query !== 'string') {
-            return errorResponse(
-                400,
-                'GraphQL query is required',
-                logger,
-                { headers }
-            )
-        }
-
-        logger.info('Executing GraphQL request')
-
-        // Execute GraphQL
-        const result = await graphql({
-            schema,
-            source: query,
-            variableValues: variables,
-            operationName,
-            contextValue: {
-                params,
-                logger,
-
-                resolvers: {
-                    productResolver,
-                }
-            }
-        })
-
-        if (result.errors) {
-            logger.error(
-                `GraphQL errors: ${JSON.stringify(result.errors)}`
-            )
-        }
-
-        return successResponse(
-            200,
-            result,
-            headers
-        )
-
-    } catch (error) {
-        logger.error(
-            `GraphQL execution failed: ${error.stack || error.message}`
-        )
-
-        return errorResponse(
-            500,
-            'Internal server error',
-            logger,
-            { headers }
-        )
+    // CORS preflight
+    if (method === 'OPTIONS') {
+      return {
+        statusCode: 204,
+        headers,
+        body: ''
+      }
     }
+
+    if (!['GET', 'POST'].includes(method)) {
+      return errorResponse(
+        405,
+        'Method not allowed',
+        logger,
+        { headers }
+      )
+    }
+
+    // Parse request body
+    let body = {}
+
+    if (params.__ow_body) {
+      body = typeof params.__ow_body === 'string'
+        ? JSON.parse(params.__ow_body)
+        : params.__ow_body
+    }
+
+    // Extract GraphQL request
+    const query = params.query || body.query
+
+    const variables = params.variables || body.variables || {}
+
+    const operationName =
+      params.operationName || body.operationName
+
+    if (!query) {
+      return errorResponse(
+        400,
+        'GraphQL query is required',
+        logger,
+        { headers }
+      )
+    }
+
+    logger.info('Starting Apollo GraphQL execution')
+
+    // Ensure Apollo Server is started
+    await ensureServerStarted()
+
+    // Execute GraphQL operation
+    const response = await server.executeOperation(
+      {
+        query,
+        variables,
+        operationName
+      },
+      {
+        contextValue: {
+          params,
+          logger,
+
+          resolvers: {
+            productResolver: require('./resolvers/productResolver')
+          }
+        }
+      }
+    )
+
+    // Extract Apollo response
+    if (response.body.kind !== 'single') {
+      throw new Error('Unexpected Apollo response type')
+    }
+
+    const result = response.body.singleResult
+
+    if (result.errors) {
+      logger.error(
+        `GraphQL errors: ${JSON.stringify(result.errors)}`
+      )
+    }
+
+    return successResponse(
+      200,
+      result,
+      headers
+    )
+
+  } catch (error) {
+    logger.error(
+      `Apollo GraphQL failed: ${error.stack || error.message}`
+    )
+
+    return errorResponse(
+      500,
+      'Internal server error',
+      logger,
+      { headers }
+    )
+  }
 }
 
 exports.main = main

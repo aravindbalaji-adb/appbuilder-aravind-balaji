@@ -1,102 +1,75 @@
 'use strict'
 
-const {
-  GraphQLSchema,
-  GraphQLObjectType,
-  GraphQLString,
-  GraphQLInt,
-  GraphQLFloat,
-  GraphQLBoolean,
-  GraphQLList
-} = require('graphql')
+const { gql } = require('@apollo/server')
 
-// Product Type
-const ProductType = new GraphQLObjectType({
-  name: 'Product',
-
-  fields: {
-    productId: { type: GraphQLString },
-    categoryId: { type: GraphQLString },
-    name: { type: GraphQLString },
-    slug: { type: GraphQLString },
-    title: { type: GraphQLString },
-    description: { type: GraphQLString },
-    subtitle: { type: GraphQLString },
-    path: { type: GraphQLString },
-    image: { type: GraphQLString },
-    category: { type: GraphQLString },
-    subCategory: { type: GraphQLString },
-    brand: { type: GraphQLString },
-    currency: { type: GraphQLString },
-    rating: { type: GraphQLFloat },
-    reviews: { type: GraphQLInt },
-    defaultVariantId: { type: GraphQLString },
-    price: { type: GraphQLFloat },
-    offerPrice: { type: GraphQLFloat },
-    offerPercentage: { type: GraphQLFloat },
-    createdAt: { type: GraphQLString }
+const typeDefs = gql`
+  type Product {
+    productId: String
+    categoryId: String
+    name: String
+    slug: String
+    title: String
+    description: String
+    subtitle: String
+    path: String
+    image: String
+    category: String
+    subCategory: String
+    brand: String
+    currency: String
+    rating: Float
+    reviews: Int
+    defaultVariantId: String
+    price: Float
+    offerPrice: Float
+    offerPercentage: Float
+    createdAt: String
   }
-})
 
-// Pagination Type
-const PaginationType = new GraphQLObjectType({
-  name: 'Pagination',
-
-  fields: {
-    page: { type: GraphQLInt },
-    limit: { type: GraphQLInt },
-    total: { type: GraphQLInt },
-    totalPages: { type: GraphQLInt },
-    hasNextPage: { type: GraphQLBoolean },
-    hasPreviousPage: { type: GraphQLBoolean }
+  type Pagination {
+    page: Int
+    limit: Int
+    total: Int
+    totalPages: Int
+    hasNextPage: Boolean
+    hasPreviousPage: Boolean
   }
-})
 
-// Products Response Type
-const ProductsResponseType = new GraphQLObjectType({
-  name: 'ProductsResponse',
+  type ProductsResponse {
+    message: String
+    products: [Product]
+    pagination: Pagination
+  }
 
-  fields: {
-    message: { type: GraphQLString },
+  type Query {
+    products(
+      search: String
+      category: String
+      categoryId: String
+      brand: String
+      minPrice: Float
+      maxPrice: Float
+      page: Int
+      limit: Int
+      sort: String
+    ): ProductsResponse
+  }
+`
 
-    products: {
-      type: new GraphQLList(ProductType)
-    },
+const productResolver = require('./resolvers/productResolver')
 
-    pagination: {
-      type: PaginationType
+const resolvers = {
+  Query: {
+    products: (parent, args, context) => {
+      return context.resolvers.productResolver.getProducts(
+        args,
+        context
+      )
     }
   }
-})
+}
 
-// Root Query
- const RootQuery = new GraphQLObjectType({
-  name: 'Query',
-
-  fields: {
-    products: {
-      type: ProductsResponseType,
-
-      args: {
-        search: { type: GraphQLString },
-        category: { type: GraphQLString },
-        page: { type: GraphQLInt },
-        limit: { type: GraphQLInt }
-      },
-
-      resolve: (parent, args, context) => {
-        return context.resolvers.productResolver.getProducts(
-          args,
-          context
-        )
-      }
-    },
-  }
-})
-
-// Export GraphQL Schema
-const schema = new GraphQLSchema({
-  query: RootQuery
-})
-
-module.exports = schema
+module.exports = {
+  typeDefs,
+  resolvers
+}
