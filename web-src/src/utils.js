@@ -60,7 +60,6 @@ async function actionWebInvoke(actionUrl, headers = {}, params = {}, options = {
   }
   try {
     content = JSON.parse(content)
-    console.log("content: ", content);
   } catch (e) {
     // response is not json
   }

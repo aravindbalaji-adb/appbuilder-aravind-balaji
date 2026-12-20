@@ -13,12 +13,9 @@ async function bulkAddProducts(params) {
     })
 
     const headers = corsHeaders(params)
-    console.log("headers: ", headers);
 
     try {
         const { products } = params
-        console.log("products: ", products);
-
 
         // Validate request
         const validationError = validateRequest(

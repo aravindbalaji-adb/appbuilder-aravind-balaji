@@ -14,6 +14,7 @@ const { corsHeaders } = require('../utils/http')
 
 const productResolver = require('./resolvers/productResolver')
 const categoryResolver = require('./resolvers/categoryResolver')
+const productDetailsResolver = require('./resolvers/productDetailsResolver')
 
 // Create Apollo Server
 const server = new ApolloServer({
@@ -36,7 +37,7 @@ async function ensureServerStarted() {
 }
 
 // Main Adobe App Builder Action
-async function main(params = {}) {
+async function graphql(params = {}) {
   console.log('GraphQL action started')
 
   const logger = Core.Logger('graphql', {
@@ -114,7 +115,8 @@ async function main(params = {}) {
           logger,
           resolvers: {
             productResolver,
-            categoryResolver
+            categoryResolver,
+            productDetailsResolver
           }
         }
       }
@@ -159,4 +161,4 @@ async function main(params = {}) {
   }
 }
 
-exports.main = main
+exports.main = graphql

@@ -1,6 +1,17 @@
 'use strict'
 
 const typeDefs = `
+  type Category {
+    path: String
+    title: String
+    description: String
+    categoryId: String
+    name: String
+    slug: String
+    sortOrder: Int
+    imageUrl: String
+  }
+
   type Product {
     productId: String
     categoryId: String
@@ -39,30 +50,7 @@ const typeDefs = `
     pagination: Pagination
   }
 
-  type Category {
-    path: String
-    title: String
-    description: String
-    categoryId: String
-    name: String
-    slug: String
-    sortOrder: Int
-    imageUrl: String
-  }
-
   type Query {
-    products(
-      search: String
-      category: String
-      categoryId: String
-      brand: String
-      minPrice: Float
-      maxPrice: Float
-      page: Int
-      limit: Int
-      sort: String
-    ): ProductsResponse
-
     categories(
       path: String
       title: String
@@ -75,11 +63,37 @@ const typeDefs = `
       search: String
       sort: String
     ): [Category]
+
+    products(
+      search: String
+      category: String
+      categoryId: String
+      brand: String
+      minPrice: Float
+      maxPrice: Float
+      page: Int
+      limit: Int
+      sort: String
+    ): ProductsResponse
+
+    productDetails(
+      category: String!
+      slug: String!
+    ): Product
   }
 `
 
 const resolvers = {
   Query: {
+    // Categories
+    categories: (parent, args, context) => {
+      return context.resolvers.categoryResolver.getCategories(
+        args,
+        context
+      )
+    },
+
+    // Products - PLP
     products: (parent, args, context) => {
       return context.resolvers.productResolver.getProducts(
         args,
@@ -87,8 +101,9 @@ const resolvers = {
       )
     },
 
-    categories: (parent, args, context) => {
-      return context.resolvers.categoryResolver.getCategories(
+    // Product Details - PDP
+    productDetails: (parent, args, context) => {
+      return context.resolvers.productDetailsResolver.getProductDetails(
         args,
         context
       )
