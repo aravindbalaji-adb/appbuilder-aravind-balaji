@@ -105,22 +105,7 @@ application:
               require-adobe-auth: false
               final: true
 
-          getProducts:
-            function: actions/products/getProducts/index.js
-            web: "yes"
-            runtime: nodejs:22
-            inputs:
-              LOG_LEVEL: debug
-              CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
-              CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET
-              ORG_ID: $IMS_OAUTH_S2S_ORG_ID
-              SCOPES: $IMS_OAUTH_S2S_SCOPES
-              DB_REGION: $DB_REGION
-              ALLOWED_ORIGINS: $ALLOWED_ORIGINS
-            annotations:
-              require-adobe-auth: false
-              final: true
-
+         
           graphql:
             function: actions/graphql/index.js
             web: "yes"
