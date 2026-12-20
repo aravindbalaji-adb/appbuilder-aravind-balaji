@@ -96,12 +96,19 @@ aio app db col create users - Create a collection
 aio app db document find users "{}" - View documents in the users collection
 
 
+
+Categories Action Payload
+{
+  "query": "query { categories { path title description categoryId name slug sortOrder imageUrl } }"
+}
+
 PLP Action Payload
 {
   "query": "query { products { message products { productId name categoryId } pagination { page limit total } } }"
 }
 
-Categories Action Payload
+PDP Action Payload
+
 {
-  "query": "query { categories { path title description categoryId name slug sortOrder imageUrl } }"
+  "query": "query { productDetails(category: \"mobile\", slug: \"oppo-find-x9-ultra\") { productId name title description category slug path brand price offerPrice image rating reviews } }"
 }
