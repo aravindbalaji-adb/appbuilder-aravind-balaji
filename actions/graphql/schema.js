@@ -1,8 +1,6 @@
 'use strict'
 
-const { gql } = require('@apollo/server')
-
-const typeDefs = gql`
+const typeDefs = `
   type Product {
     productId: String
     categoryId: String
@@ -41,6 +39,17 @@ const typeDefs = gql`
     pagination: Pagination
   }
 
+  type Category {
+    path: String
+    title: String
+    description: String
+    categoryId: String
+    name: String
+    slug: String
+    sortOrder: Int
+    imageUrl: String
+  }
+
   type Query {
     products(
       search: String
@@ -53,15 +62,33 @@ const typeDefs = gql`
       limit: Int
       sort: String
     ): ProductsResponse
+
+    categories(
+      path: String
+      title: String
+      description: String
+      categoryId: String
+      name: String
+      slug: String
+      sortOrder: Int
+      imageUrl: String
+      search: String
+      sort: String
+    ): [Category]
   }
 `
-
-const productResolver = require('./resolvers/productResolver')
 
 const resolvers = {
   Query: {
     products: (parent, args, context) => {
       return context.resolvers.productResolver.getProducts(
+        args,
+        context
+      )
+    },
+
+    categories: (parent, args, context) => {
+      return context.resolvers.categoryResolver.getCategories(
         args,
         context
       )

@@ -94,3 +94,14 @@ aio app db ping - Check database connection
 aio app db col list - List all collections
 aio app db col create users - Create a collection
 aio app db document find users "{}" - View documents in the users collection
+
+
+PLP Action Payload
+{
+  "query": "query { products { message products { productId name categoryId } pagination { page limit total } } }"
+}
+
+Categories Action Payload
+{
+  "query": "query { categories { path title description categoryId name slug sortOrder imageUrl } }"
+}

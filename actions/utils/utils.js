@@ -152,7 +152,34 @@ function successResponse(statusCode, body, headers) {
   }
 }
 
+function errorResponseGraphQL(statusCode, message, logger, options = {}) {
+  if (logger && typeof logger.info === 'function') {
+    logger.info(`${statusCode}: ${message}`)
+  }
 
+  return {
+    statusCode,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    },
+    body: {
+      ...(options.body || {}),
+      error: message
+    }
+  }
+}
+
+function successResponseGraphQL(statusCode, body, headers = {}) {
+  return {
+    statusCode,
+    headers: {
+      'Content-Type': 'application/json',
+      ...headers
+    },
+    body
+  }
+}
 
 function isNotFoundError (error) {
   return Boolean(error) && (error.httpStatusCode === 404 || /not found/i.test(String(error.message)))
@@ -181,6 +208,8 @@ module.exports = {
   checkMissingRequestInputs,
   isNotFoundError,
   findUserByEmail,
-  isDuplicateKeyError
+  isDuplicateKeyError,
+  errorResponseGraphQL,
+  successResponseGraphQL
 }
 

@@ -6,11 +6,14 @@ const { ApolloServer } = require('@apollo/server')
 const { typeDefs, resolvers } = require('./schema')
 
 const {
-  successResponse,
-  errorResponse
+  successResponseGraphQL,
+  errorResponseGraphQL
 } = require('../utils/utils')
 
 const { corsHeaders } = require('../utils/http')
+
+const productResolver = require('./resolvers/productResolver')
+const categoryResolver = require('./resolvers/categoryResolver')
 
 // Create Apollo Server
 const server = new ApolloServer({
@@ -18,7 +21,7 @@ const server = new ApolloServer({
   resolvers
 })
 
-// Start Apollo Server only once per runtime instance
+// Start Apollo Server only once
 let serverStarted
 
 async function ensureServerStarted() {
@@ -33,12 +36,17 @@ async function ensureServerStarted() {
 }
 
 // Main Adobe App Builder Action
-async function main(params) {
+async function main(params = {}) {
+  console.log('GraphQL action started')
+
   const logger = Core.Logger('graphql', {
     level: params.LOG_LEVEL || 'info'
   })
 
-  const headers = corsHeaders(params)
+  const headers = {
+    ...corsHeaders(params),
+    'Content-Type': 'application/json'
+  }
 
   try {
     const method = (params.__ow_method || 'POST').toUpperCase()
@@ -52,8 +60,9 @@ async function main(params) {
       }
     }
 
+    // Validate HTTP method
     if (!['GET', 'POST'].includes(method)) {
-      return errorResponse(
+      return errorResponseGraphQL(
         405,
         'Method not allowed',
         logger,
@@ -79,7 +88,7 @@ async function main(params) {
       params.operationName || body.operationName
 
     if (!query) {
-      return errorResponse(
+      return errorResponseGraphQL(
         400,
         'GraphQL query is required',
         logger,
@@ -89,10 +98,10 @@ async function main(params) {
 
     logger.info('Starting Apollo GraphQL execution')
 
-    // Ensure Apollo Server is started
+    // Start Apollo Server
     await ensureServerStarted()
 
-    // Execute GraphQL operation
+    // Execute GraphQL query
     const response = await server.executeOperation(
       {
         query,
@@ -103,29 +112,33 @@ async function main(params) {
         contextValue: {
           params,
           logger,
-
           resolvers: {
-            productResolver: require('./resolvers/productResolver')
+            productResolver,
+            categoryResolver
           }
         }
       }
     )
 
-    // Extract Apollo response
+    // Validate Apollo response
     if (response.body.kind !== 'single') {
       throw new Error('Unexpected Apollo response type')
     }
 
     const result = response.body.singleResult
 
-    if (result.errors) {
+    // Log GraphQL errors
+    if (result.errors?.length) {
       logger.error(
         `GraphQL errors: ${JSON.stringify(result.errors)}`
       )
     }
 
-    return successResponse(
-      200,
+    logger.info('GraphQL execution completed')
+
+    // Return HTTP response
+    return successResponseGraphQL(
+      response.http?.status || 200,
       result,
       headers
     )
@@ -135,9 +148,11 @@ async function main(params) {
       `Apollo GraphQL failed: ${error.stack || error.message}`
     )
 
-    return errorResponse(
-      500,
-      'Internal server error',
+    return errorResponseGraphQL(
+      error instanceof SyntaxError ? 400 : 500,
+      error instanceof SyntaxError
+        ? 'Invalid JSON request body'
+        : 'Internal server error',
       logger,
       { headers }
     )
