@@ -9,7 +9,7 @@ application:
 
           generic:
             function: actions/generic/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
@@ -19,7 +19,7 @@ application:
 
           addCategory:
             function: actions/admin/addCategory/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
@@ -31,12 +31,29 @@ application:
               DB_REGION: $DB_REGION
               ALLOWED_ORIGINS: $ALLOWED_ORIGINS
             annotations:
-              require-adobe-auth: true
+              require-adobe-auth: false
+              final: true
+
+          addProduct:
+            function: actions/admin/addProduct/index.js
+            web: "yes"
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              ENCRYPTION_KEY: $ENCRYPTION_KEY
+              CLIENT_ID: $IMS_OAUTH_S2S_CLIENT_ID
+              CLIENT_SECRET: $IMS_OAUTH_S2S_CLIENT_SECRET
+              ORG_ID: $IMS_OAUTH_S2S_ORG_ID
+              SCOPES: $IMS_OAUTH_S2S_SCOPES
+              DB_REGION: $DB_REGION
+              ALLOWED_ORIGINS: $ALLOWED_ORIGINS
+            annotations:
+              require-adobe-auth: false
               final: true
 
           register:
             function: actions/users/register/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
@@ -53,7 +70,7 @@ application:
 
           login:
             function: actions/users/login/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
@@ -72,7 +89,7 @@ application:
 
           profile:
             function: actions/users/profile/index.js
-            web: 'yes'
+            web: "yes"
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug

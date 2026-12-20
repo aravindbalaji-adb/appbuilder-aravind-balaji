@@ -5,17 +5,18 @@ const {
   validateLogin
 } = require('./validators/userValidator')
 
-const {
-  validateCategories
-} = require('./validators/categoryValidator')
+const { validateProducts } = require('./validators/productValidator')
+const { validateCategories } = require('./validators/categoryValidator')
 
 const { errorResponse } = require('./utils')
 
 function validateRequest(type, params, logger, headers) {
+
   const validators = {
-    register: validateRegistration,
-    login: validateLogin,
-    category: () => validateCategories(params.categories)
+    register: () => validateRegistration(params),
+    login: () => validateLogin(params),
+    category: () => validateCategories(params.categories),
+    product: () => validateProducts(params.products)
   }
 
   const validator = validators[type]
@@ -24,15 +25,18 @@ function validateRequest(type, params, logger, headers) {
     throw new Error(`Unknown validation type: ${type}`)
   }
 
-  const errors = type === 'category'
-    ? validator()
-    : validator(params)
+  const errors = validator()
 
-  if (errors.length) {
-    return errorResponse(400, 'Validation failed', logger, {
-      headers,
-      body: { details: errors }
-    })
+  if (errors.length > 0) {
+    return errorResponse(
+      400,
+      'Validation failed',
+      logger,
+      {
+        headers,
+        body: { details: errors }
+      }
+    )
   }
 
   return null
