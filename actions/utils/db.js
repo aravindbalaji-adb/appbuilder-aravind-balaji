@@ -45,12 +45,25 @@ async function getDocumentFromCollection(connection, collection, filter) {
 }
 
 
-// READ - Find multiple documents
-async function getDocumentsFromCollection(client, collectionName, query = {}, options = {}) {
+// READ - Find multiple documents with optional pagination and sorting
+async function getDocumentsFromCollection(
+  client,
+  collectionName,
+  query = {},
+  options = {}
+) {
   try {
-    const collection = client.collection(collectionName)
+    const { projection, sort, skip, limit } = options
 
-    return await collection.find(query, options).toArray()
+    let result = client.collection(collectionName).find(query)
+
+    if (projection) result = result.project(projection)
+    if (sort) result = result.sort(sort)
+    if (skip !== undefined) result = result.skip(skip)
+    if (limit !== undefined) result = result.limit(limit)
+
+    return await result.toArray()
+
   } catch (error) {
     console.error('Get documents error:', error.message)
     throw error

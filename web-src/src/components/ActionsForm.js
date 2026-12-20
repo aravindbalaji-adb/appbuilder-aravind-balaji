@@ -129,7 +129,7 @@ const ActionsForm = (props) => {
   // Methods
 
   // parses a JSON input and adds it to the state
-  async function setJSONInput (input, stateJSON, stateValid) {
+  async function setJSONInput(input, stateJSON, stateValid) {
     let content
     let validStr = null
     if (input) {
@@ -145,7 +145,7 @@ const ActionsForm = (props) => {
   }
 
   // invokes a the selected backend actions with input headers and params
-  async function invokeAction () {
+  async function invokeAction() {
     setState({ ...state, actionInvokeInProgress: true, actionResult: 'calling action ... ' })
     const actionName = state.actionSelected
     const headers = state.actionHeaders || {}
@@ -170,7 +170,19 @@ const ActionsForm = (props) => {
     let formattedResult = ''
     try {
       // invoke backend action
-      const actionResponse = await actionWebInvoke(actions[actionName], headers, params)
+      const getActions = ['getProducts', 'getCategories']
+
+      const method = getActions.includes(actionName.split('/').pop())
+        ? 'GET'
+        : 'POST'
+
+      const actionResponse = await actionWebInvoke(
+        actions[actionName],
+        headers,
+        params,
+        { method }
+      )
+      
       formattedResult = `time: ${Date.now() - startTime} ms\n` + JSON.stringify(actionResponse, 0, 2)
       // store the response
       setState({

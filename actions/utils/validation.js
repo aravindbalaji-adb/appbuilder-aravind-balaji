@@ -7,7 +7,7 @@ const {
 
 const { validateProducts } = require('./validators/productValidator')
 const { validateCategories } = require('./validators/categoryValidator')
-
+const { validateGetProducts } = require('./validators/getProductValidator')
 const { errorResponse } = require('./utils')
 
 function validateRequest(type, params, logger, headers) {
@@ -16,7 +16,9 @@ function validateRequest(type, params, logger, headers) {
     register: () => validateRegistration(params),
     login: () => validateLogin(params),
     category: () => validateCategories(params.categories),
-    product: () => validateProducts(params.products)
+    product: () => validateProducts(params.products),
+    getProducts: () => validateGetProducts(params)
+
   }
 
   const validator = validators[type]

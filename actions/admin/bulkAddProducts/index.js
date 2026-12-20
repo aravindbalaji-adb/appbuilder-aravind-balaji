@@ -7,7 +7,7 @@ const { successResponse, errorResponse } = require('../../utils/utils')
 const { corsHeaders } = require('../../utils/http')
 const { validateRequest } = require('../../utils/validation')
 
-async function addProduct(params) {
+async function bulkAddProducts(params) {
     const logger = Core.Logger('product', {
         level: params.LOG_LEVEL || 'info'
     })
@@ -74,11 +74,11 @@ async function addProduct(params) {
             createdAt: now,
             updatedAt: now
         }))
-logger.info('Starting database connection')
+        logger.info('Starting database connection')
 
-const client = await connectDB(params)
+        const client = await connectDB(params)
 
-logger.info('Database connected successfully')
+        logger.info('Database connected successfully')
         await addDocumentsToCollection(
             client,
             'products',
@@ -86,13 +86,12 @@ logger.info('Database connected successfully')
         )
 
         logger.info(
-            `Products inserted successfully: ${documents.length}`
+            `Products added successfully: ${documents.length}`
         )
-
         return successResponse(
             201,
             {
-                message: 'Products inserted successfully',
+                message: 'Products added successfully',
                 count: documents.length
             },
             headers
@@ -110,4 +109,4 @@ logger.info('Database connected successfully')
     }
 }
 
-exports.main = addProduct
+exports.main = bulkAddProducts

@@ -7,7 +7,7 @@ const { successResponse, errorResponse } = require('../../utils/utils')
 const { validateRequest } = require('../../utils/validation')
 const { corsHeaders } = require('../../utils/http')
 
-async function addCategory(params) {
+async function bulkAddCategory(params) {
   const logger = Core.Logger('category', {
     level: params.LOG_LEVEL || 'info'
   })
@@ -53,16 +53,15 @@ async function addCategory(params) {
     const client = await connectDB(params)
 
     // Bulk insert categories
-    const result = await addDocumentsToCollection(
+    await addDocumentsToCollection(
       client,
       'categories',
       documents
     )
 
-    logger.info(`Categories inserted successfully: ${documents.length}`)
-
+    logger.info(`Categories added successfully: ${documents.length}`)
     return successResponse(201, {
-      message: 'Categories inserted successfully',
+      message: 'Categories added successfully',
       count: documents.length
     }, headers)
 
@@ -78,4 +77,4 @@ async function addCategory(params) {
   }
 }
 
-exports.main = addCategory
+exports.main = bulkAddCategory
