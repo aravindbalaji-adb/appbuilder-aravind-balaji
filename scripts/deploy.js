@@ -171,7 +171,7 @@ function runDeployment(config) {
 function main() {
   console.log('')
   console.log('====================================')
-  console.log(' SmartShop App Builder Deployment')
+  console.log('App Builder Deployment')
   console.log('====================================')
   console.log('')
 
@@ -217,12 +217,12 @@ function main() {
     ...selectedCustomConfig
   }
 
-  console.log(`Environment: ${environment}`)
-  console.log(`Configuration: ${ENV_FILES[environment]}`)
-  console.log(`JWT expiry: ${selectedCustomConfig.JWT_EXPIRES_IN}`)
-  console.log(`Allowed origins: ${selectedCustomConfig.ALLOWED_ORIGINS}`)
-  console.log('JWT secret: Configured')
-  console.log('Encryption key: Configured')
+  // console.log(`Environment: ${environment}`)
+  // console.log(`Configuration: ${ENV_FILES[environment]}`)
+  // console.log(`JWT expiry: ${selectedCustomConfig.JWT_EXPIRES_IN}`)
+  // console.log(`Allowed origins: ${selectedCustomConfig.ALLOWED_ORIGINS}`)
+  // console.log('JWT secret: Configured')
+  // console.log('Encryption key: Configured')
 
   if (dryRun) {
     console.log('')

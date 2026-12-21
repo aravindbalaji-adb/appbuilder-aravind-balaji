@@ -1,12 +1,7 @@
 'use strict'
 
 function corsHeaders(params = {}) {
-  console.log('ENV DEBUG:', {
-  JWT_SECRET: !!params.JWT_SECRET,
-  JWT_EXPIRES_IN: params.JWT_EXPIRES_IN,
-  ALLOWED_ORIGINS: params.ALLOWED_ORIGINS,
-  ENCRYPTION_KEY: !!params.ENCRYPTION_KEY
-})
+
   const requestHeaders = params.__ow_headers || {}
 
   const origin =
@@ -20,14 +15,6 @@ function corsHeaders(params = {}) {
     .filter(Boolean)
 
   const isAllowed = allowedOrigins.includes(origin)
-
-  console.log('CORS DEBUG:', {
-    origin,
-    allowedOrigins,
-    isAllowed,
-    method: params.__ow_method
-  })
-
   const headers = {
     'Content-Type': 'application/json',
     'Cache-Control': 'no-store',
