@@ -220,6 +220,33 @@ button.button.warning:active {
   color: var(--color-warning-text);
 }
 
+/* =========================
+   BUTTON SIZES
+========================= */
+
+/* SMALL - 36px */
+a.button.button-sm:any-link,
+button.button.button-sm {
+  min-height: var(--button-height-sm);
+  padding: var(--button-padding-y-sm) var(--button-padding-x-sm);
+  font-size: var(--button-font-size-sm);
+}
+
+/* MEDIUM - 44px */
+a.button.button-md:any-link,
+button.button.button-md {
+  min-height: var(--button-height-md);
+  padding: var(--button-padding-y-md) var(--button-padding-x-md);
+  font-size: var(--button-font-size-md);
+}
+
+/* LARGE - 52px */
+a.button.button-lg:any-link,
+button.button.button-lg {
+  min-height: var(--button-height-lg);
+  padding: var(--button-padding-y-lg) var(--button-padding-x-lg);
+  font-size: var(--button-font-size-lg);
+}
 
 /* =========================
    DISABLED BUTTONS

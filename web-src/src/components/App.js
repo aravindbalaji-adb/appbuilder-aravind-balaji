@@ -1,77 +1,118 @@
-/* 
-* <license header>
-*/
+/*
+ * <license header>
+ */
 
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Provider, defaultTheme, Grid, View } from '@adobe/react-spectrum'
 import ErrorBoundary from 'react-error-boundary'
-import { HashRouter as Router, Routes, Route } from 'react-router-dom'
+
+import {
+  HashRouter as Router,
+  Routes,
+  Route,
+  useLocation
+} from 'react-router-dom'
+
 import SideBar from './SideBar'
 import ActionsForm from './ActionsForm'
 import { Home } from './Home'
 import { About } from './About'
+import Register from '../pages/auth/Register/Register'
 
-function App (props) {
-  console.log('runtime object:', props.runtime)
-  console.log('ims object:', props.ims)
+function AppContent (props) {
+  const { pathname } = useLocation()
 
-  // use exc runtime event handlers
-  // respond to configuration change events (e.g. user switches org)
-  props.runtime.on('configuration', ({ imsOrg, imsToken, locale }) => {
-    console.log('configuration change', { imsOrg, imsToken, locale })
-  })
-  // respond to history change events
-  props.runtime.on('history', ({ type, path }) => {
-    console.log('history change', { type, path })
-  })
+  const showSidebar = ['/actions', '/about'].includes(pathname)
 
   return (
-    <ErrorBoundary onError={onError} FallbackComponent={fallbackComponent}>
-      <Router>
-        <Provider theme={defaultTheme} colorScheme={'light'}>
-          <Grid
-            areas={['sidebar content']}
-            columns={['256px', '3fr']}
-            rows={['auto']}
-            height='100vh'
-            gap='size-100'
-          >
-            <View
-              gridArea='sidebar'
-              backgroundColor='gray-200'
-              padding='size-200'
-            >
-              <SideBar></SideBar>
-            </View>
-            <View gridArea='content' padding='size-200'>
-              <Routes>
-                <Route path='/' element={<Home />} />
-                <Route path='/actions' element={<ActionsForm runtime={props.runtime} ims={props.ims} />}/>
-                <Route path='/about' element={<About />}/>
-              </Routes>
-            </View>
-          </Grid>
-        </Provider>
-      </Router>
-    </ErrorBoundary>
+    <Grid
+      areas={showSidebar ? ['sidebar content'] : ['content']}
+      columns={showSidebar ? ['256px', '3fr'] : ['1fr']}
+      rows={['auto']}
+      height='100vh'
+      gap='size-100'
+    >
+      {showSidebar && (
+        <View
+          gridArea='sidebar'
+          backgroundColor='gray-200'
+          padding='size-200'
+        >
+          <SideBar />
+        </View>
+      )}
+
+      <View
+        gridArea='content'
+        padding={showSidebar ? 'size-200' : 'size-0'}
+      >
+        <Routes>
+          <Route path='/' element={<Register />} />
+
+          <Route
+            path='/register'
+            element={<Register />}
+          />
+
+          <Route
+            path='/actions'
+            element={
+              <ActionsForm
+                runtime={props.runtime}
+                ims={props.ims}
+              />
+            }
+          />
+
+          <Route path='/about' element={<About />} />
+        </Routes>
+      </View>
+    </Grid>
   )
+}
 
-  // Methods
+function App (props) {
+  useEffect(() => {
+    console.log('runtime object:', props.runtime)
+    console.log('ims object:', props.ims)
 
-  // error handler on UI rendering failure
-  function onError (e, componentStack) { }
+    props.runtime.on('configuration', ({ imsOrg, imsToken, locale }) => {
+      console.log('configuration change', { imsOrg, imsToken, locale })
+    })
 
-  // component to show if UI fails rendering
-  function fallbackComponent ({ componentStack, error }) {
+    props.runtime.on('history', ({ type, path }) => {
+      console.log('history change', { type, path })
+    })
+  }, [props.runtime, props.ims])
+
+  function onError (error, componentStack) {
+    console.error('Application error:', error, componentStack)
+  }
+
+  function FallbackComponent ({ componentStack, error }) {
     return (
       <React.Fragment>
-        <h1 style={{ textAlign: 'center', marginTop: '20px' }}>
+        <h1 style={{ textAlign: 'center' }}>
           Something went wrong :(
         </h1>
+
         <pre>{componentStack + '\n' + error.message}</pre>
       </React.Fragment>
     )
   }
+
+  return (
+    <ErrorBoundary
+      onError={onError}
+      FallbackComponent={FallbackComponent}
+    >
+      <Router>
+        <Provider theme={defaultTheme} colorScheme='light'>
+          <AppContent runtime={props.runtime} ims={props.ims} />
+        </Provider>
+      </Router>
+    </ErrorBoundary>
+  )
 }
 
 export default App

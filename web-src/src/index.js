@@ -10,6 +10,7 @@ import Runtime, { init } from '@adobe/exc-app'
 
 import App from './components/App'
 import './index.css'
+import './styles/styles.css'
 
 window.React = require('react')
 /* Here you can bootstrap your application and configure the integration with the Adobe Experience Cloud Shell */

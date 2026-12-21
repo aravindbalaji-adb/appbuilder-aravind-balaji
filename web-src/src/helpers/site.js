@@ -1,6 +1,7 @@
 
-const siteName = 'QuickKart'
-
+const siteInfo ={
+  siteName:"QuickKart"
+}
 module.exports = {
-  siteName
+  siteInfo
 }

@@ -1,0 +1,367 @@
+/* =========================================
+   1. DESIGN SYSTEM
+   Existing tokens are imported in index.css.
+========================================= */
+
+/* =========================================
+   2. BASE
+========================================= */
+
+.register-page,
+.register-page * {
+  box-sizing: border-box;
+}
+
+.register-page h1,
+.register-page h2,
+.register-page p,
+.register-page ul {
+  margin: 0;
+}
+
+.register-page {
+  color: var(--color-text);
+  font-size: var(--body-font-size-lg);
+  line-height: var(--line-height-normal);
+}
+
+/* =========================================
+   3. COMPONENTS
+========================================= */
+
+.register-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  font-size: var(--heading-font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.register-visual .register-brand {
+  color: var(--color-text-inverse);
+}
+
+.register-brand-icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.register-eyebrow {
+  color: var(--color-primary);
+  font-size: var(--body-font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+}
+
+.register-header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.register-header h1 {
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.register-header p {
+  color: var(--color-text-muted);
+  font-size: var(--body-font-size-md);
+}
+
+.register-field {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.register-field label {
+  color: var(--color-text);
+  font-size: var(--body-font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.register-input-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.register-input-wrap .input {
+  width: 100%;
+}
+
+.register-input-wrap .register-password-input {
+  padding-right: var(--space-16);
+}
+
+.register-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: var(--radius-xs);
+  padding: var(--space-1);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--body-font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.register-password-toggle svg{
+ color:#000;
+}
+
+.register-password-toggle:hover {
+  color: var(--color-primary-hover);
+}
+
+.register-password-toggle:focus-visible {
+  outline: 1px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.register-requirements {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.register-requirement {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--body-font-size-sm);
+}
+
+.register-requirement.is-valid {
+  color: var(--color-success);
+}
+
+.register-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.register-terms input {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.register-terms label {
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.register-submit {
+  width: 100%;
+  min-height: var(--button-height-lg);
+  font-size: var(--button-font-size-lg);
+  font-weight: var(--button-font-weight);
+}
+
+.register-alert {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--body-font-size-md);
+}
+
+.register-alert-error {
+  background: var(--color-danger-subtle);
+  color: var(--color-danger-active);
+}
+
+.register-alert-success {
+  background: var(--color-success-subtle);
+  color: var(--color-success-active);
+}
+
+.register-signin {
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-size: var(--body-font-size-md);
+}
+
+.register-signin a {
+  font-weight: var(--font-weight-semibold);
+}
+
+.register-footer {
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: var(--body-font-size-sm);
+}
+
+/* =========================================
+   4. LAYOUT
+========================================= */
+
+.register-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.register-visual {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-primary-900);
+  color: var(--color-text-inverse);
+}
+
+
+.register-visual-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  transform: translateY(6rem);
+}
+
+
+.register-visual::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(5 44 101 / 35%),
+    rgb(5 44 101 / 90%)
+  );
+  content: "";
+}
+
+.register-visual-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-12);
+}
+
+.register-visual-copy {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.register-visual-copy .register-eyebrow {
+  color: var(--color-primary-200);
+}
+
+.register-visual-copy h2 {
+  font-size: var(--heading-font-size-xxl);
+  line-height: var(--line-height-tight);
+}
+
+.register-visual-copy p {
+  max-width: 34rem;
+  color: var(--color-neutral-200);
+  font-size: var(--body-font-size-lg);
+}
+
+.register-visual-footer {
+  color: var(--color-neutral-200);
+  font-size: var(--body-font-size-sm);
+}
+
+.register-form-section {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: var(--space-12) var(--container-padding);
+  background: var(--color-surface);
+}
+
+.register-form-container {
+  display: grid;
+  gap: var(--space-8);
+  width: min(100%, 28rem);
+}
+
+.register-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.register-mobile-brand {
+  display: none;
+}
+/* =========================================
+   5. TABLET
+========================================= */
+
+@media (width <= 1023px) {
+  .register-page {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .register-visual-content {
+    padding: var(--space-8);
+  }
+
+  .register-form-section {
+    padding: var(--space-8) var(--container-padding);
+  }
+
+  .register-form-container {
+    gap: var(--space-6);
+  }
+
+  .register-form {
+    gap: var(--space-4);
+  }
+}
+
+/* =========================================
+   6. MOBILE
+========================================= */
+
+@media (width <= 767px) {
+  .register-page {
+    display: block;
+  }
+
+  .register-visual {
+    display: none;
+  }
+
+  .register-form-section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: var(--space-6) var(--container-padding);
+  }
+
+  .register-form-container {
+    width: 100%;
+    gap: var(--space-6);
+  }
+
+  .register-mobile-brand {
+    display: block;
+  }
+
+  .register-form {
+    gap: var(--space-4);
+  }
+}
