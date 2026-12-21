@@ -1,7 +1,7 @@
 'use strict'
 
 const { Core } = require('@adobe/aio-sdk')
-const { corsHeaders } = require('../../utils/http')
+const { corsHeaders, handlePreflight } = require('../../utils/http')
 const connectDB = require('../../utils/config')
 const { hashPassword } = require('../../utils/credentials')
 const { normalizeEmail } = require('../../utils/validators/userValidator')
@@ -15,19 +15,14 @@ const { validateRequest } = require('../../utils/validation')
 
 async function register(params) {
   const logger = Core.Logger('users-register', { level: params.LOG_LEVEL || 'info' })
- 
+
   const headers = corsHeaders(params)
   // Handle CORS preflight
-  const method = String(params.__ow_method || '').toUpperCase()
+  const preflightResponse = handlePreflight(params, headers)
 
-  if (method === 'OPTIONS') {
-    return {
-      statusCode: 204,
-      headers,
-      body: ''
-    }
+  if (preflightResponse) {
+    return preflightResponse
   }
-
   const validationError = validateRequest(
     'register',
     params,

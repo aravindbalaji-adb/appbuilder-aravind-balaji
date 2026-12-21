@@ -8,20 +8,16 @@ const { normalizeEmail } = require('../../utils/validators/userValidator')
 const { errorResponse, successResponse } = require('../../utils/utils')
 const { getDocumentFromCollection } = require('../../utils/db')
 const { validateRequest } = require('../../utils/validation')
-const { corsHeaders } = require('../../utils/http')
+const { corsHeaders, handlePreflight } = require('../../utils/http')
 
 async function login(params) {
   const logger = Core.Logger('users-login', { level: params.LOG_LEVEL || 'info' })
   const headers = corsHeaders(params)
   // Handle CORS preflight
-  const method = String(params.__ow_method || '').toUpperCase()
+  const preflightResponse = handlePreflight(params, headers)
 
-  if (method === 'OPTIONS') {
-    return {
-      statusCode: 204,
-      headers,
-      body: ''
-    }
+  if (preflightResponse) {
+    return preflightResponse
   }
 
   const validationError = validateRequest(
