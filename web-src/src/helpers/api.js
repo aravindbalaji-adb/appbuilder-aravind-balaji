@@ -1,6 +1,5 @@
 
-const BASE_URL =
-  process.env.API_BASE_URL || 'https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder'
+const BASE_URL = process.env.API_BASE_URL 
 
 const buildUrl = (endpoint) =>  `${BASE_URL}/${endpoint.replace(/^\//, '')}`
 

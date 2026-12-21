@@ -22,7 +22,8 @@ const REQUIRED_VARIABLES = [
   'JWT_SECRET',
   'JWT_EXPIRES_IN',
   'ALLOWED_ORIGINS',
-  'ENCRYPTION_KEY'
+  'ENCRYPTION_KEY',
+  'API_BASE_URL'
 ]
 
 const environment = process.argv[2]
