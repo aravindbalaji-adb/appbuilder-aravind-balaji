@@ -34,7 +34,9 @@ function corsHeaders(params = {}) {
 }
 
 function handlePreflight(params, headers) {
-  const method = String(params.__ow_method || '').toUpperCase()
+  const method = String(
+    params.__ow_method || ''
+  ).toUpperCase()
 
   if (method === 'OPTIONS') {
     return {
@@ -46,5 +48,4 @@ function handlePreflight(params, headers) {
 
   return null
 }
-
 module.exports = { corsHeaders ,handlePreflight}

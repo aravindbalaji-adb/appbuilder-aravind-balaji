@@ -94,7 +94,7 @@ aio app db ping - Check database connection
 aio app db col list - List all collections
 aio app db col create users - Create a collection
 aio app db document find users "{}" - View documents in the users collection
-
+npm run deploy:local
 
 
 Categories Action Payload

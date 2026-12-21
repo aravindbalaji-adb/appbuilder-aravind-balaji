@@ -11,7 +11,10 @@ const {
   errorResponseGraphQL
 } = require('../utils/utils')
 
-const { corsHeaders } = require('../utils/http')
+const {
+  corsHeaders,
+  handlePreflight
+} = require('../utils/http')
 
 const productResolver = require('./resolvers/productResolver')
 const categoryResolver = require('./resolvers/categoryResolver')
@@ -37,7 +40,7 @@ async function ensureServerStarted() {
   await serverStarted
 }
 
-// Main Adobe App Builder Action
+// Main GraphQL action
 async function graphql(params = {}) {
   console.log('GraphQL action started')
 
@@ -51,15 +54,15 @@ async function graphql(params = {}) {
   }
 
   try {
-    const method = (params.__ow_method || 'POST').toUpperCase()
+    const method = String(
+      params.__ow_method || 'POST'
+    ).toUpperCase()
 
-    // CORS preflight
-    if (method === 'OPTIONS') {
-      return {
-        statusCode: 204,
-        headers,
-        body: ''
-      }
+    // Handle CORS preflight
+    const preflightResponse = handlePreflight(params, headers)
+
+    if (preflightResponse) {
+      return preflightResponse
     }
 
     // Validate HTTP method
@@ -84,7 +87,8 @@ async function graphql(params = {}) {
     // Extract GraphQL request
     const query = params.query || body.query
 
-    const variables = params.variables || body.variables || {}
+    const variables =
+      params.variables || body.variables || {}
 
     const operationName =
       params.operationName || body.operationName
@@ -139,7 +143,7 @@ async function graphql(params = {}) {
 
     logger.info('GraphQL execution completed')
 
-    // Return HTTP response
+    // Return GraphQL response
     return successResponseGraphQL(
       response.http?.status || 200,
       result,
@@ -162,4 +166,20 @@ async function graphql(params = {}) {
   }
 }
 
-exports.main = graphql
+// Wrap GraphQL with JWT authentication once
+const authenticatedGraphql = authMiddleware(graphql)
+
+// Export Adobe App Builder action
+exports.main = async function main(params = {}) {
+  const method = String(
+    params.__ow_method || 'POST'
+  ).toUpperCase()
+
+  // OPTIONS must bypass JWT authentication
+  if (method === 'OPTIONS') {
+    return graphql(params)
+  }
+
+  // All other requests require JWT authentication
+  return authenticatedGraphql(params)
+}
