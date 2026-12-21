@@ -4,6 +4,7 @@ const crypto = require('crypto');
 
 // Generate a secure hash
 function encrypt(value, encryptionKey) {
+  console.log("encryptionKey: ", encryptionKey);
   if (!encryptionKey) {
     throw new Error('ENCRYPTION_KEY is required')
   }

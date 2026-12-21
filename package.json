@@ -35,7 +35,12 @@
     "test": "jest --passWithNoTests ./test",
     "e2e": "jest --collectCoverage=false --testRegex ./e2e",
     "lint": "eslint --ignore-pattern web-src --no-error-on-unmatched-pattern test src actions",
-    "lint:fix": "npm run lint -- --fix"
+    "lint:fix": "npm run lint -- --fix",
+    "deploy:local": "node scripts/deploy.js local",
+    "deploy:dev": "node scripts/deploy.js dev",
+    "deploy:stage": "node scripts/deploy.js stage",
+    "deploy:prod": "node scripts/deploy.js production",
+    "deploy:check": "node scripts/deploy.js local --dry-run"
   },
   "engines": {
     "node": ">=22"

@@ -15,10 +15,34 @@ const { validateRequest } = require('../../utils/validation')
 
 async function register(params) {
   const logger = Core.Logger('users-register', { level: params.LOG_LEVEL || 'info' })
-
+console.log('ENV DEBUG:', {
+  JWT_SECRET: !!params.JWT_SECRET,
+  JWT_EXPIRES_IN: params.JWT_EXPIRES_IN,
+  ALLOWED_ORIGINS: params.ALLOWED_ORIGINS,
+  ENCRYPTION_KEY: !!params.ENCRYPTION_KEY
+})
+console.log('REGISTER ENV CHECK:', {
+  ENCRYPTION_KEY: Boolean(params.ENCRYPTION_KEY),
+  ALLOWED_ORIGINS: params.ALLOWED_ORIGINS,
+  CLIENT_ID: Boolean(params.CLIENT_ID),
+  CLIENT_SECRET: Boolean(params.CLIENT_SECRET),
+  ORG_ID: Boolean(params.ORG_ID),
+  SCOPES: Boolean(params.SCOPES),
+  DB_REGION: Boolean(params.DB_REGION)
+})
 
   const headers = corsHeaders(params)
   // Handle CORS preflight
+  const method = String(params.__ow_method || '').toUpperCase()
+
+  if (method === 'OPTIONS') {
+    return {
+      statusCode: 204,
+      headers,
+      body: ''
+    }
+  }
+
   const validationError = validateRequest(
     'register',
     params,

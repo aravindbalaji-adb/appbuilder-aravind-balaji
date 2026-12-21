@@ -13,6 +13,17 @@ const { corsHeaders } = require('../../utils/http')
 async function login(params) {
   const logger = Core.Logger('users-login', { level: params.LOG_LEVEL || 'info' })
   const headers = corsHeaders(params)
+  // Handle CORS preflight
+  const method = String(params.__ow_method || '').toUpperCase()
+
+  if (method === 'OPTIONS') {
+    return {
+      statusCode: 204,
+      headers,
+      body: ''
+    }
+  }
+
   const validationError = validateRequest(
     'login',
     params,

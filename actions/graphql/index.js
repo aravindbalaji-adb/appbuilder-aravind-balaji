@@ -4,6 +4,7 @@ const { Core } = require('@adobe/aio-sdk')
 const { ApolloServer } = require('@apollo/server')
 
 const { typeDefs, resolvers } = require('./schema')
+const { authMiddleware } = require('../utils/authMiddleware')
 
 const {
   successResponseGraphQL,
