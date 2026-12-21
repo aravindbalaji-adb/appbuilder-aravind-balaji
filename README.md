@@ -116,3 +116,94 @@ PDP Action Payload
 {
   "query": "query { productDetails(category: \"mobile\", slug: \"samsung-galaxy-s25-ultra\") { productId categoryId name slug title description subtitle path image category subCategory brand currency rating reviews defaultVariantId price offerPrice offerPercentage createdAt } }"
 }
+
+
+
+web-src/
+│
+├── public/
+│
+├── src/
+│   │
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Header/
+│   │   │   │   ├── Header.js
+│   │   │   │   └── Header.css
+│   │   │   │
+│   │   │   ├── Footer/
+│   │   │   │   ├── Footer.js
+│   │   │   │   └── Footer.css
+│   │   │   │
+│   │   │   ├── Loader/
+│   │   │   ├── Button/
+│   │   │   └── Modal/
+│   │   │
+│   │   ├── products/
+│   │   │   ├── ProductCard.js
+│   │   │   ├── ProductGrid.js
+│   │   │   ├── ProductFilter.js
+│   │   │   ├── ProductSort.js
+│   │   │   ├── ProductSearch.js
+│   │   │   └── Pagination.js
+│   │   │
+│   │   └── cart/
+│   │       ├── CartItem.js
+│   │       └── CartSummary.js
+│   │
+│   ├── pages/
+│   │   ├── Home/
+│   │   │   └── Home.js
+│   │   │
+│   │   ├── Login/
+│   │   │   └── Login.js
+│   │   │
+│   │   ├── Register/
+│   │   │   └── Register.js
+│   │   │
+│   │   ├── Products/
+│   │   │   └── ProductListing.js
+│   │   │
+│   │   ├── ProductDetails/
+│   │   │   └── ProductDetails.js
+│   │   │
+│   │   └── Cart/
+│   │       └── Cart.js
+│   │
+│   ├── services/
+│   │   ├── api.js
+│   │   ├── authService.js
+│   │   ├── productService.js
+│   │   ├── categoryService.js
+│   │   └── graphqlService.js
+│   │
+│   ├── context/
+│   │   ├── AuthContext.js
+│   │   └── CartContext.js
+│   │
+│   ├── hooks/
+│   │   ├── useAuth.js
+│   │   └── useProducts.js
+│   │
+│   ├── utils/
+│   │   ├── constants.js
+│   │   └── helpers.js
+│   │
+│   ├── styles/
+│   │   ├── global.css
+│   │   └── variables.css
+│   │
+│   ├── design-system/
+│   ├── fonts/
+│   ├── html/
+│   ├── icons/
+│   │
+│   ├── config.json
+│   ├── exc-runtime.js
+│   ├── index.css
+│   ├── index.js
+│   └── utils.js
+│
+├── test/
+├── package.json
+└── README.md

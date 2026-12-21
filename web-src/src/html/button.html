@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview button colors, sizes, icons, and states.">
+  <title>Button System Preview</title>
+
+  <link rel="stylesheet" href="../styles/fonts.css">
+  <link rel="stylesheet" href="../styles/styles.css">
+
+  <style>
+    .button-showcase {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .button-showcase-intro,
+    .button-showcase-card {
+      border: 1px solid var(--color-border, #d7e1e5);
+      border-radius: 1rem;
+      background: var(--color-surface, #fff);
+      box-shadow: 0 1px 2px rgb(21 37 44 / 8%);
+    }
+
+    .button-showcase-intro {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+    }
+
+    .button-showcase h1,
+    .button-showcase h2,
+    .button-showcase h3 {
+      margin-top: 0;
+      color: var(--color-text, #15252c);
+    }
+
+    .button-showcase h1 {
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    .button-showcase h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .button-showcase h3 {
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+    }
+
+    .button-showcase p {
+      margin: 0;
+      color: var(--color-text-muted, #94969f);
+    }
+
+    .button-showcase-section {
+      margin-top: 2rem;
+    }
+
+    .button-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 340px), 1fr)
+      );
+      gap: 1rem;
+    }
+
+    .button-showcase-card {
+      padding: 1.25rem;
+    }
+
+    .button-showcase-row {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--color-border, #d7e1e5);
+    }
+
+    .button-showcase-variant {
+      color: var(--color-text-muted, #94969f);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .button-showcase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .button-showcase-controls .button {
+      flex: 0 0 auto;
+      gap: 0.5rem;
+    }
+
+    .button-showcase .button.sm {
+      padding: 0.35em 0.8em;
+      font-size: 0.75rem;
+    }
+
+    .button-showcase .button.md {
+      padding: 0.5em 1.2em;
+      font-size: 0.875rem;
+    }
+
+    .button-showcase .button.lg {
+      padding: 0.75em 1.5em;
+      font-size: 1rem;
+    }
+
+    .button-showcase .button .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .button-showcase .button .icon svg {
+      width: 1em;
+      height: 1em;
+    }
+
+    .button-showcase .button.icon-only {
+      padding: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .button-showcase .button.icon-only.sm {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .button-showcase .button.icon-only.lg {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    @media (width <= 520px) {
+      .button-showcase {
+        padding: 1rem 0.75rem 2rem;
+      }
+
+      .button-showcase-intro {
+        padding: 1rem;
+      }
+
+      .button-showcase-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="appear">
+  <main class="button-showcase">
+
+    <section class="button-showcase-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Button System</h1>
+        <p>
+          Primary, Secondary, Info, Success, Danger, and Warning
+          button previews.
+        </p>
+      </div>
+    </section>
+
+    <section class="button-showcase-section" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">Button Colors and Sizes</h2>
+      <div id="button-matrix" class="button-showcase-grid"></div>
+    </section>
+
+    <section class="button-showcase-section" aria-labelledby="icon-only-title">
+      <h2 id="icon-only-title">Icon Only Buttons</h2>
+      <div id="icon-only-matrix" class="button-showcase-grid"></div>
+    </section>
+
+    <section class="button-showcase-section" aria-labelledby="icon-placement-title">
+      <h2 id="icon-placement-title">Icon Placement</h2>
+      <div id="icon-placement" class="button-showcase-controls"></div>
+    </section>
+
+    <section class="button-showcase-section" aria-labelledby="disabled-title">
+      <h2 id="disabled-title">Disabled Buttons</h2>
+      <div id="disabled-matrix" class="button-showcase-grid"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const colors = [
+      { label: 'Primary', className: 'primary' },
+      { label: 'Secondary', className: 'secondary' },
+      { label: 'Info', className: 'info' },
+      { label: 'Success', className: 'success' },
+      { label: 'Danger', className: 'danger' },
+      { label: 'Warning', className: 'warning' },
+    ];
+
+    const sizes = [
+      { label: 'SM', className: 'sm' },
+      { label: 'MD', className: 'md' },
+      { label: 'LG', className: 'lg' },
+      { label: 'Default', className: '' },
+    ];
+
+    const matrix = document.querySelector('#button-matrix');
+    const iconOnlyMatrix = document.querySelector('#icon-only-matrix');
+    const iconPlacement = document.querySelector('#icon-placement');
+    const disabledMatrix = document.querySelector('#disabled-matrix');
+
+    function createSearchIcon() {
+      const icon = document.createElement('span');
+      icon.className = 'icon icon-search';
+      icon.setAttribute('aria-hidden', 'true');
+
+      icon.innerHTML = `
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="10.8" cy="10.8" r="7.3"></circle>
+          <path d="m16.2 16.2 4.8 4.8"></path>
+        </svg>
+      `;
+
+      return icon;
+    }
+
+    function buildDemoButton(
+      color,
+      size,
+      disabled = false,
+      iconOnly = false,
+      iconPosition = 'start'
+    ) {
+      const button = document.createElement('button');
+
+      button.type = 'button';
+
+      button.className = [
+        'button',
+        color.className,
+        size.className,
+        iconOnly ? 'icon-only' : '',
+      ].filter(Boolean).join(' ');
+
+      button.disabled = disabled;
+
+      const icon = createSearchIcon();
+      const text = disabled ? 'Unavailable' : 'Shop now';
+
+      if (iconOnly) {
+        button.setAttribute(
+          'aria-label',
+          `Search products, ${color.label}, ${size.label}`
+        );
+
+        button.append(icon);
+      } else if (iconPosition === 'end') {
+        button.append(text, icon);
+      } else {
+        button.append(icon, text);
+      }
+
+      return button;
+    }
+
+    function createCard(color, disabled = false, iconOnly = false) {
+      const card = document.createElement('section');
+      card.className = 'button-showcase-card';
+
+      const heading = document.createElement('h3');
+      heading.textContent = color.label;
+
+      card.append(heading);
+
+      const row = document.createElement('div');
+      row.className = 'button-showcase-row';
+
+      const label = document.createElement('span');
+      label.className = 'button-showcase-variant';
+      label.textContent = 'Sizes';
+
+      const controls = document.createElement('div');
+      controls.className = 'button-showcase-controls';
+
+      sizes.forEach((size) => {
+        controls.append(
+          buildDemoButton(color, size, disabled, iconOnly)
+        );
+      });
+
+      row.append(label, controls);
+      card.append(row);
+
+      return card;
+    }
+
+    colors.forEach((color) => {
+      matrix.append(createCard(color));
+
+      iconOnlyMatrix.append(
+        createCard(color, false, true)
+      );
+
+      disabledMatrix.append(
+        createCard(color, true)
+      );
+    });
+
+    const medium = { label: 'MD', className: 'md' };
+
+    iconPlacement.append(
+      buildDemoButton(colors[0], medium, false, false, 'start'),
+      buildDemoButton(colors[0], medium, false, false, 'end'),
+      buildDemoButton(colors[0], medium, false, true),
+      buildDemoButton(colors[0], medium, true, true)
+    );
+  </script>
+</body>
+</html>
