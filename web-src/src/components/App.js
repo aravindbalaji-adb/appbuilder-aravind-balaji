@@ -4,7 +4,9 @@
 
 import React, { useEffect } from 'react'
 import { Provider, defaultTheme, Grid, View } from '@adobe/react-spectrum'
+import { Navigate } from 'react-router-dom'
 import ErrorBoundary from 'react-error-boundary'
+import Login from '../pages/auth/Login/Login'
 
 import {
   HashRouter as Router,
@@ -18,8 +20,9 @@ import ActionsForm from './ActionsForm'
 import { Home } from './Home'
 import { About } from './About'
 import Register from '../pages/auth/Register/Register'
+import { ToastProvider } from './Toast'
 
-function AppContent (props) {
+function AppContent(props) {
   const { pathname } = useLocation()
 
   const showSidebar = ['/actions', '/about'].includes(pathname)
@@ -47,11 +50,15 @@ function AppContent (props) {
         padding={showSidebar ? 'size-200' : 'size-0'}
       >
         <Routes>
-          <Route path='/' element={<Register />} />
+          <Route path='/' element={<Navigate to='/login' replace />} />
 
           <Route
             path='/register'
             element={<Register />}
+          />
+          <Route
+            path='/login'
+            element={<Login />}
           />
 
           <Route
@@ -71,7 +78,7 @@ function AppContent (props) {
   )
 }
 
-function App (props) {
+function App(props) {
   useEffect(() => {
     console.log('runtime object:', props.runtime)
     console.log('ims object:', props.ims)
@@ -85,11 +92,11 @@ function App (props) {
     })
   }, [props.runtime, props.ims])
 
-  function onError (error, componentStack) {
+  function onError(error, componentStack) {
     console.error('Application error:', error, componentStack)
   }
 
-  function FallbackComponent ({ componentStack, error }) {
+  function FallbackComponent({ componentStack, error }) {
     return (
       <React.Fragment>
         <h1 style={{ textAlign: 'center' }}>
@@ -109,6 +116,7 @@ function App (props) {
       <Router>
         <Provider theme={defaultTheme} colorScheme='light'>
           <AppContent runtime={props.runtime} ims={props.ims} />
+          <ToastProvider />
         </Provider>
       </Router>
     </ErrorBoundary>

@@ -1,0 +1,721 @@
+
+{
+  "header": {
+    "reportVersion": 5,
+    "event": "Exception",
+    "trigger": "Exception",
+    "filename": "report.20261222.140819.25920.0.001.json",
+    "dumpEventTime": "2026-12-22T14:08:19Z",
+    "dumpEventTimeStamp": "1797928699691",
+    "processId": 25920,
+    "threadId": 0,
+    "cwd": "C:\\AEM\\Training Projects\\AEM EDS\\appbuilder-aravind-balaji",
+    "commandLine": [
+      "node",
+      "--report-on-fatalerror",
+      "--report-uncaught-exception",
+      "C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\bin\\run",
+      "app",
+      "deploy",
+      "--verbose"
+    ],
+    "nodejsVersion": "v24.24.0",
+    "wordSize": 64,
+    "arch": "x64",
+    "platform": "win32",
+    "componentVersions": {
+      "acorn": "8.19.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.1",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.5.0",
+      "merve": "1.2.2",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.5",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.71.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "node": "24.24.0",
+      "openssl": "3.5.10",
+      "simdjson": "5.3.0",
+      "simdutf": "6.4.0",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "7.30.4",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.66",
+      "zlib": "1.4-02826db",
+      "zstd": "1.6.0"
+    },
+    "release": {
+      "name": "node",
+      "lts": "Krypton",
+      "headersUrl": "https://nodejs.org/download/release/v24.24.0/node-v24.24.0-headers.tar.gz",
+      "sourceUrl": "https://nodejs.org/download/release/v24.24.0/node-v24.24.0.tar.gz",
+      "libUrl": "https://nodejs.org/download/release/v24.24.0/win-x64/node.lib"
+    },
+    "osName": "Windows_NT",
+    "osRelease": "10.0.26200",
+    "osVersion": "Windows 11 Enterprise",
+    "osMachine": "x86_64",
+    "cpus": [
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 992187,
+        "nice": 0,
+        "sys": 2281640,
+        "idle": 9597125,
+        "irq": 200656
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 939109,
+        "nice": 0,
+        "sys": 1743265,
+        "idle": 10188484,
+        "irq": 55468
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 1853187,
+        "nice": 0,
+        "sys": 2623468,
+        "idle": 8394218,
+        "irq": 253078
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 1403640,
+        "nice": 0,
+        "sys": 2030953,
+        "idle": 9436281,
+        "irq": 83625
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 1013953,
+        "nice": 0,
+        "sys": 1492453,
+        "idle": 10364468,
+        "irq": 46937
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 992750,
+        "nice": 0,
+        "sys": 1433500,
+        "idle": 10444625,
+        "irq": 43218
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 560609,
+        "nice": 0,
+        "sys": 845796,
+        "idle": 11464453,
+        "irq": 21875
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 541781,
+        "nice": 0,
+        "sys": 789765,
+        "idle": 11539296,
+        "irq": 20781
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 844062,
+        "nice": 0,
+        "sys": 1197390,
+        "idle": 10829421,
+        "irq": 35546
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 786203,
+        "nice": 0,
+        "sys": 1149453,
+        "idle": 10935218,
+        "irq": 34281
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 1564453,
+        "nice": 0,
+        "sys": 1991875,
+        "idle": 9314546,
+        "irq": 71984
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 1480125,
+        "nice": 0,
+        "sys": 1842718,
+        "idle": 9548031,
+        "irq": 61171
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 634750,
+        "nice": 0,
+        "sys": 1034453,
+        "idle": 11201671,
+        "irq": 27859
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 602375,
+        "nice": 0,
+        "sys": 951671,
+        "idle": 11316828,
+        "irq": 25953
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 1148125,
+        "nice": 0,
+        "sys": 1734156,
+        "idle": 9988593,
+        "irq": 49984
+      },
+      {
+        "model": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     ",
+        "speed": 3294,
+        "user": 1168468,
+        "nice": 0,
+        "sys": 1663750,
+        "idle": 10038656,
+        "irq": 48937
+      }
+    ],
+    "networkInterfaces": [
+      {
+        "name": "Ethernet 4",
+        "internal": false,
+        "mac": "02:50:41:00:00:01",
+        "address": "10.173.60.144",
+        "netmask": "255.255.255.255",
+        "family": "IPv4"
+      },
+      {
+        "name": "Wi-Fi",
+        "internal": false,
+        "mac": "ec:3a:56:8b:5a:2c",
+        "address": "2409:4091:a00f:7402:c0c2:268c:bd40:8ca2",
+        "netmask": "ffff:ffff:ffff:ffff::",
+        "family": "IPv6",
+        "scopeid": 0
+      },
+      {
+        "name": "Wi-Fi",
+        "internal": false,
+        "mac": "ec:3a:56:8b:5a:2c",
+        "address": "2409:4091:a00f:7402:680c:9574:f574:8ed4",
+        "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+        "family": "IPv6",
+        "scopeid": 0
+      },
+      {
+        "name": "Wi-Fi",
+        "internal": false,
+        "mac": "ec:3a:56:8b:5a:2c",
+        "address": "192.168.31.37",
+        "netmask": "255.255.255.0",
+        "family": "IPv4"
+      },
+      {
+        "name": "Loopback Pseudo-Interface 1",
+        "internal": true,
+        "mac": "00:00:00:00:00:00",
+        "address": "::1",
+        "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+        "family": "IPv6",
+        "scopeid": 0
+      },
+      {
+        "name": "Loopback Pseudo-Interface 1",
+        "internal": true,
+        "mac": "00:00:00:00:00:00",
+        "address": "127.0.0.1",
+        "netmask": "255.0.0.0",
+        "family": "IPv4"
+      }
+    ],
+    "host": "CHNMCT773842L"
+  },
+  "javascriptStack": {
+    "message": "Error [ERR_WORKER_INVALID_EXEC_ARGV]: Initiated Worker with invalid execArgv flags: --report-on-fatalerror",
+    "stack": [
+      "at new Worker (node:internal/worker:288:13)",
+      "at ThreadsWorker.start (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\workers\\lib\\threads\\ThreadsWorker.js:38:19)",
+      "at Worker.fork (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\workers\\lib\\Worker.js:90:23)",
+      "at WorkerFarm.startChild (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\workers\\lib\\WorkerFarm.js:229:12)",
+      "at WorkerFarm.startMaxWorkers (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\workers\\lib\\WorkerFarm.js:389:14)",
+      "at new WorkerFarm (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\workers\\lib\\WorkerFarm.js:136:10)",
+      "at createWorkerFarm (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\core\\lib\\Parcel.js:533:10)",
+      "at Parcel._init (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\core\\lib\\Parcel.js:167:20)",
+      "at async Parcel.run (C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\core\\lib\\Parcel.js:208:7)"
+    ],
+    "errorProperties": {
+      "code": "ERR_WORKER_INVALID_EXEC_ARGV"
+    }
+  },
+  "javascriptHeap": {
+    "totalMemory": 521371648,
+    "executableMemory": 16515072,
+    "totalCommittedMemory": 521371648,
+    "availableMemory": 4197138416,
+    "totalGlobalHandlesMemory": 20552,
+    "usedGlobalHandlesMemory": 15168,
+    "usedMemory": 298313200,
+    "memoryLimit": 4496293888,
+    "mallocedMemory": 2138160,
+    "externalMemory": 47757701,
+    "peakMallocedMemory": 20911904,
+    "nativeContextCount": 5,
+    "detachedContextCount": 0,
+    "doesZapGarbage": 0,
+    "heapSpaces": {
+      "read_only_space": {
+        "memorySize": 0,
+        "committedMemory": 0,
+        "capacity": 0,
+        "used": 0,
+        "available": 0
+      },
+      "new_space": {
+        "memorySize": 134217728,
+        "committedMemory": 134217728,
+        "capacity": 67104768,
+        "used": 5960808,
+        "available": 61143960
+      },
+      "old_space": {
+        "memorySize": 291684352,
+        "committedMemory": 291684352,
+        "capacity": 291343904,
+        "used": 203426136,
+        "available": 87917768
+      },
+      "code_space": {
+        "memorySize": 16515072,
+        "committedMemory": 16515072,
+        "capacity": 16513056,
+        "used": 13385472,
+        "available": 3127584
+      },
+      "shared_space": {
+        "memorySize": 0,
+        "committedMemory": 0,
+        "capacity": 0,
+        "used": 0,
+        "available": 0
+      },
+      "trusted_space": {
+        "memorySize": 15863808,
+        "committedMemory": 15863808,
+        "capacity": 15846384,
+        "used": 12689992,
+        "available": 3156392
+      },
+      "shared_trusted_space": {
+        "memorySize": 0,
+        "committedMemory": 0,
+        "capacity": 0,
+        "used": 0,
+        "available": 0
+      },
+      "new_large_object_space": {
+        "memorySize": 241664,
+        "committedMemory": 241664,
+        "capacity": 67108864,
+        "used": 238392,
+        "available": 66870472
+      },
+      "large_object_space": {
+        "memorySize": 62849024,
+        "committedMemory": 62849024,
+        "capacity": 62612400,
+        "used": 62612400,
+        "available": 0
+      },
+      "code_large_object_space": {
+        "memorySize": 0,
+        "committedMemory": 0,
+        "capacity": 0,
+        "used": 0,
+        "available": 0
+      },
+      "shared_large_object_space": {
+        "memorySize": 0,
+        "committedMemory": 0,
+        "capacity": 0,
+        "used": 0,
+        "available": 0
+      },
+      "shared_trusted_large_object_space": {
+        "memorySize": 0,
+        "committedMemory": 0,
+        "capacity": 0,
+        "used": 0,
+        "available": 0
+      },
+      "trusted_large_object_space": {
+        "memorySize": 0,
+        "committedMemory": 0,
+        "capacity": 0,
+        "used": 0,
+        "available": 0
+      }
+    }
+  },
+  "nativeStack": [
+    {
+      "pc": "0x00007ff75e58ece3",
+      "symbol": "node::GetAnonymousMainPath+181843"
+    },
+    {
+      "pc": "0x00007ff75e58c89e",
+      "symbol": "node::GetAnonymousMainPath+172558"
+    },
+    {
+      "pc": "0x00007ff75e590b37",
+      "symbol": "node::TriggerNodeReport+87"
+    },
+    {
+      "pc": "0x00007ff75e5fc7fa",
+      "symbol": "node::OnFatalError+3338"
+    },
+    {
+      "pc": "0x00007ff75e5fd668",
+      "symbol": "node::OnFatalError+7032"
+    },
+    {
+      "pc": "0x00007ff75e5fdd47",
+      "symbol": "node::OnFatalError+8791"
+    },
+    {
+      "pc": "0x000001bb2fdcf64d",
+      "symbol": ""
+    }
+  ],
+  "resourceUsage": {
+    "free_memory": 9050087424,
+    "total_memory": 33511579648,
+    "rss": 908910592,
+    "available_memory": 9050030080,
+    "userCpuSeconds": 53.078,
+    "kernelCpuSeconds": 19.984,
+    "cpuConsumptionPercent": 149.106,
+    "userCpuConsumptionPercent": 108.322,
+    "kernelCpuConsumptionPercent": 40.7837,
+    "maxRss": 1188589568,
+    "pageFaults": {
+      "IORequired": 844696,
+      "IONotRequired": 0
+    },
+    "fsActivity": {
+      "reads": 37796,
+      "writes": 4350
+    }
+  },
+  "uvthreadResourceUsage": {
+    "userCpuSeconds": 30.609,
+    "kernelCpuSeconds": 3.796,
+    "cpuConsumptionPercent": 70.2143,
+    "userCpuConsumptionPercent": 62.4673,
+    "kernelCpuConsumptionPercent": 7.74694,
+    "fsActivity": {
+      "reads": 0,
+      "writes": 0
+    }
+  },
+  "libuv": [
+    {
+      "type": "async",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb727c8240"
+    },
+    {
+      "type": "async",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb727c8600"
+    },
+    {
+      "type": "timer",
+      "is_active": true,
+      "is_referenced": true,
+      "address": "0x000001bb74256c90",
+      "repeat": 0,
+      "firesInMsFromNow": 122,
+      "expired": false
+    },
+    {
+      "type": "check",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb74256d30"
+    },
+    {
+      "type": "idle",
+      "is_active": false,
+      "is_referenced": true,
+      "address": "0x000001bb74256da8"
+    },
+    {
+      "type": "prepare",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb74256e20"
+    },
+    {
+      "type": "check",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb74256e98"
+    },
+    {
+      "type": "async",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb74256f10"
+    },
+    {
+      "type": "tty",
+      "is_active": false,
+      "is_referenced": true,
+      "address": "0x000001bb7cad67f8",
+      "width": 120,
+      "height": 30,
+      "writeQueueSize": 0,
+      "readable": false,
+      "writable": true
+    },
+    {
+      "type": "signal",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb7cb2efa8",
+      "signum": 28,
+      "signal": "SIGWINCH"
+    },
+    {
+      "type": "tty",
+      "is_active": false,
+      "is_referenced": true,
+      "address": "0x000001bb7cacb5a8",
+      "width": 120,
+      "height": 30,
+      "writeQueueSize": 0,
+      "readable": false,
+      "writable": true
+    },
+    {
+      "type": "tty",
+      "is_active": false,
+      "is_referenced": true,
+      "address": "0x000001bb7cd1f688",
+      "writeQueueSize": 0,
+      "readable": true,
+      "writable": false
+    },
+    {
+      "type": "async",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb7cd3c0a0"
+    },
+    {
+      "type": "signal",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb7d501a78",
+      "signum": 22,
+      "signal": "SIGABRT"
+    },
+    {
+      "type": "signal",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb7d5006f8",
+      "signum": 1,
+      "signal": "SIGHUP"
+    },
+    {
+      "type": "signal",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb7d5009f8",
+      "signum": 2,
+      "signal": "SIGINT"
+    },
+    {
+      "type": "signal",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb7d500b78",
+      "signum": 15,
+      "signal": "SIGTERM"
+    },
+    {
+      "type": "timer",
+      "is_active": true,
+      "is_referenced": false,
+      "address": "0x000001bb34415e70",
+      "repeat": 0,
+      "firesInMsFromNow": 2424,
+      "expired": false
+    },
+    {
+      "type": "loop",
+      "is_active": true,
+      "address": "0x00007ff761c52e18",
+      "loopIdleTimeSeconds": 9.15012
+    }
+  ],
+  "workers": [
+  ],
+  "environmentVariables": {
+    "=::": "::\\",
+    "=C:": "C:\\AEM\\Training Projects\\AEM EDS\\appbuilder-aravind-balaji",
+    "=ExitCode": "C0000005",
+    "ALLUSERSPROFILE": "C:\\ProgramData",
+    "APPDATA": "C:\\Users\\aravindbalaji.v\\AppData\\Roaming",
+    "BPPDOMAIN_MANAGER_ASM": "EdrDotNet, Version+406.0.0.0, Culture+neutral, PublicKeyToken+da1b3922653ea916",
+    "BPPDOMAIN_MANAGER_TYPE": "EdrDotNet.EdrAppDomainManager",
+    "CommonProgramFiles": "C:\\Program Files\\Common Files",
+    "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+    "CommonProgramW6432": "C:\\Program Files\\Common Files",
+    "COMPUTERNAME": "CHNMCT773842L",
+    "ComSpec": "C:\\windows\\system32\\cmd.exe",
+    "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+    "EFC_2960_1262719628": "1",
+    "EFC_2960_1592913036": "1",
+    "EFC_2960_2283032206": "1",
+    "EFC_2960_3789132940": "1",
+    "EFC_2960_4126798990": "0",
+    "FPS_BROWSER_APP_PROFILE_STRING": "Internet Explorer",
+    "FPS_BROWSER_USER_PROFILE_STRING": "Default",
+    "HOMEDRIVE": "C:",
+    "HOMEPATH": "\\Users\\aravindbalaji.v",
+    "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot",
+    "LOCALAPPDATA": "C:\\Users\\aravindbalaji.v\\AppData\\Local",
+    "LOGONSERVER": "\\\\CHNMCTGDC02",
+    "MAVEN_HOME": "C:\\CompanyPortalApplication\\apache-maven-3.9.16",
+    "NUMBER_OF_PROCESSORS": "16",
+    "OneDrive": "C:\\Users\\aravindbalaji.v\\OneDrive - Infosys Limited",
+    "OneDriveCommercial": "C:\\Users\\aravindbalaji.v\\OneDrive - Infosys Limited",
+    "OS": "Windows_NT",
+    "Path": "C:\\Program Files\\Eclipse Adoptium\\jre-21.0.13.10002-hotspot\\bin;C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin;C:\\Program Files\\Eclipse Adoptium\\jre-25.0.5.10002-hotspot\\bin;C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.10002-hotspot\\bin;C:\\windows\\system32;C:\\windows;C:\\windows\\System32\\Wbem;C:\\windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\windows\\System32\\OpenSSH\\;C:\\Program Files\\RedHat\\java-21-openjdk-21.0.10.0.7-1\\bin;C:\\CompanyPortalApplication\\apache-maven-3.9.16\\bin;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs\\;C:\\CompanyPortalApplication\\apache-maven-3.10.0-bin\\apache-maven-3.10.0\\bin;C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\\bin;C:\\windows\\system32;C:\\windows;C:\\windows\\System32\\Wbem;C:\\windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\windows\\System32\\OpenSSH\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs\\;C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\\bin;C:\\windows\\system32;C:\\windows;C:\\windows\\System32\\Wbem;C:\\windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\windows\\System32\\OpenSSH\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs\\;C:\\windows\\system32;C:\\windows;C:\\windows\\System32\\Wbem;C:\\windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\windows\\System32\\OpenSSH\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs\\;C:\\windows\\system32;C:\\windows;C:\\windows\\System32\\Wbem;C:\\windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\windows\\System32\\OpenSSH\\;C:\\Program Files\\nodejs\\;C:\\Program Files\\Git\\cmd;C:\\Users\\aravindbalaji.v\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\aravindbalaji.v\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm;C:\\Users\\Aravi",
+    "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+    "PROCESSOR_ARCHITECTURE": "AMD64",
+    "PROCESSOR_IDENTIFIER": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "PROCESSOR_LEVEL": "25",
+    "PROCESSOR_REVISION": "7502",
+    "ProgramData": "C:\\ProgramData",
+    "ProgramFiles": "C:\\Program Files",
+    "ProgramFiles(x86)": "C:\\Program Files (x86)",
+    "ProgramW6432": "C:\\Program Files",
+    "PROMPT": "$P$G",
+    "PSModulePath": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files (x86)\\Microsoft Purview Information Protection\\Powershell",
+    "PUBLIC": "C:\\Users\\Public",
+    "SESSIONNAME": "Console",
+    "STTASKFOLDERPATH": "\\Ivanti\\PatchSDK\\Deployments\\515C6948-014F-4397-B16F-F64B89ABE902_143",
+    "SystemDrive": "C:",
+    "SystemRoot": "C:\\windows",
+    "TEMP": "C:\\Users\\aravindbalaji.v\\AppData\\Local\\Temp",
+    "TMP": "C:\\Users\\aravindbalaji.v\\AppData\\Local\\Temp",
+    "UATDATA": "C:\\windows\\CCM\\UATData\\D9F8C395-CAB8-491d-B8AC-179A1FE1BE77",
+    "USERDNSDOMAIN": "AD.INFOSYS.COM",
+    "USERDOMAIN": "ITLINFOSYS",
+    "USERDOMAIN_ROAMINGPROFILE": "ITLINFOSYS",
+    "USERNAME": "aravindbalaji.v",
+    "USERPROFILE": "C:\\Users\\aravindbalaji.v",
+    "windir": "C:\\windows"
+  },
+  "sharedObjects": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\windows\\SYSTEM32\\ntdll.dll",
+    "C:\\windows\\System32\\KERNEL32.DLL",
+    "C:\\windows\\System32\\KERNELBASE.dll",
+    "C:\\windows\\System32\\CRYPT32.dll",
+    "C:\\windows\\System32\\ucrtbase.dll",
+    "C:\\windows\\System32\\WS2_32.dll",
+    "C:\\windows\\System32\\RPCRT4.dll",
+    "C:\\windows\\System32\\USER32.dll",
+    "C:\\windows\\System32\\win32u.dll",
+    "C:\\windows\\System32\\GDI32.dll",
+    "C:\\windows\\System32\\gdi32full.dll",
+    "C:\\windows\\System32\\msvcp_win.dll",
+    "C:\\windows\\System32\\ADVAPI32.dll",
+    "C:\\windows\\System32\\msvcrt.dll",
+    "C:\\windows\\System32\\sechost.dll",
+    "C:\\windows\\SYSTEM32\\dbghelp.dll",
+    "C:\\windows\\System32\\SHELL32.dll",
+    "C:\\windows\\System32\\combase.dll",
+    "C:\\windows\\SYSTEM32\\IPHLPAPI.DLL",
+    "C:\\windows\\System32\\ole32.dll",
+    "C:\\windows\\System32\\OLEAUT32.dll",
+    "C:\\windows\\SYSTEM32\\USERENV.dll",
+    "C:\\windows\\SYSTEM32\\WINMM.dll",
+    "C:\\windows\\SYSTEM32\\dbgcore.DLL",
+    "C:\\windows\\SYSTEM32\\CRYPTBASE.DLL",
+    "C:\\windows\\System32\\IMM32.DLL",
+    "C:\\windows\\SYSTEM32\\powrprof.dll",
+    "C:\\windows\\SYSTEM32\\UMPDC.dll",
+    "C:\\windows\\System32\\bcryptprimitives.dll",
+    "C:\\windows\\system32\\uxtheme.dll",
+    "C:\\windows\\system32\\mswsock.dll",
+    "C:\\windows\\SYSTEM32\\CRYPTSP.dll",
+    "C:\\windows\\system32\\rsaenh.dll",
+    "C:\\windows\\SYSTEM32\\kernel.appcore.dll",
+    "C:\\windows\\SYSTEM32\\profapi.dll",
+    "C:\\windows\\SYSTEM32\\SspiCli.dll",
+    "\\\\?\\C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\source-map\\parcel_sourcemap_node\\artifacts\\index.win32-x64-msvc.node",
+    "C:\\windows\\SYSTEM32\\VCRUNTIME140.dll",
+    "\\\\?\\C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\rust-win32-x64-msvc\\parcel-node-bindings.win32-x64-msvc.node",
+    "C:\\windows\\SYSTEM32\\bcrypt.dll",
+    "C:\\windows\\System32\\NSI.dll",
+    "C:\\windows\\SYSTEM32\\dhcpcsvc6.DLL",
+    "C:\\windows\\SYSTEM32\\dhcpcsvc.DLL",
+    "C:\\windows\\SYSTEM32\\DNSAPI.dll",
+    "C:\\windows\\SYSTEM32\\DSPARSE.dll",
+    "C:\\Windows\\System32\\rasadhlp.dll",
+    "C:\\windows\\System32\\fwpuclnt.dll",
+    "\\\\?\\C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@parcel\\watcher-win32-x64\\watcher.node",
+    "\\\\?\\C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@swc\\core-win32-x64-msvc\\swc.win32-x64-msvc.node",
+    "C:\\windows\\SYSTEM32\\ntmarta.dll",
+    "C:\\Users\\aravindbalaji.v\\AppData\\Local\\swc\\swc-native-S-1-5-21-266749940-1637964444-929701000-7235562\\v1\\a22cc889954e3af3146c722fcb580f75ea626cb02f7d55f6c43a22c5bf344b8937d29cd087d4914b3985e22600c1e238c12b14a3cdc0c84d449846b64fa46cba.node",
+    "\\\\?\\C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@msgpackr-extract\\msgpackr-extract-win32-x64\\node.napi.node",
+    "\\\\?\\C:\\Users\\aravindbalaji.v\\AppData\\Roaming\\npm\\node_modules\\@adobe\\aio-cli\\node_modules\\@lmdb\\lmdb-win32-x64\\node.napi.node",
+    "C:\\windows\\system32\\napinsp.dll",
+    "C:\\windows\\System32\\winrnr.dll",
+    "C:\\windows\\system32\\nlansp_c.dll",
+    "C:\\windows\\system32\\wshbth.dll"
+  ]
+}

@@ -1,0 +1,121 @@
+- Updating log forwarding configuration
+i Log forwarding is not updated: no configuration is provided
+- Building actions for 'application'
+√ Built 7 action(s) for 'application'
+- Building web assets
+i bundling C:\AEM\Training Projects\AEM EDS\appbuilder-aravind-balaji\web-src/**/*.html
+- Building web assets
+√ Building web assets for 'application'
+- Deploying actions for 'application'
+i Info: Deploying package [AppBuilder]...
+- Deploying actions for 'application'
+i Info: package [AppBuilder] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Info: Deploying action [AppBuilder/bulkAddCategory]...
+- Deploying actions for 'application'
+i Info: action [AppBuilder/bulkAddCategory] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Info: Deploying action [AppBuilder/bulkAddProducts]...
+- Deploying actions for 'application'
+i Info: action [AppBuilder/bulkAddProducts] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Info: Deploying action [AppBuilder/register]...
+- Deploying actions for 'application'
+i Info: action [AppBuilder/register] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Info: Deploying action [AppBuilder/login]...
+- Deploying actions for 'application'
+i Info: action [AppBuilder/login] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Info: Deploying action [AppBuilder/profile]...
+- Deploying actions for 'application'
+i Info: action [AppBuilder/profile] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Info: Deploying action [AppBuilder/graphql]...
+- Deploying actions for 'application'
+i Info: action [AppBuilder/graphql] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Info: Deploying action [AppBuilder/__secured_generic]...
+- Deploying actions for 'application'
+i Info: action [AppBuilder/__secured_generic] has been successfully deployed.
+
+- Deploying actions for 'application'
+i Success: Deployment completed successfully.
+- Deploying actions for 'application'
+√ Deployed 7 action(s) for 'application'
+- Deploying web assets for 'application'
+i warning: an existing deployment will be overwritten
+- Deploying web assets for 'application'
+i deploying button.1aee885b.css
+- Deploying web assets for 'application'
+i deploying button.1aee885b.css.map
+- Deploying web assets for 'application'
+i deploying 404.html
+- Deploying web assets for 'application'
+i deploying button.f0f5a453.css.map
+- Deploying web assets for 'application'
+i deploying Inter-Regular.a443b269.ttf
+- Deploying web assets for 'application'
+i deploying Inter-Bold.8fe04c55.ttf
+- Deploying web assets for 'application'
+i deploying web-src.c2077b80.css.map
+- Deploying web assets for 'application'
+i deploying index.html
+- Deploying web assets for 'application'
+i deploying src\html\form-controls.html
+- Deploying web assets for 'application'
+i deploying src\html\button.html
+- Deploying web assets for 'application'
+i deploying Inter-Medium.e4da7c6d.ttf
+- Deploying web assets for 'application'
+i deploying login-image.b355b576.webp
+- Deploying web assets for 'application'
+i deploying web-src.c2077b80.css
+- Deploying web assets for 'application'
+i deploying Inter-SemiBold.f3c1febd.ttf
+- Deploying web assets for 'application'
+i deploying register-banner.045d461f.webp
+- Deploying web assets for 'application'
+i deploying web-src.a48e576f.js
+- Deploying web assets for 'application'
+i deploying form-controls.8ec7d1c5.css.map
+- Deploying web assets for 'application'
+i deploying form-controls.8ec7d1c5.css
+- Deploying web assets for 'application'
+i deploying button.f0f5a453.css
+- Deploying web assets for 'application'
+i deploying web-src.a48e576f.js.map
+- Deploying web assets for 'application'
+√ Deploying web assets for 'application'
+√ All static assets for the App Builder application in workspace: application were successfully deployed to the CDN. Files deployed :
+  • 4 HTML page(s)
+  • 4 CSS file(s)
+  • 5 .map file(s)
+  • 4 .ttf file(s)
+  • 2 .webp image(s)
+  • 2 file(s) without extension
+  • 1 Javascript file(s)
+
+Your deployed actions:
+web actions:
+  -> https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/bulkAddCategory
+  -> https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/bulkAddProducts
+  -> https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/register
+  -> https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/login
+  -> https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/profile
+  -> https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/graphql
+non-web actions:
+  -> AppBuilder/__secured_generic
+To view your deployed application:
+  -> https://266146-aravindappbuilder-stage.adobeio-static.net/index.html
+To view your deployed application in the Experience Cloud shell:
+  -> https://experience.adobe.com/?devMode=true#/custom-apps/?localDevUrl=https://266146-aravindappbuilder-stage.adobeio-static.net/index.html
+skipping publish phase...
+Successful deployment 🏄

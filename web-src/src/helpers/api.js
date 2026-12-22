@@ -1,14 +1,58 @@
+const BASE_URL = process.env.API_BASE_URL
 
-const BASE_URL = process.env.API_BASE_URL 
+const buildUrl = (endpoint) => {
+  if (!BASE_URL) {
+    throw new Error('API_BASE_URL is not configured')
+  }
 
-const buildUrl = (endpoint) =>  `${BASE_URL}/${endpoint.replace(/^\//, '')}`
+  return `${BASE_URL.replace(/\/$/, '')}/${endpoint.replace(/^\//, '')}`
+}
+
+function getErrorMessage (result, status, method) {
+  if (typeof result?.error === 'string') {
+    return result.error
+  }
+
+  if (typeof result?.error?.message === 'string') {
+    return result.error.message
+  }
+
+  if (typeof result?.body?.error === 'string') {
+    return result.body.error
+  }
+
+  if (typeof result?.message === 'string') {
+    return result.message
+  }
+
+  return `${method} request failed (${status})`
+}
 
 /**
- * GET API request
+ * Handle API responses.
+ */
+async function handleResponse (response, method) {
+  const result = await response.json().catch(() => ({}))
+
+  if (!response.ok) {
+    const error = new Error(
+      getErrorMessage(result, response.status, method)
+    )
+
+    error.status = response.status
+    error.data = result
+
+    throw error
+  }
+
+  return result
+}
+
+/**
+ * GET API request.
  */
 export async function getRequest (endpoint, params = {}, headers = {}) {
   const query = new URLSearchParams(params).toString()
-
   const url = buildUrl(endpoint)
 
   const requestUrl = query
@@ -29,21 +73,11 @@ export async function getRequest (endpoint, params = {}, headers = {}) {
     throw new Error('Network error. Please check your connection.')
   }
 
-  const result = await response.json().catch(() => ({}))
-
-  if (!response.ok) {
-    throw new Error(
-      result?.error?.message ||
-      result?.message ||
-      `GET request failed (${response.status})`
-    )
-  }
-
-  return result
+  return handleResponse(response, 'GET')
 }
 
 /**
- * POST API request
+ * POST API request.
  */
 export async function postRequest (endpoint, data = {}, headers = {}) {
   const url = buildUrl(endpoint)
@@ -64,15 +98,5 @@ export async function postRequest (endpoint, data = {}, headers = {}) {
     throw new Error('Network error. Please check your connection.')
   }
 
-  const result = await response.json().catch(() => ({}))
-
-  if (!response.ok) {
-    throw new Error(
-      result?.error?.message ||
-      result?.message ||
-      `POST request failed (${response.status})`
-    )
-  }
-
-  return result
+  return handleResponse(response, 'POST')
 }

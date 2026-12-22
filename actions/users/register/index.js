@@ -71,7 +71,7 @@ async function register(params) {
 
     if (result.insertedId) {
       return successResponse(201, {
-        message: 'User registered successfully'
+        message: 'Registration successful!'
       }, headers)
     }
 
