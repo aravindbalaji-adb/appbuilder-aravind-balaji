@@ -1,16 +1,13 @@
 /* =========================================
    BASE
 ========================================= */
-
-.site-footer,
-.site-footer * {
-  box-sizing: border-box;
-}
-
+ 
 .site-footer {
   width: 100%;
   background: var(--color-surface);
   color: var(--color-text);
+  border-top: 1px solid var(--color-border);
+
 }
 
 .site-footer p,

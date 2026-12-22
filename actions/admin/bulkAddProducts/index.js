@@ -5,6 +5,7 @@ const connectDB = require('../../utils/config')
 const { addDocumentsToCollection } = require('../../utils/db')
 const { successResponse, errorResponse } = require('../../utils/utils')
 const { corsHeaders } = require('../../utils/http')
+const { handlePreflight } = require('../../utils/http')
 const { validateRequest } = require('../../utils/validation')
 
 async function bulkAddProducts(params) {
@@ -13,7 +14,12 @@ async function bulkAddProducts(params) {
     })
 
     const headers = corsHeaders(params)
+  // Handle CORS preflight
+  const preflightResponse = handlePreflight(params, headers)
 
+  if (preflightResponse) {
+    return preflightResponse
+  }
     try {
         const { products } = params
 

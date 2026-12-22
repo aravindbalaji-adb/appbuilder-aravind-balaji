@@ -1,6 +1,7 @@
 'use strict'
 
 const { Core } = require('@adobe/aio-sdk')
+const { handlePreflight } = require('../../utils/http')
 const connectDB = require('../../utils/config')
 const { addDocumentsToCollection } = require('../../utils/db')
 const { successResponse, errorResponse } = require('../../utils/utils')
@@ -13,7 +14,12 @@ async function bulkAddCategory(params) {
   })
 
   const headers = corsHeaders(params)
+  // Handle CORS preflight
+  const preflightResponse = handlePreflight(params, headers)
 
+  if (preflightResponse) {
+    return preflightResponse
+  }
   try {
     const { categories } = params
 
@@ -64,6 +70,7 @@ async function bulkAddCategory(params) {
       message: 'Categories added successfully',
       count: documents.length
     }, headers)
+    
 
   } catch (error) {
     logger.error('Category ingestion failed:', error)

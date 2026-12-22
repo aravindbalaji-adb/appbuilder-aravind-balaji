@@ -8,7 +8,7 @@
       "name": "Mobiles",
       "slug": "mobiles",
       "sortOrder": 1,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category1.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-mobile.webp"
     },
     {
       "path": "/category/laptops",
@@ -18,7 +18,7 @@
       "name": "Laptops",
       "slug": "laptops",
       "sortOrder": 2,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category2.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-laptop.webp"
     },
     {
       "path": "/category/tablets",
@@ -28,7 +28,7 @@
       "name": "Tablets",
       "slug": "tablets",
       "sortOrder": 3,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category3.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-tablet.webp"
     },
     {
       "path": "/category/audio",
@@ -38,7 +38,7 @@
       "name": "Audio",
       "slug": "audio",
       "sortOrder": 4,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category4.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-audio.webp"
     },
     {
       "path": "/category/televisions",
@@ -48,7 +48,7 @@
       "name": "Televisions",
       "slug": "televisions",
       "sortOrder": 5,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category5.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-televisions.webp"
     },
     {
       "path": "/category/air-conditioners",
@@ -58,7 +58,7 @@
       "name": "Air Conditioners",
       "slug": "air-conditioners",
       "sortOrder": 6,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category6.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-air-conditioners.webp"
     },
     {
       "path": "/category/refrigerators",
@@ -68,7 +68,7 @@
       "name": "Refrigerators",
       "slug": "refrigerators",
       "sortOrder": 7,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category7.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-refrigerators.webp"
     },
     {
       "path": "/category/small-appliances",
@@ -78,7 +78,7 @@
       "name": "Small Appliances",
       "slug": "small-appliances",
       "sortOrder": 8,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/category/category8.webp"
+      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-small-appliances.webp"
     }
   ]
 }

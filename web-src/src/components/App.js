@@ -18,12 +18,12 @@ import {
 
 import SideBar from './SideBar'
 import ActionsForm from './ActionsForm'
-import { Home } from './Home'
 import { About } from './About'
 import Register from '../pages/auth/Register/Register'
 import { ToastProvider } from './Toast'
 import Header from './Header'
 import Footer from './Footer'
+import Home from '../pages/Home/Home'
 import ProductListing from '../pages/ProductListing'
 import ProductDetails from '../pages/ProductDetails'
 
@@ -64,7 +64,6 @@ function AppContent(props) {
         padding={showSidebar ? 'size-200' : 'size-0'}
       >
         <Routes>
-          <Route path='/' element={<Navigate to='/login' replace />} />
 
           <Route
             path='/register'
@@ -85,8 +84,9 @@ function AppContent(props) {
             }
           />
 
-          <Route element={<ShopLayout />}>
             <Route path='/about' element={<About />} />
+          <Route element={<ShopLayout />}>
+            <Route path='/' element={<Home />} />
             <Route path="/products" element={<ProductListing />} />
             <Route path="/products/:id" element={<ProductDetails />} />
           </Route>

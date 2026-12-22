@@ -143,7 +143,7 @@ export default function Login() {
 
       toast.success(result?.message || "Login successful");
 
-      navigate("/products", { replace: true });
+      navigate("/", { replace: true });
     } catch (error) {
       toast.danger(
         error instanceof Error

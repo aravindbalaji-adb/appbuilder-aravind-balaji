@@ -1,3 +1,5 @@
+import { getAuthCookie } from './cookies'
+
 const BASE_URL = process.env.API_BASE_URL
 
 const buildUrl = (endpoint) => {
@@ -8,7 +10,7 @@ const buildUrl = (endpoint) => {
   return `${BASE_URL.replace(/\/$/, '')}/${endpoint.replace(/^\//, '')}`
 }
 
-function getErrorMessage (result, status, method) {
+function getErrorMessage(result, status) {
   if (typeof result?.error === 'string') {
     return result.error
   }
@@ -25,18 +27,19 @@ function getErrorMessage (result, status, method) {
     return result.message
   }
 
-  return `${method} request failed (${status})`
+  if (status === 401) {
+    return 'Your session has expired. Please sign in again.'
+  }
+
+  return `Request failed (${status})`
 }
 
-/**
- * Handle API responses.
- */
-async function handleResponse (response, method) {
+async function handleResponse(response) {
   const result = await response.json().catch(() => ({}))
 
   if (!response.ok) {
     const error = new Error(
-      getErrorMessage(result, response.status, method)
+      getErrorMessage(result, response.status)
     )
 
     error.status = response.status
@@ -49,9 +52,14 @@ async function handleResponse (response, method) {
 }
 
 /**
- * GET API request.
+ * GET request
  */
-export async function getRequest (endpoint, params = {}, headers = {}) {
+export async function getRequest(
+  endpoint,
+  params = {},
+  headers = {},
+  authenticated = false
+) {
   const query = new URLSearchParams(params).toString()
   const url = buildUrl(endpoint)
 
@@ -59,44 +67,68 @@ export async function getRequest (endpoint, params = {}, headers = {}) {
     ? `${url}${url.includes('?') ? '&' : '?'}${query}`
     : url
 
+  const requestHeaders = {
+    Accept: 'application/json',
+    ...headers
+  }
+
+  if (authenticated) {
+    const token = getAuthCookie()
+
+    if (!token) {
+      throw new Error('Please sign in to continue.')
+    }
+
+    requestHeaders.Authorization = `Bearer ${token}`
+  }
+
   let response
 
   try {
     response = await fetch(requestUrl, {
       method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        ...headers
-      }
+      headers: requestHeaders
     })
   } catch {
     throw new Error('Network error. Please check your connection.')
   }
 
-  return handleResponse(response, 'GET')
+  return handleResponse(response)
 }
 
 /**
- * POST API request.
+ * POST request
  */
-export async function postRequest (endpoint, data = {}, headers = {}) {
+ 
+export async function postRequest(
+  endpoint,
+  data = {},
+  headers = {},
+  authenticated = false
+) {
   const url = buildUrl(endpoint)
 
-  let response
-
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        ...headers
-      },
-      body: JSON.stringify(data)
-    })
-  } catch {
-    throw new Error('Network error. Please check your connection.')
+  const requestHeaders = {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
+    ...headers
   }
 
-  return handleResponse(response, 'POST')
+  if (authenticated) {
+    const token = getAuthCookie()
+
+    if (!token) {
+      throw new Error('Authentication token not found. Please sign in.')
+    }
+
+    requestHeaders.Authorization = `Bearer ${token}`
+  }
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: requestHeaders,
+    body: JSON.stringify(data)
+  })
+
+  return handleResponse(response)
 }
