@@ -44,11 +44,19 @@ const typeDefs = `
     hasPreviousPage: Boolean
   }
 
+  
+  type BrandFacet {
+  name: String!
+  count: Int!
+  }
+
   type ProductsResponse {
     message: String
     products: [Product]
     pagination: Pagination
+    brandFacets: [BrandFacet!]
   }
+  
 
   type Query {
     categories(
@@ -69,6 +77,7 @@ const typeDefs = `
       category: String
       categoryId: String
       brand: String
+      brands: [String!]
       minPrice: Float
       maxPrice: Float
       page: Int
@@ -80,6 +89,7 @@ const typeDefs = `
       category: String!
       slug: String!
     ): Product
+
   }
 `
 

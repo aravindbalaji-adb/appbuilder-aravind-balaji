@@ -1,5 +1,10 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 
 import FormControl from "../FormControl";
 import Button from "../Button";
@@ -13,27 +18,82 @@ export default function Header({
   wishlistCount = 0,
   userName = "",
 }) {
-  const [search, setSearch] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+
   const { siteName } = siteInfo;
+
+  const [search, setSearch] = useState(searchParams.get("search") || "");
+
+
+  useEffect(() => {
+    setSearch(searchParams.get("search") || "");
+  }, [location.search]);
 
   const handleSearch = (event) => {
     event.preventDefault();
 
     const query = search.trim();
 
-    if (!query) return;
+    const categoryMatch = location.pathname.match(/^\/category\/([^/]+)\/?$/);
 
-    navigate(`/products?search=${encodeURIComponent(query)}`);
+    if (categoryMatch) {
+      const next = new URLSearchParams(location.search);
+
+      if (query) {
+        next.set("search", query);
+      } else {
+        next.delete("search");
+      }
+
+      next.delete("page");
+
+      const queryString = next.toString();
+
+      navigate(`${location.pathname}${queryString ? `?${queryString}` : ""}`);
+
+      return;
+    }
+
+    if (query) {
+      navigate(`/products?search=${encodeURIComponent(query)}`);
+    } else {
+      navigate("/products");
+    }
   };
 
+  const handleSearchChange = (event) => {
+    const value = event.target.value;
+
+    setSearch(value);
+
+    if (value !== "") return;
+
+    const next = new URLSearchParams(location.search);
+
+    next.delete("search");
+    next.delete("page");
+
+    const queryString = next.toString();
+
+    navigate(`${location.pathname}${queryString ? `?${queryString}` : ""}`, {
+      replace: true,
+    });
+  };
   return (
     <header className="site-header">
       <div className="site-header-container">
-        <Link to="/products" className="site-header-brand">
+        {/* LOGO */}
+        <Link
+          to="/"
+          className="site-header-brand"
+          aria-label={`${siteName} home`}
+        >
           <img src={logo} alt={siteName} />
         </Link>
 
+        {/* SEARCH */}
         <form
           className="site-header-search"
           role="search"
@@ -44,7 +104,7 @@ export default function Header({
             name="search"
             size="sm"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={handleSearchChange}
             placeholder="Search for products, brands and more..."
             aria-label="Search products"
           />
@@ -60,17 +120,16 @@ export default function Header({
           </Button>
         </form>
 
+        {/* NAVIGATION */}
         <nav className="site-header-actions" aria-label="Account and shopping">
-          <Link
-            to="/category/mobiles"
-            className="site-header-action"
-            aria-label="shop"
-          >
+          <Link to="/category/mobiles" className="site-header-action">
             <span className="site-header-menu link">Shop</span>
           </Link>
-          <Link to="/help" className="site-header-action" aria-label="help">
+
+          <Link to="/help" className="site-header-action">
             <span className="site-header-menu link">Help</span>
           </Link>
+
           <Link
             to="/profile"
             className="site-header-action"

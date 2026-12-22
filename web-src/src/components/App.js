@@ -24,7 +24,7 @@ import { ToastProvider } from './Toast'
 import Header from './Header'
 import Footer from './Footer'
 import Home from '../pages/Home/Home'
-import ProductListing from '../pages/ProductListing'
+import ProductListing from '../pages/ProductListing/ProductListing'
 import ProductDetails from '../pages/ProductDetails'
 
 function ShopLayout() {
@@ -84,10 +84,13 @@ function AppContent(props) {
             }
           />
 
-            <Route path='/about' element={<About />} />
+          <Route path='/about' element={<About />} />
           <Route element={<ShopLayout />}>
             <Route path='/' element={<Home />} />
-            <Route path="/products" element={<ProductListing />} />
+            <Route
+              path='/category/:slug'
+              element={<ProductListing />}
+            />
             <Route path="/products/:id" element={<ProductDetails />} />
           </Route>
         </Routes>

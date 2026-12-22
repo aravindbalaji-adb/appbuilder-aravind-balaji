@@ -18,7 +18,10 @@ const {
 const COLLECTION = 'products'
 const CATEGORY_COLLECTION = 'categories'
 
-// Resolve category dynamically
+// ========================================
+// RESOLVE CATEGORY DYNAMICALLY
+// ========================================
+
 async function resolveCategory(client, category) {
   const value = category.trim()
 
@@ -29,7 +32,7 @@ async function resolveCategory(client, category) {
     $options: 'i'
   }
 
-  return await getDocumentFromCollection(
+  return getDocumentFromCollection(
     client,
     CATEGORY_COLLECTION,
     {
@@ -43,7 +46,38 @@ async function resolveCategory(client, category) {
   )
 }
 
-// Build product query
+// ========================================
+// NORMALIZE SELECTED BRANDS
+// ========================================
+
+function normalizeBrands(brands) {
+  if (!Array.isArray(brands)) {
+    return []
+  }
+
+  const uniqueBrands = new Map()
+
+  brands.forEach((brand) => {
+    if (typeof brand !== 'string') return
+
+    const value = brand.trim()
+
+    if (!value) return
+
+    const key = value.toLowerCase()
+
+    if (!uniqueBrands.has(key)) {
+      uniqueBrands.set(key, value)
+    }
+  })
+
+  return Array.from(uniqueBrands.values())
+}
+
+// ========================================
+// BUILD PRODUCT QUERY
+// ========================================
+
 function buildProductQuery(params, categoryDocument = null) {
   const query = {}
 
@@ -52,7 +86,12 @@ function buildProductQuery(params, categoryDocument = null) {
   const categoryId = (params.categoryId || '').trim()
   const brand = (params.brand || '').trim()
 
-  // Search by product name or title
+  const brands = normalizeBrands(params.brands)
+
+  // ========================================
+  // SEARCH
+  // ========================================
+
   if (search) {
     const regex = {
       $regex: escapeRegex(search),
@@ -65,7 +104,10 @@ function buildProductQuery(params, categoryDocument = null) {
     ]
   }
 
-  // Category filtering
+  // ========================================
+  // CATEGORY
+  // ========================================
+
   if (categoryId) {
     query.categoryId = categoryId
   } else if (category) {
@@ -83,15 +125,35 @@ function buildProductQuery(params, categoryDocument = null) {
     }
   }
 
-  // Brand filtering
-  if (brand) {
+  // ========================================
+  // MULTI-BRAND FILTER
+  // ========================================
+
+  if (brands.length > 0) {
+    // OR between selected brands.
+    // AND with category, search and price filters.
+    query.$and = [
+      {
+        $or: brands.map((value) => ({
+          brand: {
+            $regex: `^${escapeRegex(value)}$`,
+            $options: 'i'
+          }
+        }))
+      }
+    ]
+  } else if (brand) {
+    // Backward compatibility for single-brand requests
     query.brand = {
       $regex: `^${escapeRegex(brand)}$`,
       $options: 'i'
     }
   }
 
-  // Price filtering
+  // ========================================
+  // PRICE FILTER
+  // ========================================
+
   if (
     params.minPrice != null ||
     params.maxPrice != null
@@ -110,12 +172,122 @@ function buildProductQuery(params, categoryDocument = null) {
   return query
 }
 
-// GraphQL Product Resolver
+// ========================================
+// BUILD BRAND FACET QUERY
+// ========================================
+
+function buildBrandFacetQuery(params, categoryDocument) {
+  // Preserve category, search and price filters.
+  // Remove selected brand filters so all available
+  // brands remain visible in the sidebar.
+
+  return buildProductQuery(
+    {
+      ...params,
+      brand: '',
+      brands: []
+    },
+    categoryDocument
+  )
+}
+
+// ========================================
+// EXTRACT BRAND FACETS
+// ========================================
+
+function extractBrandFacets(products = []) {
+  const brandCounts = new Map()
+
+  products.forEach((product) => {
+    if (typeof product?.brand !== 'string') {
+      return
+    }
+
+    const name = product.brand.trim()
+
+    if (!name) return
+
+    const key = name.toLowerCase()
+
+    const existing = brandCounts.get(key)
+
+    if (existing) {
+      existing.count += 1
+    } else {
+      brandCounts.set(key, {
+        name,
+        count: 1
+      })
+    }
+  })
+
+  return Array.from(brandCounts.values())
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
+// ========================================
+// GET BRAND FACETS
+// ========================================
+
+async function getBrandFacets(
+  client,
+  params,
+  categoryDocument
+) {
+  const facetQuery = buildBrandFacetQuery(
+    params,
+    categoryDocument
+  )
+
+  // Count every matching document, not just
+  // the current product listing page.
+  const total = await countDocumentsInCollection(
+    client,
+    COLLECTION,
+    facetQuery
+  )
+
+  if (total === 0) {
+    return []
+  }
+
+  // This implementation is suitable for the
+  // current small QuickKart training catalog.
+  // The DB helper must honor the supplied limit.
+  const facetProducts = await getDocumentsFromCollection(
+    client,
+    COLLECTION,
+    facetQuery,
+    {
+      skip: 0,
+      limit: total
+    }
+  )
+
+  if (
+    !Array.isArray(facetProducts) ||
+    facetProducts.length !== total
+  ) {
+    throw new Error(
+      'Unable to retrieve complete brand facets'
+    )
+  }
+
+  return extractBrandFacets(facetProducts)
+}
+
+// ========================================
+// GRAPHQL PRODUCT RESOLVER
+// ========================================
+
 async function getProducts(params = {}, context = {}) {
   let client
 
   try {
-    // Reuse existing validation
+    // ========================================
+    // VALIDATION
+    // ========================================
+
     const errors = validateGetProducts(params)
 
     if (errors.length > 0) {
@@ -127,18 +299,62 @@ async function getProducts(params = {}, context = {}) {
       })
     }
 
-    // Pagination
+    // ========================================
+    // PAGINATION
+    // ========================================
+
     const page = Number(params.page ?? 1)
     const limit = Number(params.limit ?? 12)
+
+    if (
+      !Number.isSafeInteger(page) ||
+      page < 1 ||
+      !Number.isSafeInteger(limit) ||
+      limit < 1 ||
+      limit > 50
+    ) {
+      throw new GraphQLError(
+        'Invalid pagination parameters',
+        {
+          extensions: {
+            code: 'BAD_USER_INPUT'
+          }
+        }
+      )
+    }
+
     const skip = (page - 1) * limit
 
-    // Sorting
+    // ========================================
+    // SORTING
+    // ========================================
+
     const sort = params.sort ?? 'newest'
 
-    // Connect database
+    if (!Object.prototype.hasOwnProperty.call(
+      SORT_OPTIONS,
+      sort
+    )) {
+      throw new GraphQLError(
+        'Invalid sort option',
+        {
+          extensions: {
+            code: 'BAD_USER_INPUT'
+          }
+        }
+      )
+    }
+
+    // ========================================
+    // CONNECT DATABASE
+    // ========================================
+
     client = await connectDB(context.params || {})
 
-    // Resolve category dynamically
+    // ========================================
+    // RESOLVE CATEGORY
+    // ========================================
+
     let categoryDocument = null
 
     if (params.category && !params.categoryId) {
@@ -148,13 +364,19 @@ async function getProducts(params = {}, context = {}) {
       )
     }
 
-    // Build database query
+    // ========================================
+    // BUILD PRODUCT FILTER
+    // ========================================
+
     const query = buildProductQuery(
       params,
       categoryDocument
     )
 
-    // Retrieve products
+    // ========================================
+    // GET FILTERED PRODUCTS
+    // ========================================
+
     const products = await getDocumentsFromCollection(
       client,
       COLLECTION,
@@ -166,7 +388,10 @@ async function getProducts(params = {}, context = {}) {
       }
     )
 
-    // Count matching products
+    // ========================================
+    // COUNT FILTERED PRODUCTS
+    // ========================================
+
     const total = await countDocumentsInCollection(
       client,
       COLLECTION,
@@ -175,19 +400,37 @@ async function getProducts(params = {}, context = {}) {
 
     const totalPages = Math.ceil(total / limit)
 
+    // ========================================
+    // GET BRAND FACETS
+    // ========================================
+
+    const brandFacets = await getBrandFacets(
+      client,
+      params,
+      categoryDocument
+    )
+
+    // ========================================
+    // RETURN RESPONSE
+    // ========================================
+
     return {
       message: 'Products retrieved successfully',
+
       products,
+
       pagination: {
         page,
         limit,
         total,
         totalPages,
         hasNextPage: page < totalPages,
-        hasPreviousPage: page > 1 && page <= totalPages
-      }
-    }
+        hasPreviousPage:
+          page > 1 && page <= totalPages
+      },
 
+      brandFacets
+    }
   } catch (error) {
     if (context.logger) {
       context.logger.error(
@@ -199,12 +442,14 @@ async function getProducts(params = {}, context = {}) {
       throw error
     }
 
-    throw new GraphQLError('Unable to retrieve products', {
-      extensions: {
-        code: 'INTERNAL_SERVER_ERROR'
+    throw new GraphQLError(
+      'Unable to retrieve products',
+      {
+        extensions: {
+          code: 'INTERNAL_SERVER_ERROR'
+        }
       }
-    })
-
+    )
   } finally {
     if (client) {
       try {

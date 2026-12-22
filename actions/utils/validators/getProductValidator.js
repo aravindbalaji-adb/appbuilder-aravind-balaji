@@ -10,7 +10,7 @@ const SORT_OPTIONS = {
 }
 // Escape regex special characters
 function escapeRegex(value) {
-    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 function validateGetProducts(params = {}) {
@@ -49,6 +49,22 @@ function validateGetProducts(params = {}) {
     (typeof brand !== 'string' || brand.trim().length > 100)
   ) {
     errors.push('brand must be a string with maximum 100 characters')
+  }
+
+  if (params.brands !== undefined) {
+    if (!Array.isArray(params.brands)) {
+      errors.push('brands must be an array')
+    } else if (
+      params.brands.some(
+        (brand) =>
+          typeof brand !== 'string' ||
+          !brand.trim()
+      )
+    ) {
+      errors.push(
+        'brands must contain non-empty strings'
+      )
+    }
   }
 
   // Sort validation

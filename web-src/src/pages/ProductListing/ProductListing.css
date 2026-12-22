@@ -1,0 +1,643 @@
+/* ========================================
+   BASE
+======================================== */
+
+ 
+.plp-page {
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.plp-page h1,
+.plp-page h2,
+.plp-page h3,
+.plp-page p {
+  margin: 0;
+}
+
+/* ========================================
+   LAYOUT
+======================================== */
+
+.plp-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+
+  width: 100%;
+  padding: var(--space-6) var(--container-padding);
+}
+
+.plp-sidebar {
+  display: flex;
+  flex: 0 0 240px;
+  flex-direction: column;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+}
+
+.plp-main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: var(--space-6);
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.plp-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  padding: var(--space-4);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plp-sidebar-header h2 {
+  font-size: var(--heading-font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.plp-clear-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  color: var(--color-primary);
+  font-size: var(--body-font-size-sm);
+  cursor: pointer;
+}
+
+.plp-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plp-filter-group:last-child {
+  border-bottom: 0;
+}
+
+.plp-filter-group h3,
+.plp-filter-group legend {
+  color: var(--color-text);
+  font-size: var(--body-font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.plp-filter-group legend {
+  padding: 0;
+}
+
+.plp-filter-label {
+  font-size: var(--body-font-size-sm);
+}
+
+.plp-filter-input {
+  width: 100%;
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font: inherit;
+}
+
+.plp-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.plp-filter-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  font-size: var(--body-font-size-sm);
+  cursor: pointer;
+}
+
+.plp-filter-option input {
+  accent-color: var(--color-primary);
+}
+
+/* ========================================
+   BREADCRUMB
+======================================== */
+
+.plp-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  font-size: var(--body-font-size-sm);
+}
+
+.plp-breadcrumb a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.plp-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.plp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plp-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.plp-heading h1 {
+  font-size: var(--heading-font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.plp-product-count {
+  color: var(--color-text-muted);
+  font-size: var(--body-font-size-sm);
+}
+
+.plp-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.plp-sort label {
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-sm);
+}
+
+.plp-sort select {
+  min-width: 180px;
+  padding: var(--space-3);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font: inherit;
+}
+
+/* ========================================
+   SEARCH
+======================================== */
+
+.plp-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.plp-search-label {
+  font-size: var(--body-font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.plp-search-controls {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.plp-search-controls input {
+  flex: 1;
+  min-width: 0;
+
+  padding: var(--space-3);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font: inherit;
+}
+
+/* ========================================
+   PRODUCT GRID
+======================================== */
+
+.plp-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: var(--space-6);
+  width: 100%;
+}
+
+/* ========================================
+   SKELETON
+======================================== */
+
+.plp-skeleton-card {
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+}
+
+.plp-skeleton-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  background: var(--color-neutral-200);
+
+  animation: plp-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.plp-skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  padding: var(--space-4);
+}
+
+.plp-skeleton-line {
+  display: block;
+  width: 100%;
+  height: var(--space-4);
+
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-200);
+
+  animation: plp-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.plp-skeleton-short {
+  width: 40%;
+}
+
+.plp-skeleton-price {
+  width: 60%;
+}
+
+@keyframes plp-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   EMPTY AND ERROR
+======================================== */
+
+.plp-empty,
+.plp-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-4);
+  padding: var(--space-8);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.plp-empty p,
+.plp-error p {
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.plp-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--space-4);
+  padding: var(--space-6) 0;
+}
+
+.plp-pagination-info {
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-sm);
+}  
+/* ========================================
+   PAGINATION ACTIONS
+======================================== */
+
+.plp-pagination-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ========================================
+   PREVIOUS / NEXT BUTTONS
+======================================== */
+
+.plp-pagination-actions .plp-pagination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--space-10);
+  min-width: var(--space-12);
+
+  padding: var(--space-3) var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: var(--body-font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.plp-pagination-actions .plp-pagination-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-100);
+  color: var(--color-primary);
+}
+
+.plp-pagination-actions .plp-pagination-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   ACTIVE PAGE
+======================================== */
+
+.plp-pagination-current {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: var(--space-10);
+  min-height: var(--space-10);
+
+  padding: var(--space-2);
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+
+  background: var(--color-primary);
+  color: var(--color-surface);
+
+  font-size: var(--body-font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.plp-pagination-actions .plp-pagination-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .plp-pagination-actions .plp-pagination-button {
+    transition: none;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.plp-page button:focus-visible,
+.plp-page input:focus-visible,
+.plp-page select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (width <= 1023px) {
+  .plp-layout {
+    flex-direction: column;
+  }
+
+  .plp-sidebar {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .plp-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (width <= 767px) {
+  .plp-layout {
+    padding: var(--space-4) var(--container-padding);
+  }
+
+  .plp-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .plp-heading h1 {
+    font-size: var(--heading-font-size-md);
+  }
+
+  .plp-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .plp-sort {
+    width: 100%;
+  }
+
+  .plp-sort select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .plp-search-controls {
+    flex-wrap: wrap;
+  }
+
+  .plp-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .plp-pagination-actions {
+    justify-content: center;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .plp-skeleton-image,
+  .plp-skeleton-line {
+    animation: none;
+  }
+}
+
+/* ========================================
+   BRAND FILTER SKELETON
+======================================== */
+
+.plp-brand-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.plp-brand-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  width: 100%;
+  min-height: var(--space-6);
+}
+
+.plp-brand-skeleton-checkbox {
+  display: block;
+  flex: 0 0 var(--space-4);
+
+  width: var(--space-4);
+  height: var(--space-4);
+
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-200);
+}
+
+.plp-brand-skeleton-name {
+  display: block;
+  width: 45%;
+  height: var(--space-4);
+
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-200);
+}
+
+.plp-brand-skeleton-count {
+  display: block;
+  width: var(--space-5);
+  height: var(--space-3);
+
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-200);
+}
+
+.plp-brand-skeleton-checkbox,
+.plp-brand-skeleton-name,
+.plp-brand-skeleton-count {
+  animation: plp-brand-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   SKELETON ANIMATION
+======================================== */
+
+@keyframes plp-brand-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .plp-brand-skeleton-checkbox,
+  .plp-brand-skeleton-name,
+  .plp-brand-skeleton-count {
+    animation: none;
+  }
+}
