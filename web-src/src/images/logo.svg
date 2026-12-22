@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 104" width="630" height="104" role="img" aria-labelledby="title">
+  <title id="title">QuickKart</title>
+  <path fill="#1048F5" fill-rule="evenodd" d="M52 5a46 46 0 1 0 0 92 46 46 0 0 0 0-92Zm0 17a29 29 0 1 1 0 58 29 29 0 0 1 0-58Z"/>
+  <path fill="#119EF5" d="M54 62h19l29 34H81Z"/>
+  <text x="101" y="80" font-family="Arial, Helvetica, sans-serif" font-size="83" font-weight="700" letter-spacing="-4" fill="#06275D">uickKart</text>
+</svg>

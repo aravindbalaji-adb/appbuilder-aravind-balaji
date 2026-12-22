@@ -3,6 +3,7 @@
  */
 
 import React, { useEffect } from 'react'
+import { Outlet } from 'react-router-dom'
 import { Provider, defaultTheme, Grid, View } from '@adobe/react-spectrum'
 import { Navigate } from 'react-router-dom'
 import ErrorBoundary from 'react-error-boundary'
@@ -21,7 +22,20 @@ import { Home } from './Home'
 import { About } from './About'
 import Register from '../pages/auth/Register/Register'
 import { ToastProvider } from './Toast'
+import Header from './Header'
+import Footer from './Footer'
+import ProductListing from '../pages/ProductListing'
+import ProductDetails from '../pages/ProductDetails'
 
+function ShopLayout() {
+  return (
+    <>
+      <Header />
+      <Outlet />
+      <Footer />
+    </>
+  );
+}
 function AppContent(props) {
   const { pathname } = useLocation()
 
@@ -71,7 +85,11 @@ function AppContent(props) {
             }
           />
 
-          <Route path='/about' element={<About />} />
+          <Route element={<ShopLayout />}>
+            <Route path='/about' element={<About />} />
+            <Route path="/products" element={<ProductListing />} />
+            <Route path="/products/:id" element={<ProductDetails />} />
+          </Route>
         </Routes>
       </View>
     </Grid>

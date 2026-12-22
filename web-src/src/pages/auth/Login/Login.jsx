@@ -15,7 +15,7 @@ import { toast } from "../../../components/Toast";
 import "./Login.css";
 
 const loginImage = new URL(
-  "../../../images/login-image.webp",
+  "../../../images/login-banner.webp",
   import.meta.url
 ).href;
 
