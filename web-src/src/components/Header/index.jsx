@@ -11,7 +11,7 @@ import Button from "../Button";
 import { siteInfo } from "../../helpers/site";
 import { SearchIcon, CartIcon, HeartIcon, UserIcon } from "../../icons/Icon";
 import { getProfile } from "../../helpers/services/profileApi";
-
+import { removeAuthCookie } from "../../helpers/cookies";
 const logo = new URL("../../images/logo.svg", import.meta.url).href;
 
 export default function Header({
@@ -106,6 +106,15 @@ export default function Header({
       replace: true,
     });
   };
+
+  const handleLogout = () => {
+    removeAuthCookie();
+
+    navigate("/login", {
+      replace: true,
+    });
+  };
+
   return (
     <header className="site-header">
       <div className="site-header-container">
@@ -147,14 +156,6 @@ export default function Header({
 
         {/* NAVIGATION */}
         <nav className="site-header-actions" aria-label="Account and shopping">
-          <Link to="/category/mobiles" className="site-header-action">
-            <span className="site-header-menu link">Shop</span>
-          </Link>
-
-          <Link to="/help" className="site-header-action">
-            <span className="site-header-menu link">Help</span>
-          </Link>
-
           <Link
             to="/profile"
             className="site-header-action"
@@ -191,6 +192,15 @@ export default function Header({
               <span className="site-header-badge">{cartCount}</span>
             )}
           </Link>
+          <Button
+            type="button"
+            variant="primary"
+            size="sm"
+            className="site-header-logout"
+            onClick={handleLogout}
+          >
+            Logout
+          </Button>
         </nav>
       </div>
     </header>
