@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { getCategories } from "../../helpers/services/categoryApi";
-import AuthFallback from "../../components/AuthFallback/AuthFallback";
+import HomeBanner from "../../components/HomeBanner/HomeBanner";
 
 import "./Home.css";
 
@@ -79,35 +79,43 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const loadCategories = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const result = await getCategories();
-
-      setCategories(result);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err : new Error("Unable to load categories"),
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  /* ========================================
-     INITIAL API REQUEST
-  ======================================== */
-
   useEffect(() => {
+    let active = true;
+
+    async function loadCategories() {
+      setLoading(true);
+      setError(null);
+
+      try {  
+        const result = await getCategories();
+
+        if (!active) return;
+
+        setCategories(result);
+      } catch (err) {
+        if (!active) return;
+
+        setError(
+          err instanceof Error ? err : new Error("Unable to load categories"),
+        );
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
     loadCategories();
-  }, [loadCategories]);
 
-
+    return () => {
+      active = false;
+    };
+  }, []);
+  
 
   return (
     <main className="home-page">
+      <HomeBanner />
       <section
         className="home-categories"
         aria-labelledby="home-categories-title"
@@ -122,7 +130,7 @@ export default function Home() {
         {loading && <CategorySkeleton />}
 
         {/* Other API errors */}
-        {!loading && error &&  (
+        {!loading && error && (
           <div className="home-categories-error" role="alert">
             <p>{error.message || "Unable to load categories"}</p>
 

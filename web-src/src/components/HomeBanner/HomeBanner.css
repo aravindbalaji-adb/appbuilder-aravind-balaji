@@ -1,0 +1,28 @@
+.home-banner {
+  width: 100%;
+  padding: var(--space-6) var(--container-padding);
+}
+
+.home-banner-link {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.home-banner-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-banner-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (width <= 767px) {
+  .home-banner {
+    padding: var(--space-4) var(--container-padding);
+  }
+}
