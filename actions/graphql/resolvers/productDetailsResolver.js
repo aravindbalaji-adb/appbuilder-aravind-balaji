@@ -29,7 +29,7 @@ async function getProductDetails(params = {}, context = {}) {
         }
 
         // Build product path internally
-        const path = `${category}/${slug}`
+        // const path = `${category}/${slug}`
 
         // Connect database
         client = await connectDB(context.params || {})
