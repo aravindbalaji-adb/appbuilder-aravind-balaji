@@ -4,11 +4,10 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getProducts } from "../../helpers/services/productApi";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import ProductSkeleton from "../../components/Skeleton/ProductSkeleton";
-import AuthFallback from "../../components/AuthFallback/AuthFallback";
 
 import "./ProductListing.css";
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 10;
 
 const PRICE_OPTIONS = [
   { label: "All prices", value: "" },

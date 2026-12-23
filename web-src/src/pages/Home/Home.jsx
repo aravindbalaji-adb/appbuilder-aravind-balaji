@@ -122,7 +122,7 @@ export default function Home() {
         {loading && <CategorySkeleton />}
 
         {/* Other API errors */}
-        {!loading && error && !isAuthError && (
+        {!loading && error &&  (
           <div className="home-categories-error" role="alert">
             <p>{error.message || "Unable to load categories"}</p>
 
