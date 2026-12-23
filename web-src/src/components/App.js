@@ -2,30 +2,31 @@
  * <license header>
  */
 
-import React, { useEffect } from 'react'
-import { Outlet } from 'react-router-dom'
-import { Provider, defaultTheme, Grid, View } from '@adobe/react-spectrum'
-import { Navigate } from 'react-router-dom'
-import ErrorBoundary from 'react-error-boundary'
-import Login from '../pages/auth/Login/Login'
-
+import React, { useEffect } from "react";
+import { Outlet } from "react-router-dom";
+import { Provider, defaultTheme, Grid, View } from "@adobe/react-spectrum";
+import { Navigate } from "react-router-dom";
+import ErrorBoundary from "react-error-boundary";
+import AuthGuard from "./AuthGuard/AuthGuard";
+import Login from "../pages/auth/Login/Login";
+import NotFound from "../pages/NotFound/NotFound";
 import {
   HashRouter as Router,
   Routes,
   Route,
-  useLocation
-} from 'react-router-dom'
+  useLocation,
+} from "react-router-dom";
 
-import SideBar from './SideBar'
-import ActionsForm from './ActionsForm'
-import { About } from './About'
-import Register from '../pages/auth/Register/Register'
-import { ToastProvider } from './Toast'
-import Header from './Header'
-import Footer from './Footer'
-import Home from '../pages/Home/Home'
-import ProductListing from '../pages/ProductListing/ProductListing'
-import ProductDetails from '../pages/ProductDetails'
+import SideBar from "./SideBar";
+import ActionsForm from "./ActionsForm";
+import { About } from "./About";
+import Register from "../pages/auth/Register/Register";
+import { ToastProvider } from "./Toast";
+import Header from "./Header";
+import Footer from "./Footer";
+import Home from "../pages/Home/Home";
+import ProductListing from "../pages/ProductListing/ProductListing";
+import ProductDetails from "../pages/ProductDetails/ProductDetails";
 
 function ShopLayout() {
   return (
@@ -37,111 +38,91 @@ function ShopLayout() {
   );
 }
 function AppContent(props) {
-  const { pathname } = useLocation()
+  const { pathname } = useLocation();
 
-  const showSidebar = ['/actions', '/about'].includes(pathname)
+  const showSidebar = ["/actions", "/about"].includes(pathname);
 
   return (
     <Grid
-      areas={showSidebar ? ['sidebar content'] : ['content']}
-      columns={showSidebar ? ['256px', '3fr'] : ['1fr']}
-      rows={['auto']}
-      height='100vh'
-      gap='size-100'
+      areas={showSidebar ? ["sidebar content"] : ["content"]}
+      columns={showSidebar ? ["256px", "3fr"] : ["1fr"]}
+      rows={["auto"]}
+      height="100vh"
+      gap="size-100"
     >
       {showSidebar && (
-        <View
-          gridArea='sidebar'
-          backgroundColor='gray-200'
-          padding='size-200'
-        >
+        <View gridArea="sidebar" backgroundColor="gray-200" padding="size-200">
           <SideBar />
         </View>
       )}
 
-      <View
-        gridArea='content'
-        padding={showSidebar ? 'size-200' : 'size-0'}
-      >
+      <View gridArea="content" padding={showSidebar ? "size-200" : "size-0"}>
         <Routes>
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
 
           <Route
-            path='/register'
-            element={<Register />}
-          />
-          <Route
-            path='/login'
-            element={<Login />}
+            path="/actions"
+            element={<ActionsForm runtime={props.runtime} ims={props.ims} />}
           />
 
-          <Route
-            path='/actions'
-            element={
-              <ActionsForm
-                runtime={props.runtime}
-                ims={props.ims}
+          <Route path="/about" element={<About />} />
+          <Route element={<AuthGuard />}>
+            <Route element={<ShopLayout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/category/:slug" element={<ProductListing />} />
+              <Route
+                path="/products/:category/:slug"
+                element={<ProductDetails />}
               />
-            }
-          />
-
-          <Route path='/about' element={<About />} />
-          <Route element={<ShopLayout />}>
-            <Route path='/' element={<Home />} />
-            <Route
-              path='/category/:slug'
-              element={<ProductListing />}
-            />
-            <Route path="/products/:id" element={<ProductDetails />} />
+            </Route>
           </Route>
+          <Route path="*" element={<NotFound />} />
+
         </Routes>
       </View>
     </Grid>
-  )
+  );
 }
 
 function App(props) {
   useEffect(() => {
-    console.log('runtime object:', props.runtime)
-    console.log('ims object:', props.ims)
+    console.log("runtime object:", props.runtime);
+    console.log("ims object:", props.ims);
 
-    props.runtime.on('configuration', ({ imsOrg, imsToken, locale }) => {
-      console.log('configuration change', { imsOrg, imsToken, locale })
-    })
+    props.runtime.on("configuration", ({ imsOrg, imsToken, locale }) => {
+      console.log("configuration change", { imsOrg, imsToken, locale });
+    });
 
-    props.runtime.on('history', ({ type, path }) => {
-      console.log('history change', { type, path })
-    })
-  }, [props.runtime, props.ims])
+    props.runtime.on("history", ({ type, path }) => {
+      console.log("history change", { type, path });
+    });
+  }, [props.runtime, props.ims]);
 
   function onError(error, componentStack) {
-    console.error('Application error:', error, componentStack)
+    console.error("Application error:", error, componentStack);
   }
 
   function FallbackComponent({ componentStack, error }) {
     return (
       <React.Fragment>
-        <h1 style={{ textAlign: 'center' }}>
-          Something went wrong :(
-        </h1>
+        <h1 style={{ textAlign: "center" }}>Something went wrong :(</h1>
 
-        <pre>{componentStack + '\n' + error.message}</pre>
+        <pre>{componentStack + "\n" + error.message}</pre>
       </React.Fragment>
-    )
+    );
   }
 
   return (
-    <ErrorBoundary
-      onError={onError}
-      FallbackComponent={FallbackComponent}
-    >
+    <ErrorBoundary onError={onError} FallbackComponent={FallbackComponent}>
       <Router>
-        <Provider theme={defaultTheme} colorScheme='light'>
-          <AppContent runtime={props.runtime} ims={props.ims} />
-          <ToastProvider />
+        <Provider theme={defaultTheme} colorScheme="light">
+            <AppContent runtime={props.runtime} ims={props.ims} />
+            <ToastProvider />
         </Provider>
       </Router>
     </ErrorBoundary>
-  )
+  );
 }
 
-export default App
+export default App;

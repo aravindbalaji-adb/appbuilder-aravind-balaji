@@ -97,26 +97,6 @@ aio app db document find users "{}" - View documents in the users collection
 npm run deploy:local
 
 
-Categories Action Payload
-{
-  "query": "query { categories(categoryId: \"CAT-MOB\", name: \"Mobiles\", slug: \"mobiles\", sortOrder: 1, sort: \"ASC\") { path title description categoryId name slug sortOrder imageUrl } }"
-}
-
-PLP Action Payload
-{
-  "query": "query { products { message products { productId categoryId name slug title description subtitle path image category subCategory brand currency rating reviews defaultVariantId price offerPrice offerPercentage createdAt } pagination { page limit total totalPages hasNextPage hasPreviousPage } } }"
-}
-Products with filters:
-{
-  "query": "query { products(search: \"Samsung\", category: \"mobiles\", categoryId: \"CAT-MOB\", brand: \"Samsung\", minPrice: 10000, maxPrice: 150000, page: 1, limit: 10, sort: \"price_asc\") { message products { productId categoryId name slug title brand price offerPrice image rating reviews } pagination { page limit total totalPages hasNextPage hasPreviousPage } } }"
-}
-
-PDP Action Payload
-
-{
-  "query": "query { productDetails(category: \"mobile\", slug: \"samsung-galaxy-s25-ultra\") { productId categoryId name slug title description subtitle path image category subCategory brand currency rating reviews defaultVariantId price offerPrice offerPercentage createdAt } }"
-}
-
 
 
 web-src/

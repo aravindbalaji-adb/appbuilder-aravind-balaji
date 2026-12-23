@@ -1,0 +1,157 @@
+/* ========================================
+   NOT FOUND PAGE
+======================================== */
+
+.not-found-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    padding: var(--space-12) var(--container-padding);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.not-found-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 520px;
+
+    gap: var(--space-5);
+    text-align: center;
+}
+
+.not-found-content h1,
+.not-found-content p {
+    margin: 0;
+}
+
+/* ========================================
+   ILLUSTRATION
+======================================== */
+
+.not-found-illustration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-4);
+}
+
+.not-found-code {
+    color: var(--color-primary);
+
+    font-size: clamp(5rem, 12vw, 9rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+}
+
+.not-found-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: var(--radius-full);
+
+    background: var(--color-primary-100);
+    color: var(--color-primary);
+}
+
+.not-found-icon svg {
+    display: block;
+    width: 40px;
+    height: 40px;
+}
+
+/* ========================================
+   TITLE
+======================================== */
+
+.not-found-title {
+    color: var(--color-text);
+
+    font-size: var(--heading-font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+/* ========================================
+   DESCRIPTION
+======================================== */
+
+.not-found-description {
+    max-width: 440px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--body-font-size-md);
+    line-height: var(--line-height-normal);
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.not-found-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-4);
+    width: 100%;
+}
+
+.not-found-actions .button {
+    min-width: 160px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (width <=1023px) {
+    .not-found-page {
+        padding: var(--space-8) var(--container-padding);
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (width <=767px) {
+    .not-found-page {
+        min-height: 55vh;
+        padding: var(--space-8) var(--container-padding);
+    }
+
+    .not-found-content {
+        gap: var(--space-4);
+    }
+
+    .not-found-title {
+        font-size: var(--heading-font-size-md);
+    }
+
+    .not-found-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .not-found-actions .button {
+        width: 100%;
+    }
+}

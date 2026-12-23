@@ -1,398 +1,398 @@
-{
-  "products": [
-    {
-      "path": "/products/mobiles/iphone-17",
-      "title": "Apple iPhone 17 – A19 Bionic, 48MP Camera & iOS 19 | SmartShop",
-      "description": "Discover the Apple iPhone 17 — the ultimate iPhone with A19 Bionic chip, 48MP dual camera, Super Retina XDR display, and iOS 19. Shop now on SmartShop India.",
-      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_16af024be5f2f32b663a4e2068d060ea058db93d1.webp?width=1200&format=pjpg&optimize=medium",
-      "productId": "APL-IP17",
-      "categoryId": "CAT-MOB",
-      "category": "mobile",
-      "subCategory": "Smartphones",
-      "brand": "Apple",
-      "slug": "apple-iphone-17",
-      "subtitle": "5G Smartphone with A19 Bionic Chip, 8GB RAM, 128GB Storage, 48MP Camera & iOS 19",
-      "currency": "INR",
-      "rating": 4.7,
-      "reviews": 412,
-      "defaultVariantId": "APL-IP17-BLK",
-      "offerPrice": 84999,
-      "price": 89999,
-      "offerPercentage": 6,
-      "name": "Apple iPhone 17",
-      "gallery": [
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
-      ],
-      "specifications": [
-        {
-          "name": "Chipset",
-          "value": "A19 Bionic"
-        },
-        {
-          "name": "RAM",
-          "value": "8GB"
-        },
-        {
-          "name": "Storage",
-          "value": "128GB"
-        },
-        {
-          "name": "Camera",
-          "value": "48MP"
-        },
-        {
-          "name": "Operating System",
-          "value": "iOS 19"
-        },
-        {
-          "name": "Connectivity",
-          "value": "5G"
-        }
-      ]
-    },
-    {
-      "path": "/products/mobiles/oppo-find-x9-ultra",
-      "title": "OPPO Find X9 Ultra – Hasselblad Quad Camera & Snapdragon 8 Elite | SmartShop",
-      "description": "Discover the OPPO Find X9 Ultra — the ultimate camera flagship with Hasselblad quad camera, 1-inch sensor, Snapdragon 8 Elite, and 5900mAh battery. Shop now on SmartShop India.",
-      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_1b1d3dda4166689c3d7a26403c24852111e04dfae.webp?width=1200&format=pjpg&optimize=medium",
-      "productId": "OPP-FX9U",
-      "categoryId": "CAT-MOB",
-      "category": "mobile",
-      "subCategory": "Smartphones",
-      "brand": "OPPO",
-      "slug": "oppo-find-x9-ultra",
-      "subtitle": "5G Flagship with Hasselblad Quad Camera, 16GB RAM, 512GB Storage, 1-inch Sensor & 5900mAh Battery",
-      "currency": "INR",
-      "rating": 4.6,
-      "reviews": 318,
-      "defaultVariantId": "OPP-FX9U-BLK",
-      "offerPrice": 99999,
-      "price": 109999,
-      "offerPercentage": 9,
-      "name": "OPPO Find X9 Ultra",
-      "gallery": [
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
-      ],
-      "specifications": [
-        {
-          "name": "Chipset",
-          "value": "Snapdragon 8 Elite"
-        },
-        {
-          "name": "RAM",
-          "value": "16GB"
-        },
-        {
-          "name": "Storage",
-          "value": "512GB"
-        },
-        {
-          "name": "Camera",
-          "value": "Hasselblad quad camera"
-        },
-        {
-          "name": "Camera Sensor",
-          "value": "1-inch"
-        },
-        {
-          "name": "Battery",
-          "value": "5900mAh"
-        },
-        {
-          "name": "Connectivity",
-          "value": "5G"
-        }
-      ]
-    },
-    {
-      "path": "/products/mobiles/samsung-galaxy-s25-ultra",
-      "title": "Samsung Galaxy S25 Ultra 5G – S Pen, 200MP Camera & Galaxy AI | SmartShop",
-      "description": "Explore the Samsung Galaxy S25 Ultra 5G — the ultimate flagship with a 200MP quad camera, built-in S Pen, Snapdragon 8 Elite, and Galaxy AI. Shop now on SmartShop India.",
-      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_1162c6c186fb5b5d16551cad606faffe29d874898.webp?width=1200&format=pjpg&optimize=medium",
-      "productId": "SAM-S25U",
-      "categoryId": "CAT-MOB",
-      "category": "mobile",
-      "subCategory": "Smartphones",
-      "brand": "Samsung",
-      "slug": "samsung-galaxy-s25-ultra",
-      "subtitle": "5G AI Smartphone with S Pen, 12GB RAM, 256GB Storage, 200MP Camera, 5000mAh Battery & Galaxy AI",
-      "currency": "INR",
-      "rating": 4.4,
-      "reviews": 679,
-      "defaultVariantId": "MOB-004",
-      "offerPrice": 119999,
-      "price": 129999,
-      "offerPercentage": 8,
-      "name": "Samsung Galaxy S25 Ultra 5G",
-      "gallery": [
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
-      ],
-      "specifications": [
-        {
-          "name": "Chipset",
-          "value": "Snapdragon 8 Elite"
-        },
-        {
-          "name": "RAM",
-          "value": "12GB"
-        },
-        {
-          "name": "Storage",
-          "value": "256GB"
-        },
-        {
-          "name": "Camera",
-          "value": "200MP quad camera"
-        },
-        {
-          "name": "Battery",
-          "value": "5000mAh"
-        },
-        {
-          "name": "Stylus",
-          "value": "Built-in S Pen"
-        },
-        {
-          "name": "Features",
-          "value": "Galaxy AI"
-        },
-        {
-          "name": "Connectivity",
-          "value": "5G"
-        }
-      ]
-    },
-    {
-      "path": "/products/mobiles/pixel-11",
-      "title": "Google Pixel 11 – Tensor G5, 50MP Camera & Android 16 | SmartShop",
-      "description": "Discover the Google Pixel 11 — the purest Android experience with Tensor G5 chip, 50MP camera, and Android 16. Shop now on SmartShop India.",
-      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_196e93ecada6f3c8c0faf17cd9fe50b23bf9aa114.webp?width=1200&format=pjpg&optimize=medium",
-      "productId": "GOG-PX11",
-      "categoryId": "CAT-MOB",
-      "category": "mobile",
-      "subCategory": "Smartphones",
-      "brand": "Google",
-      "slug": "pixel-11",
-      "subtitle": "5G Smartphone with Google Tensor G5, 12GB RAM, 128GB Storage, 50MP Triple Camera & Android 16",
-      "currency": "INR",
-      "rating": 4.6,
-      "reviews": 341,
-      "defaultVariantId": "GOG-PX11-OBS",
-      "offerPrice": 74999,
-      "price": 79999,
-      "offerPercentage": 6,
-      "name": "Google Pixel 11",
-      "gallery": [
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
-      ],
-      "specifications": [
-        {
-          "name": "Chipset",
-          "value": "Google Tensor G5"
-        },
-        {
-          "name": "RAM",
-          "value": "12GB"
-        },
-        {
-          "name": "Storage",
-          "value": "128GB"
-        },
-        {
-          "name": "Camera",
-          "value": "50MP triple camera"
-        },
-        {
-          "name": "Operating System",
-          "value": "Android 16"
-        },
-        {
-          "name": "Connectivity",
-          "value": "5G"
-        }
-      ]
-    },
-    {
-      "path": "/products/mobiles/redmi-note-17pro",
-      "title": "Redmi Note 17 Pro – 200MP Camera, 5500mAh Battery & 90W Charging | SmartShop",
-      "description": "Discover the Redmi Note 17 Pro — a powerful mid-ranger with 200MP triple camera, Snapdragon 7s Gen 3, and 5500mAh battery. Shop now on SmartShop India.",
-      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_1d10650347c5ee84e7173146f084cd532f647e86b.webp?width=1200&format=pjpg&optimize=medium",
-      "productId": "RDM-N17P",
-      "categoryId": "CAT-MOB",
-      "category": "mobile",
-      "subCategory": "Smartphones",
-      "brand": "Redmi",
-      "slug": "redmi-note-17pro",
-      "subtitle": "5G Smartphone with 200MP Triple Camera, 8GB RAM, 128GB Storage, 5500mAh Battery & 90W Fast Charging",
-      "currency": "INR",
-      "rating": 4.3,
-      "reviews": 524,
-      "defaultVariantId": "RDM-N17P-BLK",
-      "offerPrice": 26999,
-      "price": 29999,
-      "offerPercentage": 10,
-      "name": "Redmi Note 17 Pro",
-      "gallery": [
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
-      ],
-      "specifications": [
-        {
-          "name": "Chipset",
-          "value": "Snapdragon 7s Gen 3"
-        },
-        {
-          "name": "RAM",
-          "value": "8GB"
-        },
-        {
-          "name": "Storage",
-          "value": "128GB"
-        },
-        {
-          "name": "Camera",
-          "value": "200MP triple camera"
-        },
-        {
-          "name": "Battery",
-          "value": "5500mAh"
-        },
-        {
-          "name": "Charging",
-          "value": "90W fast charging"
-        },
-        {
-          "name": "Connectivity",
-          "value": "5G"
-        }
-      ]
-    },
-    {
-      "path": "/products/mobiles/oneplus-nord6",
-      "title": "OnePlus Nord 6 – 50MP Camera, 80W SUPERVOOC & Snapdragon 7+ Gen 3 | SmartShop",
-      "description": "Discover the OnePlus Nord 6 — a premium mid-ranger with 50MP triple camera, Snapdragon 7+ Gen 3, and 80W SUPERVOOC fast charging. Shop now on SmartShop India.",
-      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_16ae02053be628960693c1e05ed4b7ff5c4750c9e.webp?width=1200&format=pjpg&optimize=medium",
-      "productId": "OPL-N6",
-      "categoryId": "CAT-MOB",
-      "category": "mobile",
-      "subCategory": "Smartphones",
-      "brand": "OnePlus",
-      "slug": "oneplus-nord6",
-      "subtitle": "5G Smartphone with Snapdragon 7+ Gen 3, 12GB RAM, 256GB Storage, 50MP Camera & 80W SUPERVOOC Charging",
-      "currency": "INR",
-      "rating": 4.4,
-      "reviews": 387,
-      "defaultVariantId": "OPL-N6-GRY",
-      "offerPrice": 31999,
-      "price": 34999,
-      "offerPercentage": 9,
-      "name": "OnePlus Nord 6",
-      "gallery": [
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
-      ],
-      "specifications": [
-        {
-          "name": "Chipset",
-          "value": "Snapdragon 7+ Gen 3"
-        },
-        {
-          "name": "RAM",
-          "value": "12GB"
-        },
-        {
-          "name": "Storage",
-          "value": "256GB"
-        },
-        {
-          "name": "Camera",
-          "value": "50MP triple camera"
-        },
-        {
-          "name": "Charging",
-          "value": "80W SUPERVOOC"
-        },
-        {
-          "name": "Connectivity",
-          "value": "5G"
-        }
-      ]
-    },
-    {
-      "path": "/products/mobiles/iqoo-15r",
-      "title": "iQOO 15R – Snapdragon 8s Gen 3, 120W FlashCharge & 50MP Camera | SmartShop",
-      "description": "Discover the iQOO 15R — a performance beast with Snapdragon 8s Gen 3, 120W FlashCharge, and 50MP triple camera. Shop now on SmartShop India.",
-      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_16ae02053be628960693c1e05ed4b7ff5c4750c9e.webp?width=1200&format=pjpg&optimize=medium",
-      "productId": "IQO-15R",
-      "categoryId": "CAT-MOB",
-      "category": "mobile",
-      "subCategory": "Smartphones",
-      "brand": "iQOO",
-      "slug": "iqoo-15r",
-      "subtitle": "5G Gaming Smartphone with Snapdragon 8s Gen 3, 12GB RAM, 256GB Storage, 50MP Camera & 120W FlashCharge",
-      "currency": "INR",
-      "rating": 4.5,
-      "reviews": 298,
-      "defaultVariantId": "IQO-15R-BLK",
-      "offerPrice": 39999,
-      "price": 44999,
-      "offerPercentage": 11,
-      "name": "iQOO 15R",
-      "gallery": [
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
-        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
-      ],
-      "specifications": [
-        {
-          "name": "Chipset",
-          "value": "Snapdragon 8s Gen 3"
-        },
-        {
-          "name": "RAM",
-          "value": "12GB"
-        },
-        {
-          "name": "Storage",
-          "value": "256GB"
-        },
-        {
-          "name": "Camera",
-          "value": "50MP triple camera"
-        },
-        {
-          "name": "Charging",
-          "value": "120W FlashCharge"
-        },
-        {
-          "name": "Connectivity",
-          "value": "5G"
-        }
-      ]
-    }
-  ]
-}
+  {
+    "products": [
+      {
+        "path": "/products/mobiles/iphone-17",
+        "title": "Apple iPhone 17 – A19 Bionic, 48MP Camera & iOS 19 | SmartShop",
+        "description": "Discover the Apple iPhone 17 — the ultimate iPhone with A19 Bionic chip, 48MP dual camera, Super Retina XDR display, and iOS 19. Shop now on SmartShop India.",
+        "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_16af024be5f2f32b663a4e2068d060ea058db93d1.webp?width=1200&format=pjpg&optimize=medium",
+        "productId": "APL-IP17",
+        "categoryId": "CAT-MOB",
+        "category": "mobile",
+        "subCategory": "Smartphones",
+        "brand": "Apple",
+        "slug": "apple-iphone-17",
+        "subtitle": "5G Smartphone with A19 Bionic Chip, 8GB RAM, 128GB Storage, 48MP Camera & iOS 19",
+        "currency": "INR",
+        "rating": 4.7,
+        "reviews": 412,
+        "defaultVariantId": "APL-IP17-BLK",
+        "offerPrice": 84999,
+        "price": 89999,
+        "offerPercentage": 6,
+        "name": "Apple iPhone 17",
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
+        "specifications": [
+          {
+            "name": "Chipset",
+            "value": "A19 Bionic"
+          },
+          {
+            "name": "RAM",
+            "value": "8GB"
+          },
+          {
+            "name": "Storage",
+            "value": "128GB"
+          },
+          {
+            "name": "Camera",
+            "value": "48MP"
+          },
+          {
+            "name": "Operating System",
+            "value": "iOS 19"
+          },
+          {
+            "name": "Connectivity",
+            "value": "5G"
+          }
+        ]
+      },
+      {
+        "path": "/products/mobiles/oppo-find-x9-ultra",
+        "title": "OPPO Find X9 Ultra – Hasselblad Quad Camera & Snapdragon 8 Elite | SmartShop",
+        "description": "Discover the OPPO Find X9 Ultra — the ultimate camera flagship with Hasselblad quad camera, 1-inch sensor, Snapdragon 8 Elite, and 5900mAh battery. Shop now on SmartShop India.",
+        "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_1b1d3dda4166689c3d7a26403c24852111e04dfae.webp?width=1200&format=pjpg&optimize=medium",
+        "productId": "OPP-FX9U",
+        "categoryId": "CAT-MOB",
+        "category": "mobile",
+        "subCategory": "Smartphones",
+        "brand": "OPPO",
+        "slug": "oppo-find-x9-ultra",
+        "subtitle": "5G Flagship with Hasselblad Quad Camera, 16GB RAM, 512GB Storage, 1-inch Sensor & 5900mAh Battery",
+        "currency": "INR",
+        "rating": 4.6,
+        "reviews": 318,
+        "defaultVariantId": "OPP-FX9U-BLK",
+        "offerPrice": 99999,
+        "price": 109999,
+        "offerPercentage": 9,
+        "name": "OPPO Find X9 Ultra",
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
+        "specifications": [
+          {
+            "name": "Chipset",
+            "value": "Snapdragon 8 Elite"
+          },
+          {
+            "name": "RAM",
+            "value": "16GB"
+          },
+          {
+            "name": "Storage",
+            "value": "512GB"
+          },
+          {
+            "name": "Camera",
+            "value": "Hasselblad quad camera"
+          },
+          {
+            "name": "Camera Sensor",
+            "value": "1-inch"
+          },
+          {
+            "name": "Battery",
+            "value": "5900mAh"
+          },
+          {
+            "name": "Connectivity",
+            "value": "5G"
+          }
+        ]
+      },
+      {
+        "path": "/products/mobiles/samsung-galaxy-s25-ultra",
+        "title": "Samsung Galaxy S25 Ultra 5G – S Pen, 200MP Camera & Galaxy AI | SmartShop",
+        "description": "Explore the Samsung Galaxy S25 Ultra 5G — the ultimate flagship with a 200MP quad camera, built-in S Pen, Snapdragon 8 Elite, and Galaxy AI. Shop now on SmartShop India.",
+        "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_1162c6c186fb5b5d16551cad606faffe29d874898.webp?width=1200&format=pjpg&optimize=medium",
+        "productId": "SAM-S25U",
+        "categoryId": "CAT-MOB",
+        "category": "mobile",
+        "subCategory": "Smartphones",
+        "brand": "Samsung",
+        "slug": "samsung-galaxy-s25-ultra",
+        "subtitle": "5G AI Smartphone with S Pen, 12GB RAM, 256GB Storage, 200MP Camera, 5000mAh Battery & Galaxy AI",
+        "currency": "INR",
+        "rating": 4.4,
+        "reviews": 679,
+        "defaultVariantId": "MOB-004",
+        "offerPrice": 119999,
+        "price": 129999,
+        "offerPercentage": 8,
+        "name": "Samsung Galaxy S25 Ultra 5G",
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
+        "specifications": [
+          {
+            "name": "Chipset",
+            "value": "Snapdragon 8 Elite"
+          },
+          {
+            "name": "RAM",
+            "value": "12GB"
+          },
+          {
+            "name": "Storage",
+            "value": "256GB"
+          },
+          {
+            "name": "Camera",
+            "value": "200MP quad camera"
+          },
+          {
+            "name": "Battery",
+            "value": "5000mAh"
+          },
+          {
+            "name": "Stylus",
+            "value": "Built-in S Pen"
+          },
+          {
+            "name": "Features",
+            "value": "Galaxy AI"
+          },
+          {
+            "name": "Connectivity",
+            "value": "5G"
+          }
+        ]
+      },
+      {
+        "path": "/products/mobiles/pixel-11",
+        "title": "Google Pixel 11 – Tensor G5, 50MP Camera & Android 16 | SmartShop",
+        "description": "Discover the Google Pixel 11 — the purest Android experience with Tensor G5 chip, 50MP camera, and Android 16. Shop now on SmartShop India.",
+        "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_196e93ecada6f3c8c0faf17cd9fe50b23bf9aa114.webp?width=1200&format=pjpg&optimize=medium",
+        "productId": "GOG-PX11",
+        "categoryId": "CAT-MOB",
+        "category": "mobile",
+        "subCategory": "Smartphones",
+        "brand": "Google",
+        "slug": "pixel-11",
+        "subtitle": "5G Smartphone with Google Tensor G5, 12GB RAM, 128GB Storage, 50MP Triple Camera & Android 16",
+        "currency": "INR",
+        "rating": 4.6,
+        "reviews": 341,
+        "defaultVariantId": "GOG-PX11-OBS",
+        "offerPrice": 74999,
+        "price": 79999,
+        "offerPercentage": 6,
+        "name": "Google Pixel 11",
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
+        "specifications": [
+          {
+            "name": "Chipset",
+            "value": "Google Tensor G5"
+          },
+          {
+            "name": "RAM",
+            "value": "12GB"
+          },
+          {
+            "name": "Storage",
+            "value": "128GB"
+          },
+          {
+            "name": "Camera",
+            "value": "50MP triple camera"
+          },
+          {
+            "name": "Operating System",
+            "value": "Android 16"
+          },
+          {
+            "name": "Connectivity",
+            "value": "5G"
+          }
+        ]
+      },
+      {
+        "path": "/products/mobiles/redmi-note-17pro",
+        "title": "Redmi Note 17 Pro – 200MP Camera, 5500mAh Battery & 90W Charging | SmartShop",
+        "description": "Discover the Redmi Note 17 Pro — a powerful mid-ranger with 200MP triple camera, Snapdragon 7s Gen 3, and 5500mAh battery. Shop now on SmartShop India.",
+        "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_1d10650347c5ee84e7173146f084cd532f647e86b.webp?width=1200&format=pjpg&optimize=medium",
+        "productId": "RDM-N17P",
+        "categoryId": "CAT-MOB",
+        "category": "mobile",
+        "subCategory": "Smartphones",
+        "brand": "Redmi",
+        "slug": "redmi-note-17pro",
+        "subtitle": "5G Smartphone with 200MP Triple Camera, 8GB RAM, 128GB Storage, 5500mAh Battery & 90W Fast Charging",
+        "currency": "INR",
+        "rating": 4.3,
+        "reviews": 524,
+        "defaultVariantId": "RDM-N17P-BLK",
+        "offerPrice": 26999,
+        "price": 29999,
+        "offerPercentage": 10,
+        "name": "Redmi Note 17 Pro",
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
+        "specifications": [
+          {
+            "name": "Chipset",
+            "value": "Snapdragon 7s Gen 3"
+          },
+          {
+            "name": "RAM",
+            "value": "8GB"
+          },
+          {
+            "name": "Storage",
+            "value": "128GB"
+          },
+          {
+            "name": "Camera",
+            "value": "200MP triple camera"
+          },
+          {
+            "name": "Battery",
+            "value": "5500mAh"
+          },
+          {
+            "name": "Charging",
+            "value": "90W fast charging"
+          },
+          {
+            "name": "Connectivity",
+            "value": "5G"
+          }
+        ]
+      },
+      {
+        "path": "/products/mobiles/oneplus-nord6",
+        "title": "OnePlus Nord 6 – 50MP Camera, 80W SUPERVOOC & Snapdragon 7+ Gen 3 | SmartShop",
+        "description": "Discover the OnePlus Nord 6 — a premium mid-ranger with 50MP triple camera, Snapdragon 7+ Gen 3, and 80W SUPERVOOC fast charging. Shop now on SmartShop India.",
+        "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_16ae02053be628960693c1e05ed4b7ff5c4750c9e.webp?width=1200&format=pjpg&optimize=medium",
+        "productId": "OPL-N6",
+        "categoryId": "CAT-MOB",
+        "category": "mobile",
+        "subCategory": "Smartphones",
+        "brand": "OnePlus",
+        "slug": "oneplus-nord6",
+        "subtitle": "5G Smartphone with Snapdragon 7+ Gen 3, 12GB RAM, 256GB Storage, 50MP Camera & 80W SUPERVOOC Charging",
+        "currency": "INR",
+        "rating": 4.4,
+        "reviews": 387,
+        "defaultVariantId": "OPL-N6-GRY",
+        "offerPrice": 31999,
+        "price": 34999,
+        "offerPercentage": 9,
+        "name": "OnePlus Nord 6",
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
+        "specifications": [
+          {
+            "name": "Chipset",
+            "value": "Snapdragon 7+ Gen 3"
+          },
+          {
+            "name": "RAM",
+            "value": "12GB"
+          },
+          {
+            "name": "Storage",
+            "value": "256GB"
+          },
+          {
+            "name": "Camera",
+            "value": "50MP triple camera"
+          },
+          {
+            "name": "Charging",
+            "value": "80W SUPERVOOC"
+          },
+          {
+            "name": "Connectivity",
+            "value": "5G"
+          }
+        ]
+      },
+      {
+        "path": "/products/mobiles/iqoo-15r",
+        "title": "iQOO 15R – Snapdragon 8s Gen 3, 120W FlashCharge & 50MP Camera | SmartShop",
+        "description": "Discover the iQOO 15R — a performance beast with Snapdragon 8s Gen 3, 120W FlashCharge, and 50MP triple camera. Shop now on SmartShop India.",
+        "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/products/mobiles/media_16ae02053be628960693c1e05ed4b7ff5c4750c9e.webp?width=1200&format=pjpg&optimize=medium",
+        "productId": "IQO-15R",
+        "categoryId": "CAT-MOB",
+        "category": "mobile",
+        "subCategory": "Smartphones",
+        "brand": "iQOO",
+        "slug": "iqoo-15r",
+        "subtitle": "5G Gaming Smartphone with Snapdragon 8s Gen 3, 12GB RAM, 256GB Storage, 50MP Camera & 120W FlashCharge",
+        "currency": "INR",
+        "rating": 4.5,
+        "reviews": 298,
+        "defaultVariantId": "IQO-15R-BLK",
+        "offerPrice": 39999,
+        "price": 44999,
+        "offerPercentage": 11,
+        "name": "iQOO 15R",
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
+        "specifications": [
+          {
+            "name": "Chipset",
+            "value": "Snapdragon 8s Gen 3"
+          },
+          {
+            "name": "RAM",
+            "value": "12GB"
+          },
+          {
+            "name": "Storage",
+            "value": "256GB"
+          },
+          {
+            "name": "Camera",
+            "value": "50MP triple camera"
+          },
+          {
+            "name": "Charging",
+            "value": "120W FlashCharge"
+          },
+          {
+            "name": "Connectivity",
+            "value": "5G"
+          }
+        ]
+      }
+    ]
+  }

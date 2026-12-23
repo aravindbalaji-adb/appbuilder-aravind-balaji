@@ -10,6 +10,7 @@ import FormControl from "../FormControl";
 import Button from "../Button";
 import { siteInfo } from "../../helpers/site";
 import { SearchIcon, CartIcon, HeartIcon, UserIcon } from "../../icons/Icon";
+import { getProfile } from "../../helpers/services/profileApi";
 
 const logo = new URL("../../images/logo.svg", import.meta.url).href;
 
@@ -23,13 +24,37 @@ export default function Header({
   const [searchParams] = useSearchParams();
 
   const { siteName } = siteInfo;
+  const [profileName, setProfileName] = useState("");
 
   const [search, setSearch] = useState(searchParams.get("search") || "");
-
 
   useEffect(() => {
     setSearch(searchParams.get("search") || "");
   }, [location.search]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadProfile() {
+      try {
+        const profile = await getProfile();
+
+        if (active) {
+          setProfileName(profile.username);
+        }
+      } catch (error) {
+        if (active) {
+          setProfileName("");
+        }
+      }
+    }
+
+    loadProfile();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -136,10 +161,11 @@ export default function Header({
             aria-label="My account"
           >
             <UserIcon />
-
             <span className="site-header-menu">
-              {userName ? `Hi, ${userName}` : "Account"}
-            </span>
+              {profileName || userName
+                ? `Hi, ${profileName || userName}`
+                : "Account"}
+            </span>{" "}
           </Link>
 
           <Link

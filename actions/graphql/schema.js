@@ -1,39 +1,61 @@
 'use strict'
 
 const typeDefs = `
+
+  type UserProfile {
+  email: String
+  username: String
+  }
+  
   type Category {
-    path: String
-    title: String
-    description: String
     categoryId: String
     name: String
     slug: String
-    sortOrder: Int
+    path: String
+    title: String
+    description: String
     imageUrl: String
+    sortOrder: Int
   }
+
+
+  type ProductSpecification {
+    name: String
+    value: String
+  }
+
 
   type Product {
     productId: String
     categoryId: String
     name: String
     slug: String
-    title: String
-    description: String
-    subtitle: String
     path: String
+    title: String
+    subtitle: String
+    description: String
     image: String
+    gallery: [String]
     category: String
     subCategory: String
     brand: String
     currency: String
-    rating: Float
-    reviews: Int
-    defaultVariantId: String
     price: Float
     offerPrice: Float
     offerPercentage: Float
+    rating: Float
+    reviews: Int
+    defaultVariantId: String
+    specifications: [ProductSpecification]
     createdAt: String
   }
+
+
+  type BrandFacet {
+    name: String!
+    count: Int!
+  }
+
 
   type Pagination {
     page: Int
@@ -44,33 +66,30 @@ const typeDefs = `
     hasPreviousPage: Boolean
   }
 
-  
-  type BrandFacet {
-  name: String!
-  count: Int!
-  }
-
   type ProductsResponse {
     message: String
     products: [Product]
     pagination: Pagination
     brandFacets: [BrandFacet!]
   }
-  
+
 
   type Query {
+    profile: UserProfile
+
     categories(
-      path: String
-      title: String
-      description: String
       categoryId: String
       name: String
       slug: String
-      sortOrder: Int
+      path: String
+      title: String
+      description: String
       imageUrl: String
+      sortOrder: Int
       search: String
       sort: String
     ): [Category]
+
 
     products(
       search: String
@@ -85,16 +104,25 @@ const typeDefs = `
       sort: String
     ): ProductsResponse
 
+
     productDetails(
       category: String!
       slug: String!
     ): Product
-
   }
 `
+ 
 
 const resolvers = {
   Query: {
+    profile: (parent, args, context) => {
+      return context.resolvers.profileResolver.getProfile(
+        parent,
+        args,
+        context
+      )
+    },
+
     // Categories
     categories: (parent, args, context) => {
       return context.resolvers.categoryResolver.getCategories(

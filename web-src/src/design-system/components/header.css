@@ -89,6 +89,7 @@
 }
 
 .site-header-menu {
+  color:#000;
   font-size: var(--body-font-size-md);
   white-space: nowrap;
 }

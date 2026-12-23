@@ -104,20 +104,8 @@ export default function Home() {
     loadCategories();
   }, [loadCategories]);
 
-  /* ========================================
-     ERROR TYPE
-  ======================================== */
 
-  const isAuthError =
-    error?.status === 401 ||
-    error?.statusCode === 401 ||
-    error?.message === "Authentication token not found. Please sign in.";
 
-  /* ========================================
-     RENDER
-  ======================================== */
-
-  if (isAuthError) return <AuthFallback />;
   return (
     <main className="home-page">
       <section

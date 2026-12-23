@@ -314,8 +314,6 @@ export default function ProductListing() {
           {/* LOADING */}
           {loading && <ProductSkeleton />}
 
-          {/* AUTHENTICATION */}
-          {!loading && error && isAuthError && <AuthFallback />}
 
           {/* OTHER ERRORS */}
           {!loading && error && !isAuthError && (

@@ -19,6 +19,7 @@ const {
 const productResolver = require('./resolvers/productResolver')
 const categoryResolver = require('./resolvers/categoryResolver')
 const productDetailsResolver = require('./resolvers/productDetailsResolver')
+const profileResolver = require('./resolvers/profileResolver')
 
 // Create Apollo Server
 const server = new ApolloServer({
@@ -41,7 +42,7 @@ async function ensureServerStarted() {
 }
 
 // Main GraphQL action
-async function graphql(params = {}) {
+async function graphql(params = {}, user = null) {
   console.log('GraphQL action started')
 
   const logger = Core.Logger('graphql', {
@@ -118,10 +119,12 @@ async function graphql(params = {}) {
         contextValue: {
           params,
           logger,
+          user,
           resolvers: {
             productResolver,
             categoryResolver,
-            productDetailsResolver
+            productDetailsResolver,
+            profileResolver
           }
         }
       }
