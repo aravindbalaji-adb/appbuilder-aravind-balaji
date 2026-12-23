@@ -222,7 +222,7 @@ export default function ProductDetails() {
           </div>
 
           <p className="pdp-action-note">
-            Purchase options will be available soon.
+            Purchase options are coming soon.
           </p>
         </section>
       </div>

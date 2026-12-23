@@ -11,7 +11,7 @@ import AuthGuard from "./AuthGuard/AuthGuard";
 import Login from "../pages/auth/Login/Login";
 import NotFound from "../pages/NotFound/NotFound";
 import {
-  HashRouter as Router,
+  BrowserRouter as Router,
   Routes,
   Route,
   useLocation,
@@ -27,6 +27,7 @@ import Footer from "./Footer";
 import Home from "../pages/Home/Home";
 import ProductListing from "../pages/ProductListing/ProductListing";
 import ProductDetails from "../pages/ProductDetails/ProductDetails";
+import ComingSoon from "../pages/ComingSoon/ComingSoon";
 
 function ShopLayout() {
   return (
@@ -75,6 +76,16 @@ function AppContent(props) {
                 path="/products/:category/:slug"
                 element={<ProductDetails />}
               />
+
+              {/* ComingSoon */}
+              <Route path="/wishlist" element={<ComingSoon type="wishlist" />} />
+              <Route path="/cart" element={<ComingSoon type="cart" />} />
+              <Route path="/help" element={<ComingSoon type="help" />} />
+              <Route path="/returns" element={<ComingSoon type="returns" />} />
+              <Route path="/orders" element={<ComingSoon type="orders" />} />
+              <Route path="/terms" element={<ComingSoon type="terms" />} />
+              <Route path="/privacy" element={<ComingSoon type="privacy" />} />
+              <Route path="/social" element={<ComingSoon type="social" />} />
             </Route>
           </Route>
           <Route path="*" element={<NotFound />} />
@@ -117,8 +128,8 @@ function App(props) {
     <ErrorBoundary onError={onError} FallbackComponent={FallbackComponent}>
       <Router>
         <Provider theme={defaultTheme} colorScheme="light">
-            <AppContent runtime={props.runtime} ims={props.ims} />
-            <ToastProvider />
+          <AppContent runtime={props.runtime} ims={props.ims} />
+          <ToastProvider />
         </Provider>
       </Router>
     </ErrorBoundary>

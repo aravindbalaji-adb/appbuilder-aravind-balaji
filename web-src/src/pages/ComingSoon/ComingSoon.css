@@ -1,0 +1,137 @@
+/* ========================================
+   COMING SOON PAGE
+======================================== */
+
+.coming-soon-page,
+.coming-soon-page * {
+  box-sizing: border-box;
+}
+
+.coming-soon-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 65vh;
+
+  padding: var(--space-12) var(--container-padding);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.coming-soon-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 520px;
+
+  gap: var(--space-5);
+  text-align: center;
+}
+
+.coming-soon-content h1,
+.coming-soon-content p {
+  margin: 0;
+}
+
+/* ========================================
+   ICON
+======================================== */
+
+.coming-soon-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 96px;
+  height: 96px;
+
+  border-radius: var(--radius-full);
+
+  background: var(--color-primary-100);
+  color: var(--color-primary);
+}
+
+.coming-soon-icon svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+/* ========================================
+   TITLE
+======================================== */
+
+.coming-soon-title {
+  color: var(--color-text);
+
+  font-size: var(--heading-font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* ========================================
+   DESCRIPTION
+======================================== */
+
+.coming-soon-description {
+  color: var(--color-text-secondary);
+
+  font-size: var(--body-font-size-md);
+  line-height: var(--line-height-normal);
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.coming-soon-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.coming-soon-actions .button {
+  min-width: 180px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (width <= 1023px) {
+  .coming-soon-page {
+    padding: var(--space-8) var(--container-padding);
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (width <= 767px) {
+  .coming-soon-page {
+    min-height: 55vh;
+    padding: var(--space-8) var(--container-padding);
+  }
+
+  .coming-soon-content {
+    gap: var(--space-4);
+  }
+
+  .coming-soon-title {
+    font-size: var(--heading-font-size-md);
+  }
+
+  .coming-soon-actions .button {
+    width: 100%;
+  }
+}

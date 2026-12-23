@@ -21,9 +21,9 @@ const footerMenus = [
   {
     title: 'Customer Support',
     links: [
-      { label: 'Help', to: '/category/help' },
-      { label: 'Shipping', to: '/account?type=orders' },
-      { label: 'Returns', to: '/account?type=orders' },
+      { label: 'Help', to: '/help' },
+      { label: 'Shipping', to: '/orders' },
+      { label: 'Returns', to: '/returns' },
       { label: 'Privacy', to: '/privacy' },
       { label: 'Terms', to: '/terms' },
       { label: 'Social', to: '/social' }
