@@ -33,7 +33,7 @@ application:
               require-adobe-auth: false
               final: true
               web-custom-options: true
-
+              include-ims-credentials: true
           bulkAddProducts:
             function: actions/admin/bulkAddProducts/index.js
             web: "yes"
@@ -51,6 +51,8 @@ application:
               require-adobe-auth: false
               final: true
               web-custom-options: true
+              include-ims-credentials: true
+
 
           register:
             function: actions/users/register/index.js

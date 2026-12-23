@@ -1,3 +1,11 @@
+/* ========================================
+   REGISTER PAGE
+======================================== */
+
+.register-page,
+.register-page * {
+  box-sizing: border-box;
+}
 
 .register-page h1,
 .register-page h2,
@@ -8,19 +16,27 @@
 
 .register-page {
   display: flex;
+  width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
+
   color: var(--color-text);
   font-size: var(--body-font-size-lg);
   line-height: var(--line-height-normal);
 }
 
+/* ========================================
+   BRAND
+======================================== */
 
 .register-brand {
   display: inline-flex;
   align-items: center;
+
   gap: var(--space-2);
+
   width: fit-content;
+
   font-size: var(--heading-font-size-sm);
   font-weight: var(--font-weight-bold);
   text-decoration: none;
@@ -34,24 +50,135 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: var(--space-10);
   height: var(--space-10);
+
   border-radius: var(--radius-md);
+
   background: var(--color-primary);
   color: var(--color-primary-text);
 }
 
-.register-eyebrow {
-  color: var(--color-primary);
-  font-size: var(--body-font-size-sm);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.08em;
+.register-mobile-brand {
+  display: none;
 }
+
+/* ========================================
+   VISUAL SECTION
+======================================== */
+
+.register-visual {
+  position: relative;
+
+  display: flex;
+  flex: 1 1 50%;
+
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  overflow: hidden;
+
+  background: var(--color-primary-900);
+  color: var(--color-text-inverse);
+}
+
+.register-visual-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  padding: var(--space-12);
+}
+
+.register-visual::after {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgb(5 44 101 / 15%),
+    rgb(5 44 101 / 65%)
+  );
+
+  content: "";
+  pointer-events: none;
+}
+
+.register-visual-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  gap: var(--space-3);
+
+  padding: var(--space-12);
+}
+
+.register-visual-copy-description {
+  max-width: 25rem;
+
+  color: var(--color-neutral-200);
+  font-size: var(--body-font-size-lg);
+  line-height: var(--line-height-normal);
+}
+
+/* ========================================
+   FORM SECTION
+======================================== */
+
+.register-form-section {
+  display: flex;
+  flex: 1 1 50%;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: var(--space-12) var(--container-padding);
+
+  background: var(--color-surface);
+}
+
+.register-form-container {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-8);
+
+  width: min(100%, 28rem);
+  min-width: 0;
+}
+
+/* ========================================
+   HEADER
+======================================== */
 
 .register-header {
   display: flex;
   flex-direction: column;
+
   gap: var(--space-2);
+}
+
+.register-eyebrow {
+  color: var(--color-primary);
+
+  font-size: var(--body-font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
 }
 
 .register-header h1 {
@@ -65,48 +192,83 @@
   font-size: var(--body-font-size-md);
 }
 
+/* ========================================
+   FORM
+======================================== */
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-5);
+
+  width: 100%;
+  min-width: 0;
+}
+
 .register-field {
   display: flex;
   flex-direction: column;
+
   gap: var(--space-2);
+
   min-width: 0;
 }
 
 .register-field label {
   color: var(--color-text);
+
   font-size: var(--body-font-size-md);
   font-weight: var(--font-weight-semibold);
 }
 
+/* ========================================
+   INPUT
+======================================== */
+
 .register-input-wrap {
   position: relative;
+
   width: 100%;
   min-width: 0;
 }
 
 .register-input-wrap .input {
   width: 100%;
+  min-width: 0;
 }
 
 .register-input-wrap .register-password-input {
   padding-right: var(--space-16);
 }
 
+/* ========================================
+   PASSWORD TOGGLE
+======================================== */
+
 .register-password-toggle {
   position: absolute;
+
   top: 50%;
   right: var(--space-3);
+
   transform: translateY(-50%);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border: 0;
   border-radius: var(--radius-xs);
+
   padding: var(--space-1);
+
   background: transparent;
   color: var(--color-primary);
+
   font-size: var(--body-font-size-sm);
   font-weight: var(--font-weight-semibold);
+
   cursor: pointer;
 }
 
@@ -119,14 +281,20 @@
 }
 
 .register-password-toggle:focus-visible {
-  outline: 1px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
+
+/* ========================================
+   PASSWORD REQUIREMENTS
+======================================== */
 
 .register-requirements {
   display: none;
   flex-direction: column;
+
   gap: var(--space-1);
+
   padding: 0;
   list-style: none;
 }
@@ -138,7 +306,9 @@
 .register-requirement {
   display: flex;
   align-items: center;
+
   gap: var(--space-2);
+
   color: var(--color-text-muted);
   font-size: var(--body-font-size-sm);
 }
@@ -147,37 +317,57 @@
   color: var(--color-success);
 }
 
+/* ========================================
+   TERMS AND CONDITIONS
+======================================== */
+
 .register-terms {
   display: flex;
   align-items: flex-start;
+
   gap: var(--space-3);
 }
 
 .register-terms input {
   flex: none;
+
   width: var(--space-4);
   height: var(--space-4);
+
   margin: 0;
+
   accent-color: var(--color-primary);
   cursor: pointer;
 }
 
 .register-terms label {
   color: var(--color-text-secondary);
+
   font-size: var(--body-font-size-sm);
   line-height: var(--line-height-normal);
 }
 
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
 .register-submit {
   width: 100%;
   min-height: var(--button-height-lg);
+
   font-size: var(--button-font-size-lg);
   font-weight: var(--button-font-weight);
 }
 
+/* ========================================
+   ALERTS
+======================================== */
+
 .register-alert {
   padding: var(--space-3);
+
   border-radius: var(--radius-sm);
+
   font-size: var(--body-font-size-md);
 }
 
@@ -191,8 +381,13 @@
   color: var(--color-success-active);
 }
 
+/* ========================================
+   SIGN IN
+======================================== */
+
 .register-signin {
   color: var(--color-text-secondary);
+
   text-align: center;
   font-size: var(--body-font-size-md);
 }
@@ -201,102 +396,40 @@
   font-weight: var(--font-weight-semibold);
 }
 
+/* ========================================
+   FOOTER
+======================================== */
+
 .register-footer {
   color: var(--color-text-muted);
+
   text-align: center;
   font-size: var(--body-font-size-sm);
 }
 
-.register-visual {
-  position: relative;
-  display: flex;
-  flex: 1 1 50%;
-  min-width: 0;
-  overflow: hidden;
-  background: var(--color-primary-900);
-  color: var(--color-text-inverse);
-}
+/* ========================================
+   TABLET
+   768px - 1023px
+======================================== */
 
-.register-visual-image {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
-  top: 8rem;
-  right: 0;
-  bottom: 0;
-  left: 0;
-}
-
-.register-visual::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg,
-      rgb(5 44 101 / 35%),
-      rgb(5 44 101 / 90%));
-  content: "";
-  pointer-events: none;
-}
-
-.register-visual-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: 1rem var(--space-12) 0 var(--space-12);
-}
-
-.register-visual-copy-description {
-  max-width: 25rem;
-  color: var(--color-neutral-200);
-  font-size: var(--body-font-size-lg);
-}
-
-/* RIGHT FORM */
-
-.register-form-section {
-  display: flex;
-  flex: 1 1 50%;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  padding: var(--space-12) var(--container-padding);
-  background: var(--color-surface);
-}
-
-.register-form-container {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  width: min(100%, 28rem);
-}
-
-.register-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  width: 100%;
-}
-
-.register-mobile-brand {
-  display: none;
-}
-
-@media (width <=1023px) {
+@media (width <= 1023px) {
   .register-visual {
     flex: 2 1 0;
   }
 
   .register-form-section {
     flex: 3 1 0;
+
     padding: var(--space-8) var(--container-padding);
   }
 
   .register-visual-content {
     padding: var(--space-8);
+  }
+
+  .register-visual-image {
+    padding: var(--space-6);
+    object-position: center;
   }
 
   .register-form-container {
@@ -306,11 +439,23 @@
   .register-form {
     gap: var(--space-4);
   }
+
+  .register-header h1 {
+    font-size: var(--heading-font-size-lg);
+  }
 }
 
-@media (width <=767px) {
+/* ========================================
+   MOBILE
+   <= 767px
+======================================== */
+
+@media (width <= 767px) {
   .register-page {
     flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .register-visual {
@@ -319,21 +464,58 @@
 
   .register-form-section {
     flex: 1 1 auto;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+
     min-height: 100vh;
     min-height: 100dvh;
-    padding: var(--space-6) var(--container-padding);
+
+    padding: var(--space-12) var(--container-padding);
   }
 
   .register-form-container {
     width: 100%;
+    max-width: 28rem;
+
     gap: var(--space-6);
   }
 
   .register-mobile-brand {
-    display: block;
+    display: inline-flex;
   }
 
   .register-form {
     gap: var(--space-4);
+  }
+
+  .register-header h1 {
+    font-size: var(--heading-font-size-lg);
+  }
+}
+
+/* ========================================
+   SHORT SCREENS
+======================================== */
+
+@media (height <= 600px) {
+  .register-form-section {
+    align-items: flex-start;
+
+    padding-block: var(--space-6);
+  }
+
+  .register-form-container {
+    gap: var(--space-4);
+  }
+
+  .register-form {
+    gap: var(--space-3);
+  }
+
+  .register-visual-content {
+    padding: var(--space-6);
   }
 }

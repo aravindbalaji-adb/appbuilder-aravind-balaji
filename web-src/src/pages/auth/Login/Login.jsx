@@ -173,9 +173,9 @@ export default function Login() {
         />
 
         <div className="login-visual-content">
-          <Link to="/" className="login-brand">
-            {siteName}
-          </Link>
+            <p className="login-brand">
+              {siteName}
+            </p>
 
           <p className="login-visual-copy-description">
             Sign in to explore your favorites,
@@ -191,9 +191,9 @@ export default function Login() {
       >
         <div className="login-form-container">
           <div className="login-mobile-brand">
-            <Link to="/" className="login-brand">
+            <p className="login-brand">
               {siteName}
-            </Link>
+            </p>
           </div>
 
           <header className="login-header">

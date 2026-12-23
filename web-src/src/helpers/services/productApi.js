@@ -13,6 +13,7 @@ const PRODUCT_FIELDS = `
   subtitle
   price
   offerPrice
+  category
 `
 
 const PAGINATION_FIELDS = `

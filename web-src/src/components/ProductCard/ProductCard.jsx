@@ -34,13 +34,12 @@ function ProductCard({ product }) {
     }
   }
 
-  const productPath = product.path ||
-    `/product/${encodeURIComponent(product.slug || product.productId)}`
+  const productPath =`/products/${product.category}/${encodeURIComponent(product.slug)}`
 
   return (
     <article className='product-card'>
       <Link
-        to={productPath}
+        to={productPath}      
         className='product-card-link'
         aria-label={`View ${product.name}`}
       >

@@ -407,8 +407,8 @@
       "slug": "motorola-g37-power",
       "subtitle": "Smartphone in PANTONE Capri with 64GB Storage",
       "currency": "INR",
-      "rating": 0,
-      "reviews": 0,
+      "rating": 4.3,
+      "reviews": 186,
       "defaultVariantId": "MOT-G37P-CAP-64",
       "offerPrice": 11999,
       "price": 12999,
@@ -453,8 +453,8 @@
       "slug": "oppo-k14x-5g",
       "subtitle": "5G Smartphone in Icy Blue with 256GB Storage",
       "currency": "INR",
-      "rating": 0,
-      "reviews": 0,
+      "rating": 4.4,
+      "reviews": 245,
       "defaultVariantId": "OPP-K14X-BLU-256",
       "offerPrice": 16999,
       "price": 18999,
@@ -503,8 +503,8 @@
       "slug": "ai-plus-nova-2-5g",
       "subtitle": "5G Smartphone in Purple with 64GB Storage",
       "currency": "INR",
-      "rating": 0,
-      "reviews": 0,
+      "rating": 4.2,
+      "reviews": 128,
       "defaultVariantId": "AIP-NOVA2-PUR-64",
       "offerPrice": 8999,
       "price": 9999,
@@ -553,8 +553,8 @@
       "slug": "samsung-galaxy-s25-fe-5g",
       "subtitle": "5G Smartphone in Navy with 128GB Storage",
       "currency": "INR",
-      "rating": 0,
-      "reviews": 0,
+      "rating": 4.6,
+      "reviews": 412,
       "defaultVariantId": "SAM-S25FE-NVY-128",
       "offerPrice": 59999,
       "price": 64999,
@@ -603,8 +603,8 @@
       "slug": "vivo-t5x-5g",
       "subtitle": "5G Smartphone in Cosmic Green with 128GB Storage",
       "currency": "INR",
-      "rating": 0,
-      "reviews": 0,
+      "rating": 4.5,
+      "reviews": 298,
       "defaultVariantId": "VIV-T5X-GRN-128",
       "offerPrice": 15999,
       "price": 17999,
@@ -639,6 +639,205 @@
           "value": "5G"
         }
       ]
+    },
+    {
+  "products": [
+    {
+      "path": "/products/laptops/asus-tuf-gaming-a15",
+      "title": "ASUS TUF Gaming A15 | QuickKart",
+      "description": "Explore ASUS TUF Gaming A15 on QuickKart. Check specifications, images and availability.",
+      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-products/asus-tuf-gaming-a15.webp",
+      "productId": "ASU-TUFA15",
+      "categoryId": "CAT-LAP",
+      "category": "laptop",
+      "subCategory": "Laptops",
+      "brand": "ASUS",
+      "slug": "asus-tuf-gaming-a15",
+      "subtitle": "Gaming laptop from the ASUS TUF A15 series",
+      "currency": "INR",
+      "rating": 0,
+      "reviews": 0,
+      "defaultVariantId": "ASU-TUFA15-STD",
+      "offerPrice": 69999,
+      "price": 74999,
+      "offerPercentage": 7,
+      "name": "ASUS TUF Gaming A15",
+      "gallery": [
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+      ],
+      "specifications": [
+        {
+          "name": "Series",
+          "value": "TUF Gaming"
+        },
+        {
+          "name": "Model",
+          "value": "A15"
+        }
+      ]
+    },
+    {
+      "path": "/products/laptops/samsung-galaxy-book6-intel-core-5",
+      "title": "Samsung Galaxy Book6 Intel Core 5 | QuickKart",
+      "description": "Explore Samsung Galaxy Book6 Intel Core 5 on QuickKart. Check specifications, images and availability.",
+      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-products/samsung-galaxy-book6-intel-core-5.webp",
+      "productId": "SAM-BOOK6",
+      "categoryId": "CAT-LAP",
+      "category": "laptop",
+      "subCategory": "Laptops",
+      "brand": "Samsung",
+      "slug": "samsung-galaxy-book6-intel-core-5",
+      "subtitle": "Laptop with Intel Core 5 processor",
+      "currency": "INR",
+      "rating": 0,
+      "reviews": 0,
+      "defaultVariantId": "SAM-BOOK6-C5",
+      "offerPrice": 74999,
+      "price": 79999,
+      "offerPercentage": 6,
+      "name": "Samsung Galaxy Book6 Intel Core 5",
+      "gallery": [
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+      ],
+      "specifications": [
+        {
+          "name": "Series",
+          "value": "Galaxy Book6"
+        },
+        {
+          "name": "Processor",
+          "value": "Intel Core 5"
+        }
+      ]
+    },
+    {
+      "path": "/products/laptops/hp-victus-i5-14th-gen-core-5-210h",
+      "title": "HP Victus Intel Core 5 210H | QuickKart",
+      "description": "Explore HP Victus Intel Core 5 210H on QuickKart. Check specifications, images and availability.",
+      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-products/hp-victus-i5-14th-gen-core-5-210h.webp",
+      "productId": "HP-VICTUS-210H",
+      "categoryId": "CAT-LAP",
+      "category": "laptop",
+      "subCategory": "Laptops",
+      "brand": "HP",
+      "slug": "hp-victus-i5-14th-gen-core-5-210h",
+      "subtitle": "Victus laptop with Intel Core 5 210H processor",
+      "currency": "INR",
+      "rating": 0,
+      "reviews": 0,
+      "defaultVariantId": "HP-VICTUS-210H-STD",
+      "offerPrice": 68999,
+      "price": 74999,
+      "offerPercentage": 8,
+      "name": "HP Victus Intel Core 5 210H",
+      "gallery": [
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+      ],
+      "specifications": [
+        {
+          "name": "Series",
+          "value": "Victus"
+        },
+        {
+          "name": "Processor",
+          "value": "Intel Core 5 210H"
+        }
+      ]
+    },
+    {
+      "path": "/products/laptops/apple-macbook-m6",
+      "title": "Apple MacBook M6 | QuickKart",
+      "description": "Explore Apple MacBook M6 on QuickKart. Check specifications, images and availability.",
+      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-products/apple-macbook-m6.webp",
+      "productId": "APL-MBM6",
+      "categoryId": "CAT-LAP",
+      "category": "laptop",
+      "subCategory": "Laptops",
+      "brand": "Apple",
+      "slug": "apple-macbook-m6",
+      "subtitle": "MacBook labelled M6 in the supplied image filename",
+      "currency": "INR",
+      "rating": 0,
+      "reviews": 0,
+      "defaultVariantId": "APL-MBM6-STD",
+      "offerPrice": 124999,
+      "price": 129999,
+      "offerPercentage": 4,
+      "name": "Apple MacBook M6",
+      "gallery": [
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+      ],
+      "specifications": [
+        {
+          "name": "Series",
+          "value": "MacBook"
+        },
+        {
+          "name": "Model label",
+          "value": "M6 (unverified)"
+        }
+      ]
+    },
+    {
+      "path": "/products/laptops/dell-15-pro-2026-ddr5-5600mhz",
+      "title": "Dell 15 Pro (2026) | QuickKart",
+      "description": "Explore Dell 15 Pro (2026) on QuickKart. Check specifications, images and availability.",
+      "image": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-products/dell-15-pro-2026-ddr5-5600mhz.webp",
+      "productId": "DEL-15PRO26",
+      "categoryId": "CAT-LAP",
+      "category": "laptop",
+      "subCategory": "Laptops",
+      "brand": "Dell",
+      "slug": "dell-15-pro-2026-ddr5-5600mhz",
+      "subtitle": "Dell 15 Pro laptop with DDR5 5600MHz memory label",
+      "currency": "INR",
+      "rating": 0,
+      "reviews": 0,
+      "defaultVariantId": "DEL-15PRO26-STD",
+      "offerPrice": 64999,
+      "price": 69999,
+      "offerPercentage": 7,
+      "name": "Dell 15 Pro (2026)",
+      "gallery": [
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+        "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+      ],
+      "specifications": [
+        {
+          "name": "Series",
+          "value": "15 Pro"
+        },
+        {
+          "name": "Memory type",
+          "value": "DDR5"
+        },
+        {
+          "name": "Memory speed",
+          "value": "5600MHz"
+        }
+      ]
     }
+  ]
+}
+
   ]
 }
