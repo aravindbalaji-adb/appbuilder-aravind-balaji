@@ -11,7 +11,7 @@ import { setAuthCookie } from "../../../helpers/cookies";
 
 import { EyeIcon, EyeOffIcon } from "../../../icons/Icon";
 import { toast } from "../../../components/Toast";
-
+import {loginUser} from "../../../helpers/services/loginApi"
 import "./Login.css";
 
 const loginImage = new URL(
@@ -119,39 +119,33 @@ export default function Login() {
   const navigate = useNavigate();
   const { siteName } = siteInfo;
 
-  const handleLogin = async (values) => {
-    const payload = {
-      email: values.email.trim().toLowerCase(),
-      password: values.password,
-    };
+ const handleLogin = async (values) => {
+  const payload = {
+    email: values.email.trim().toLowerCase(),
+    password: values.password
+  }
 
-    try {
-      const result = await postRequest("login", payload);
+  try {
+    const result = await loginUser(payload)
 
-      const token =
-        result?.token ||
-        result?.body?.token ||
-        result?.data?.token;
+    setAuthCookie(result.token)
 
-      if (!token || typeof token !== "string") {
-        throw new Error(
-          "Login response did not contain a valid token"
-        );
-      }
+    signIn()
 
-      setAuthCookie(token);
+    toast.success('Login successful!')
 
-      toast.success(result?.message || "Login successful");
+    navigate('/', {
+      replace: true
+    })
 
-      navigate("/", { replace: true });
-    } catch (error) {
-      toast.danger(
-        error instanceof Error
-          ? error.message
-          : "Login failed. Please try again."
-      );
-    }
-  };
+  } catch (error) {
+    toast.danger(
+      error instanceof Error
+        ? error.message
+        : 'Unable to sign in. Please try again.'
+    )
+  }
+}
 
   const form = useForm({
     initialValues,

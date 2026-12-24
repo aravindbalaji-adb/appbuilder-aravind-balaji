@@ -13,8 +13,6 @@ const { errorResponse } = require('./utils')
 function validateRequest(type, params, logger, headers) {
 
   const validators = {
-    register: () => validateRegistration(params),
-    login: () => validateLogin(params),
     category: () => validateCategories(params.categories),
     product: () => validateProducts(params.products),
     getProducts: () => validateGetProducts(params)

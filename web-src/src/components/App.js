@@ -5,13 +5,12 @@
 import React, { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { Provider, defaultTheme, Grid, View } from "@adobe/react-spectrum";
-import { Navigate } from "react-router-dom";
-import ErrorBoundary from "react-error-boundary";
+ import ErrorBoundary from "react-error-boundary";
 import AuthGuard from "./AuthGuard/AuthGuard";
 import Login from "../pages/auth/Login/Login";
 import NotFound from "../pages/NotFound/NotFound";
 import {
-  BrowserRouter as Router,
+  HashRouter as Router,
   Routes,
   Route,
   useLocation,
@@ -98,12 +97,9 @@ function AppContent(props) {
 
 function App(props) {
   useEffect(() => {
-    console.log("runtime object:", props.runtime);
-    console.log("ims object:", props.ims);
 
-    props.runtime.on("configuration", ({ imsOrg, imsToken, locale }) => {
-      console.log("configuration change", { imsOrg, imsToken, locale });
-    });
+    // props.runtime.on("configuration", ({ imsOrg, imsToken, locale }) => {
+    // });
 
     props.runtime.on("history", ({ type, path }) => {
       console.log("history change", { type, path });

@@ -3,10 +3,35 @@
 const typeDefs = `
 
   type UserProfile {
-  email: String
-  username: String
+    email: String
+    username: String
   }
-  
+
+
+  input RegisterUserInput {
+    username: String!
+    email: String!
+    password: String!
+  }
+
+  type RegisterUserResponse {
+    success: Boolean!
+    message: String!
+  }
+
+
+  input LoginUserInput {
+    email: String!
+    password: String!
+  }
+
+  type LoginUserResponse {
+    success: Boolean!
+    message: String!
+    token: String!
+  }
+
+
   type Category {
     categoryId: String
     name: String
@@ -66,6 +91,7 @@ const typeDefs = `
     hasPreviousPage: Boolean
   }
 
+
   type ProductsResponse {
     message: String
     products: [Product]
@@ -75,6 +101,7 @@ const typeDefs = `
 
 
   type Query {
+
     profile: UserProfile
 
     categories(
@@ -90,7 +117,6 @@ const typeDefs = `
       sort: String
     ): [Category]
 
-
     products(
       search: String
       category: String
@@ -104,17 +130,31 @@ const typeDefs = `
       sort: String
     ): ProductsResponse
 
-
     productDetails(
       category: String!
       slug: String!
     ): Product
   }
+
+
+  type Mutation {
+
+    registerUser(
+      input: RegisterUserInput!
+    ): RegisterUserResponse!
+
+    loginUser(
+      input: LoginUserInput!
+    ): LoginUserResponse!
+
+  }
 `
- 
+
 
 const resolvers = {
+
   Query: {
+
     profile: (parent, args, context) => {
       return context.resolvers.profileResolver.getProfile(
         parent,
@@ -123,7 +163,6 @@ const resolvers = {
       )
     },
 
-    // Categories
     categories: (parent, args, context) => {
       return context.resolvers.categoryResolver.getCategories(
         args,
@@ -131,7 +170,6 @@ const resolvers = {
       )
     },
 
-    // Products - PLP
     products: (parent, args, context) => {
       return context.resolvers.productResolver.getProducts(
         args,
@@ -139,9 +177,27 @@ const resolvers = {
       )
     },
 
-    // Product Details - PDP
     productDetails: (parent, args, context) => {
       return context.resolvers.productDetailsResolver.getProductDetails(
+        args,
+        context
+      )
+    }
+  },
+
+  Mutation: {
+
+    registerUser: (parent, args, context) => {
+      return context.resolvers.registerResolver.registerUser(
+        parent,
+        args,
+        context
+      )
+    },
+
+    loginUser: (parent, args, context) => {
+      return context.resolvers.loginResolver.loginUser(
+        parent,
         args,
         context
       )

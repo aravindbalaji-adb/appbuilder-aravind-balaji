@@ -6,14 +6,13 @@ import Button from "../../../components/Button";
 import FormControl from "../../../components/FormControl";
 import { siteInfo } from "../../../helpers/site";
 import { EyeIcon, EyeOffIcon } from "../../../icons/Icon";
-import { postRequest } from "../../../helpers/api";
 import { toast } from "../../../components/Toast";
-
+import { registerUser } from "../../../helpers/services/registerApi";
 import "./Register.css";
 
 const registerImage = new URL(
   "../../../images/register-banner.webp",
-  import.meta.url
+  import.meta.url,
 ).href;
 
 const initialValues = {
@@ -112,21 +111,13 @@ function RegisterField({
             aria-label={showPassword ? `Hide ${label}` : `Show ${label}`}
             aria-pressed={showPassword}
           >
-            {showPassword ? (
-              <EyeIcon size={20} />
-            ) : (
-              <EyeOffIcon size={20} />
-            )}
+            {showPassword ? <EyeIcon size={20} /> : <EyeOffIcon size={20} />}
           </button>
         )}
       </div>
 
       {error && (
-        <span
-          id={`${id}-error`}
-          className="field-error"
-          role="alert"
-        >
+        <span id={`${id}-error`} className="field-error" role="alert">
           {error}
         </span>
       )}
@@ -149,18 +140,18 @@ export default function Register() {
     };
 
     try {
-      const result = await postRequest("register", payload);
+      const result = await registerUser(payload);
 
-      toast.success(
-        result?.message || "Registration successful!"
-      );
+      toast.success(result.message || "Registration successful!");
 
-      navigate("/login", { replace: true });
+      navigate("/login", {
+        replace: true,
+      });
     } catch (error) {
       toast.danger(
         error instanceof Error
           ? error.message
-          : "Registration failed. Please try again."
+          : "Registration failed. Please try again.",
       );
     }
   };
@@ -193,8 +184,7 @@ export default function Register() {
   ];
 
   const termsField = form.register("acceptTerms");
-  const termsError =
-    form.touched.acceptTerms && form.errors.acceptTerms;
+  const termsError = form.touched.acceptTerms && form.errors.acceptTerms;
 
   return (
     <main className="register-page">
@@ -202,11 +192,7 @@ export default function Register() {
         className="register-visual"
         aria-label={`${siteName} shopping experience`}
       >
-        <img
-          className="register-visual-image"
-          src={registerImage}
-          alt=""
-        />
+        <img className="register-visual-image" src={registerImage} alt="" />
 
         <div className="register-visual-content">
           <Link to="/" className="register-brand">
@@ -214,8 +200,8 @@ export default function Register() {
           </Link>
 
           <p className="register-visual-copy-description">
-            Explore products you love, save your favorites, and
-            enjoy a seamless shopping experience.
+            Explore products you love, save your favorites, and enjoy a seamless
+            shopping experience.
           </p>
         </div>
       </section>
@@ -232,17 +218,11 @@ export default function Register() {
           </div>
 
           <header className="register-header">
-            <span className="register-eyebrow">
-              GET STARTED
-            </span>
+            <span className="register-eyebrow">GET STARTED</span>
 
-            <h1 id="register-title">
-              Create your account
-            </h1>
+            <h1 id="register-title">Create your account</h1>
 
-            <p>
-              Join {siteName} and discover a better way to shop.
-            </p>
+            <p>Join {siteName} and discover a better way to shop.</p>
           </header>
 
           <form
@@ -276,9 +256,7 @@ export default function Register() {
               autoComplete="new-password"
               form={form}
               showPassword={showPassword}
-              onToggle={() =>
-                setShowPassword((previous) => !previous)
-              }
+              onToggle={() => setShowPassword((previous) => !previous)}
             />
 
             <ul
@@ -311,9 +289,7 @@ export default function Register() {
               autoComplete="new-password"
               form={form}
               showPassword={showConfirm}
-              onToggle={() =>
-                setShowConfirm((previous) => !previous)
-              }
+              onToggle={() => setShowConfirm((previous) => !previous)}
             />
 
             <div className="register-terms">
@@ -325,25 +301,17 @@ export default function Register() {
                 onChange={termsField.onChange}
                 onBlur={termsField.onBlur}
                 aria-invalid={Boolean(termsError)}
-                aria-describedby={
-                  termsError ? "acceptTerms-error" : undefined
-                }
+                aria-describedby={termsError ? "acceptTerms-error" : undefined}
               />
 
               <label htmlFor="acceptTerms">
-                I agree to the{" "}
-                <Link to="/terms">Terms of Service</Link>
-                {" "}and{" "}
+                I agree to the <Link to="/terms">Terms of Service</Link> and{" "}
                 <Link to="/privacy">Privacy Policy</Link>.
               </label>
             </div>
 
             {termsError && (
-              <span
-                id="acceptTerms-error"
-                className="field-error"
-                role="alert"
-              >
+              <span id="acceptTerms-error" className="field-error" role="alert">
                 {termsError}
               </span>
             )}
@@ -356,15 +324,12 @@ export default function Register() {
               loading={form.isSubmitting}
               className="register-submit"
             >
-              {form.isSubmitting
-                ? "Creating account..."
-                : "Create account"}
+              {form.isSubmitting ? "Creating account..." : "Create account"}
             </Button>
           </form>
 
           <p className="register-signin">
-            Already have an account?{" "}
-            <Link to="/login">Sign in</Link>
+            Already have an account? <Link to="/login">Sign in</Link>
           </p>
         </div>
       </section>
