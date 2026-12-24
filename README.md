@@ -2,7 +2,7 @@
 
 Welcome to my Adobe I/O Application!
 
-Stage URL: https://266146-aravindappbuilder-stage.adobeio-static.net/index.html 
+Stage URL: https://266146-aravindappbuilder-stage.adobeio-static.net/ 
 
 ## Setup
 
@@ -261,7 +261,12 @@ Both endpoints accept HTTP `POST` with `Content-Type: application/json` and a JS
 
 ```json
 {
-  "query": "query GetProducts { products(category: \"mobiles\", page: 1, limit: 10) { message products { productId name slug path image brand currency rating reviews subtitle price offerPrice category } pagination { page limit total totalPages hasNextPage hasPreviousPage } brandFacets { name count } } }"
+  "query": "query GetProducts($search: String, $page: Int, $limit: Int) { products(search: $search, page: $page, limit: $limit) { message products { productId name slug path image brand currency rating reviews subtitle price offerPrice category } pagination { page limit total totalPages hasNextPage hasPreviousPage } brandFacets { name count } } }",
+  "variables": {
+    "search": "Apple",
+    "page": 1,
+    "limit": 10
+  }
 }
 ```
 
