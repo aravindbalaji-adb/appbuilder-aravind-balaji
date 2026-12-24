@@ -12,6 +12,8 @@ import { siteInfo } from "../../helpers/site";
 import { SearchIcon, CartIcon, HeartIcon, UserIcon } from "../../icons/Icon";
 import { getProfile } from "../../helpers/services/profileApi";
 import { removeAuthCookie } from "../../helpers/cookies";
+import { toast } from "../../components/Toast";
+
 const logo = new URL("../../images/logo.svg", import.meta.url).href;
 
 export default function Header({
@@ -110,6 +112,7 @@ export default function Header({
   const handleLogout = () => {
     removeAuthCookie();
 
+    toast.success("Logged out successfully");
     navigate("/login", {
       replace: true,
     });

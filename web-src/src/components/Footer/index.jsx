@@ -8,14 +8,14 @@ const footerMenus = [
   {
     title: 'Shop',
     links: [
-      { label: 'Mobiles', to: '/category/mobiles' },
-      { label: 'Laptops', to: '/category/laptops' },
-      { label: 'Tablets', to: '/category/tablets' },
-      { label: 'Audio', to: '/category/audio' },
-      { label: 'Televisions', to: '/category/televisions' },
-      { label: 'Small Appliances', to: '/category/small-appliances' },
-      { label: 'Refrigerators', to: '/category/refrigerators' },
-      { label: 'Air Conditioners', to: '/category/air-conditioners' }
+      { label: 'Mobiles', to: '/products?category=mobile' },
+      { label: 'Laptops', to: '/products?category=laptop' },
+      { label: 'Tablets', to: '/products?category=tablet' },
+      { label: 'Audio', to: '/products?category=audio' },
+      { label: 'Televisions', to: '/products?category=television' },
+      { label: 'Small Appliances', to: '/products?category=small-appliance' },
+      { label: 'Refrigerators', to: '/products?category=refrigerator' },
+      { label: 'Air Conditioners', to: '/products?category=air-conditioner' }
     ]
   },
   {
