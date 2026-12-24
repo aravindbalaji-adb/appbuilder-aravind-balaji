@@ -10,17 +10,14 @@ function ProductDetailsSkeleton () {
       aria-busy='true'
       aria-label='Loading product details'
     >
-      {/* Breadcrumb */}
       <div className='pdp-breadcrumb' aria-hidden='true'>
         <span className='pdp-skeleton-line pdp-skeleton-breadcrumb' />
         <span className='pdp-skeleton-line pdp-skeleton-breadcrumb' />
         <span className='pdp-skeleton-line pdp-skeleton-breadcrumb-wide' />
       </div>
 
-      {/* Main layout */}
       <div className='pdp-product-layout'>
 
-        {/* Gallery */}
         <div className='pdp-gallery' aria-hidden='true'>
           <div className='pdp-gallery-thumbnails'>
             {Array.from(
@@ -39,7 +36,6 @@ function ProductDetailsSkeleton () {
           </div>
         </div>
 
-        {/* Product information */}
         <div className='pdp-product-info' aria-hidden='true'>
           <span className='pdp-skeleton-line pdp-skeleton-brand' />
 
@@ -63,7 +59,6 @@ function ProductDetailsSkeleton () {
         </div>
       </div>
 
-      {/* Product overview */}
       <section className='pdp-description' aria-hidden='true'>
         <span className='pdp-skeleton-line pdp-skeleton-section-title' />
 
@@ -72,7 +67,6 @@ function ProductDetailsSkeleton () {
         <span className='pdp-skeleton-line pdp-skeleton-description-short' />
       </section>
 
-      {/* Specifications */}
       <section className='pdp-specifications' aria-hidden='true'>
         <span className='pdp-skeleton-line pdp-skeleton-section-title' />
 

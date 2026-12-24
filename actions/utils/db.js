@@ -1,6 +1,5 @@
 'use strict'
 
-// CREATE - Insert one document
 async function addDocumentToCollection(client, collectionName, document, options = {}) {
   try {
     const collection = client.collection(collectionName)
@@ -12,7 +11,6 @@ async function addDocumentToCollection(client, collectionName, document, options
   }
 }
 
-// CREATE - Insert multiple documents
 async function addDocumentsToCollection(client, collectionName, documents, options = {}) {
   try {
     if (!Array.isArray(documents) || documents.length === 0) {
@@ -28,7 +26,6 @@ async function addDocumentsToCollection(client, collectionName, documents, optio
   }
 }
 
-// READ - Find one document
 async function getDocumentFromCollection(connection, collection, filter) {
   try {
     return await connection.collection(collection).findOne(filter)
@@ -45,7 +42,6 @@ async function getDocumentFromCollection(connection, collection, filter) {
 }
 
 
-// READ - Find multiple documents with optional pagination and sorting
 async function getDocumentsFromCollection(
   client,
   collectionName,
@@ -70,7 +66,6 @@ async function getDocumentsFromCollection(
   }
 }
 
-// READ - Count documents
 async function countDocumentsInCollection(client, collectionName, query = {}) {
   try {
     const collection = client.collection(collectionName)
@@ -82,7 +77,6 @@ async function countDocumentsInCollection(client, collectionName, query = {}) {
   }
 }
 
-// UPDATE - Update one document and return updated document
 async function updateDocumentInCollection(client, collectionName, query, updates) {
   try {
     const collection = client.collection(collectionName)
@@ -105,7 +99,6 @@ async function updateDocumentInCollection(client, collectionName, query, updates
   }
 }
 
-// UPDATE - Update multiple documents
 async function updateDocumentsInCollection(client, collectionName, query, updates) {
   try {
     const collection = client.collection(collectionName)
@@ -125,7 +118,6 @@ async function updateDocumentsInCollection(client, collectionName, query, update
   }
 }
 
-// DELETE - Delete one document
 async function deleteDocumentFromCollection(client, collectionName, query) {
   try {
     const collection = client.collection(collectionName)
@@ -137,7 +129,6 @@ async function deleteDocumentFromCollection(client, collectionName, query) {
   }
 }
 
-// DELETE - Delete multiple documents
 async function deleteDocumentsFromCollection(client, collectionName, query) {
   try {
     if (!query || typeof query !== 'object' ||
@@ -154,7 +145,6 @@ async function deleteDocumentsFromCollection(client, collectionName, query) {
   }
 }
 
-// DELETE - Find and delete one document
 async function findAndDeleteDocument(client, collectionName, query) {
   try {
     const collection = client.collection(collectionName)

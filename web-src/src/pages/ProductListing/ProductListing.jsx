@@ -57,9 +57,6 @@ function getErrorStatus(error) {
   return error?.status || error?.statusCode;
 }
 
-/* ========================================
-   BRAND SKELETON
-======================================== */
 
 function BrandFilterSkeleton() {
   return (
@@ -84,9 +81,6 @@ function BrandFilterSkeleton() {
   );
 }
 
-/* ========================================
-   PRODUCT LISTING
-======================================== */
 
 export default function ProductListing() {
   const { slug } = useParams();
@@ -103,17 +97,11 @@ export default function ProductListing() {
   const [error, setError] = useState(null);
   const [retryKey, setRetryKey] = useState(0);
 
-  /* ========================================
-     FILTER ACCORDION STATE
-  ======================================== */
 
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [brandOpen, setBrandOpen] = useState(true);
   const [priceOpen, setPriceOpen] = useState(true);
 
-  /* ========================================
-     URL FILTER VALUES
-  ======================================== */
 
   const search = searchParams.get("search") || "";
   const price = searchParams.get("price") || "";
@@ -133,9 +121,6 @@ export default function ProductListing() {
     ? Math.max(1, requestedPage)
     : 1;
 
-  /* ========================================
-     CATEGORY NAME
-  ======================================== */
 
   const categoryName = useMemo(() => {
     return (slug || "Products")
@@ -147,9 +132,6 @@ export default function ProductListing() {
       .join(" ");
   }, [slug]);
 
-  /* ========================================
-     UPDATE FILTERS
-  ======================================== */
 
   function updateFilters(updates) {
     const next = new URLSearchParams(searchParams);
@@ -182,9 +164,6 @@ export default function ProductListing() {
     setSearchParams({});
   }
 
-  /* ========================================
-     BRAND CHANGE
-  ======================================== */
 
   function handleBrandChange(brandName, checked) {
     const next = new URLSearchParams(searchParams);
@@ -209,9 +188,6 @@ export default function ProductListing() {
     setSearchParams(next);
   }
 
-  /* ========================================
-     FETCH PRODUCTS
-  ======================================== */
 
   useEffect(() => {
     let active = true;
@@ -262,9 +238,6 @@ export default function ProductListing() {
     retryKey
   ]);
 
-  /* ========================================
-     DERIVED VALUES
-  ======================================== */
 
   const pagination = data.pagination;
 
@@ -279,16 +252,10 @@ export default function ProductListing() {
     search || price || brandsKey || sort
   );
 
-  /* ========================================
-     RENDER
-  ======================================== */
 
   return (
     <main className="plp-page">
 
-      {/* ====================================
-         BREADCRUMB
-      ==================================== */}
 
       <nav
         className="plp-breadcrumb"
@@ -305,16 +272,11 @@ export default function ProductListing() {
 
       <div className="plp-layout">
 
-        {/* ==================================
-           FILTER SIDEBAR
-        ================================== */}
-
         <aside
           className="plp-sidebar"
           aria-labelledby="plp-filters-title"
         >
 
-          {/* FILTER HEADER */}
 
           <div className="plp-sidebar-header">
 
@@ -354,7 +316,6 @@ export default function ProductListing() {
 
           </div>
 
-          {/* FILTER CONTENT */}
 
           <div
             id="plp-filter-content"
@@ -363,9 +324,6 @@ export default function ProductListing() {
             }`}
           >
 
-            {/* ============================
-               BRAND FILTER
-            ============================ */}
 
             <section className="plp-filter-section">
 
@@ -429,9 +387,6 @@ export default function ProductListing() {
 
             </section>
 
-            {/* ============================
-               PRICE FILTER
-            ============================ */}
 
             <section className="plp-filter-section">
 
@@ -490,13 +445,9 @@ export default function ProductListing() {
 
         </aside>
 
-        {/* ==================================
-           MAIN CONTENT
-        ================================== */}
 
         <div className="plp-main">
 
-          {/* HEADER */}
 
           <div className="plp-header">
 
@@ -511,8 +462,6 @@ export default function ProductListing() {
               )}
 
             </div>
-
-            {/* SORT */}
 
             <div className="plp-sort">
 
@@ -543,17 +492,11 @@ export default function ProductListing() {
 
           </div>
 
-          {/* ==================================
-             LOADING
-          ================================== */}
 
           {loading && (
             <ProductSkeleton count={PAGE_SIZE} />
           )}
 
-          {/* ==================================
-             ERRORS
-          ================================== */}
 
           {!loading && error && !isAuthError && (
             <div
@@ -577,9 +520,6 @@ export default function ProductListing() {
             </div>
           )}
 
-          {/* ==================================
-             EMPTY STATE
-          ================================== */}
 
           {!loading &&
             !error &&
@@ -603,9 +543,6 @@ export default function ProductListing() {
               </div>
             )}
 
-          {/* ==================================
-             PRODUCTS
-          ================================== */}
 
           {!loading &&
             !error &&
@@ -623,9 +560,6 @@ export default function ProductListing() {
 
                 </div>
 
-                {/* ==========================
-                   PAGINATION
-                ========================== */}
 
                 {totalPages > 1 && (
                   <nav

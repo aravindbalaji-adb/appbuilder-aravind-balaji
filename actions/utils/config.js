@@ -11,7 +11,6 @@ module.exports = async function connectDB(params) {
     const clientSecret = params.CLIENT_SECRET
     const orgId = params.ORG_ID
 
-    // Convert scopes string to array
     const scopes = JSON.parse(params.SCOPES)
 
     if (!clientId || !clientSecret || !orgId) {

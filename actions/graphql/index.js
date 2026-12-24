@@ -53,9 +53,6 @@ async function ensureServerStarted() {
   await serverStarted
 }
 
-// ========================================
-// PARSE GRAPHQL REQUEST
-// ========================================
 
 function getGraphQLRequest(params = {}) {
   let body = {}
@@ -88,8 +85,6 @@ function isPublicOperation(request) {
   try {
     const document = parse(query)
 
-    // Only one operation per unauthenticated request.
-    // Reject fragments and additional operation definitions.
     if (
       document.definitions.length !== 1 ||
       document.definitions[0].kind !== 'OperationDefinition'
@@ -108,7 +103,6 @@ function isPublicOperation(request) {
 
     const selections = operation.selectionSet.selections
 
-    // Only one top-level mutation is allowed.
     if (selections.length !== 1) {
       return false
     }
@@ -119,7 +113,6 @@ function isPublicOperation(request) {
       return false
     }
 
-    // Do not allow directives to change execution behavior.
     if (
       operation.directives?.length ||
       field.directives?.length
@@ -258,12 +251,10 @@ exports.main = async function main(params = {}) {
     params.__ow_method || 'POST'
   ).toUpperCase()
 
-  // CORS preflight
   if (method === 'OPTIONS') {
     return graphql(params)
   }
 
-  // Public mutations are POST-only.
   if (method === 'POST') {
     try {
       const request = getGraphQLRequest(params)
@@ -272,10 +263,8 @@ exports.main = async function main(params = {}) {
         return graphql(params)
       }
     } catch {
-      // Malformed requests are not granted public access.
     }
   }
 
-  // Everything else requires JWT authentication.
   return authenticatedGraphql(params)
 }

@@ -7,7 +7,6 @@ function getSecret (secret) {
   return secret
 }
 
-// Payload intentionally excludes the password.
 function generateToken (user, { secret, expiresIn = '24h' }) {
   return jwt.sign(
     { sub: String(user._id || user.id), email: user.email, username: user.username },

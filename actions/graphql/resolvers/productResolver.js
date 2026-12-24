@@ -18,10 +18,6 @@ const {
 const COLLECTION = 'products'
 const CATEGORY_COLLECTION = 'categories'
 
-// ========================================
-// RESOLVE CATEGORY DYNAMICALLY
-// ========================================
-
 async function resolveCategory(client, category) {
   const value = category.trim()
 
@@ -46,9 +42,6 @@ async function resolveCategory(client, category) {
   )
 }
 
-// ========================================
-// NORMALIZE SELECTED BRANDS
-// ========================================
 
 function normalizeBrands(brands) {
   if (!Array.isArray(brands)) {
@@ -74,9 +67,6 @@ function normalizeBrands(brands) {
   return Array.from(uniqueBrands.values())
 }
 
-// ========================================
-// BUILD PRODUCT QUERY
-// ========================================
 
 function buildProductQuery(params, categoryDocument = null) {
   const query = {}
@@ -88,9 +78,6 @@ function buildProductQuery(params, categoryDocument = null) {
 
   const brands = normalizeBrands(params.brands)
 
-  // ========================================
-  // SEARCH
-  // ========================================
 
   if (search) {
     const regex = {
@@ -104,9 +91,6 @@ function buildProductQuery(params, categoryDocument = null) {
     ]
   }
 
-  // ========================================
-  // CATEGORY
-  // ========================================
 
   if (categoryId) {
     query.categoryId = categoryId
@@ -125,13 +109,8 @@ function buildProductQuery(params, categoryDocument = null) {
     }
   }
 
-  // ========================================
-  // MULTI-BRAND FILTER
-  // ========================================
 
   if (brands.length > 0) {
-    // OR between selected brands.
-    // AND with category, search and price filters.
     query.$and = [
       {
         $or: brands.map((value) => ({
@@ -143,16 +122,12 @@ function buildProductQuery(params, categoryDocument = null) {
       }
     ]
   } else if (brand) {
-    // Backward compatibility for single-brand requests
     query.brand = {
       $regex: `^${escapeRegex(brand)}$`,
       $options: 'i'
     }
   }
 
-  // ========================================
-  // PRICE FILTER
-  // ========================================
 
   if (
     params.minPrice != null ||
@@ -172,14 +147,8 @@ function buildProductQuery(params, categoryDocument = null) {
   return query
 }
 
-// ========================================
-// BUILD BRAND FACET QUERY
-// ========================================
 
 function buildBrandFacetQuery(params, categoryDocument) {
-  // Preserve category, search and price filters.
-  // Remove selected brand filters so all available
-  // brands remain visible in the sidebar.
 
   return buildProductQuery(
     {
@@ -191,9 +160,6 @@ function buildBrandFacetQuery(params, categoryDocument) {
   )
 }
 
-// ========================================
-// EXTRACT BRAND FACETS
-// ========================================
 
 function extractBrandFacets(products = []) {
   const brandCounts = new Map()
@@ -225,9 +191,6 @@ function extractBrandFacets(products = []) {
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 
-// ========================================
-// GET BRAND FACETS
-// ========================================
 
 async function getBrandFacets(
   client,
@@ -239,8 +202,6 @@ async function getBrandFacets(
     categoryDocument
   )
 
-  // Count every matching document, not just
-  // the current product listing page.
   const total = await countDocumentsInCollection(
     client,
     COLLECTION,
@@ -251,9 +212,6 @@ async function getBrandFacets(
     return []
   }
 
-  // This implementation is suitable for the
-  // current small QuickKart training catalog.
-  // The DB helper must honor the supplied limit.
   const facetProducts = await getDocumentsFromCollection(
     client,
     COLLECTION,
@@ -276,17 +234,11 @@ async function getBrandFacets(
   return extractBrandFacets(facetProducts)
 }
 
-// ========================================
-// GRAPHQL PRODUCT RESOLVER
-// ========================================
 
 async function getProducts(params = {}, context = {}) {
   let client
 
   try {
-    // ========================================
-    // VALIDATION
-    // ========================================
 
     const errors = validateGetProducts(params)
 
@@ -299,9 +251,6 @@ async function getProducts(params = {}, context = {}) {
       })
     }
 
-    // ========================================
-    // PAGINATION
-    // ========================================
 
     const page = Number(params.page ?? 1)
     const limit = Number(params.limit ?? 12)
@@ -325,9 +274,6 @@ async function getProducts(params = {}, context = {}) {
 
     const skip = (page - 1) * limit
 
-    // ========================================
-    // SORTING
-    // ========================================
 
     const sort = params.sort ?? 'newest'
 
@@ -345,15 +291,9 @@ async function getProducts(params = {}, context = {}) {
       )
     }
 
-    // ========================================
-    // CONNECT DATABASE
-    // ========================================
 
     client = await connectDB(context.params || {})
 
-    // ========================================
-    // RESOLVE CATEGORY
-    // ========================================
 
     let categoryDocument = null
 
@@ -364,18 +304,12 @@ async function getProducts(params = {}, context = {}) {
       )
     }
 
-    // ========================================
-    // BUILD PRODUCT FILTER
-    // ========================================
 
     const query = buildProductQuery(
       params,
       categoryDocument
     )
 
-    // ========================================
-    // GET FILTERED PRODUCTS
-    // ========================================
 
     const products = await getDocumentsFromCollection(
       client,
@@ -388,9 +322,6 @@ async function getProducts(params = {}, context = {}) {
       }
     )
 
-    // ========================================
-    // COUNT FILTERED PRODUCTS
-    // ========================================
 
     const total = await countDocumentsInCollection(
       client,
@@ -400,9 +331,6 @@ async function getProducts(params = {}, context = {}) {
 
     const totalPages = Math.ceil(total / limit)
 
-    // ========================================
-    // GET BRAND FACETS
-    // ========================================
 
     const brandFacets = await getBrandFacets(
       client,
@@ -410,9 +338,6 @@ async function getProducts(params = {}, context = {}) {
       categoryDocument
     )
 
-    // ========================================
-    // RETURN RESPONSE
-    // ========================================
 
     return {
       message: 'Products retrieved successfully',

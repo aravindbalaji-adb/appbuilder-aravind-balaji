@@ -28,13 +28,8 @@ async function getProductDetails(params = {}, context = {}) {
             )
         }
 
-        // Build product path internally
-        // const path = `${category}/${slug}`
-
-        // Connect database
         client = await connectDB(context.params || {})
 
-        // Retrieve product using category and slug
         const product = await getDocumentFromCollection(
             client,
             COLLECTION,

@@ -5,7 +5,6 @@ function normalizeEmail(email) {
     return String(email).trim().toLowerCase()
 }
 
-// Validates a string value against the schema field's required/min/max rules.
 function validateField(name, value, { trim = true } = {}) {
     const rule = userSchema[name]
     const text = typeof value === 'string' ? (trim ? value.trim() : value) : ''
@@ -16,7 +15,6 @@ function validateField(name, value, { trim = true } = {}) {
     return errors
 }
 
-// Returns an array of error messages (empty when valid).
 function validateRegistration(input = {}) {
     const errors = [
         ...validateField('username', input.username),

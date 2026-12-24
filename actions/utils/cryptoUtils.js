@@ -2,7 +2,6 @@
 
 const crypto = require('crypto');
 
-// Generate a secure hash
 function encrypt(value, encryptionKey) {
   if (!encryptionKey) {
     throw new Error('ENCRYPTION_KEY is required')
@@ -19,7 +18,6 @@ function encrypt(value, encryptionKey) {
   return hash.toString('hex')
 }
 
-// Verify a value against its stored hash
  function decrypt(value, stored, encryptionKey) {
   if (!encryptionKey || !/^[0-9a-f]{64}$/i.test(String(stored))) {
     return false

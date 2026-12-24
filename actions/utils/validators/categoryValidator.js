@@ -1,8 +1,5 @@
 'use strict'
 
-/* ========================================
-   VALIDATE CATEGORY INSERTION
-======================================== */
 
 function validateCategories(categories) {
   const errors = []
@@ -83,9 +80,6 @@ function validateCategories(categories) {
   return errors
 }
 
-/* ========================================
-   VALIDATE CATEGORY QUERY
-======================================== */
 
 function validateCategoryQuery(params = {}) {
   const errors = []
@@ -129,9 +123,6 @@ function validateCategoryQuery(params = {}) {
     }
   }
 
-  /* ======================================
-     SORT ORDER VALIDATION
-  ====================================== */
 
   if (
     params.sortOrder !== undefined &&

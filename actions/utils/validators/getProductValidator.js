@@ -8,7 +8,7 @@ const SORT_OPTIONS = {
   newest: { createdAt: -1, _id: 1 },
   oldest: { createdAt: 1, _id: 1 }
 }
-// Escape regex special characters
+
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
@@ -27,7 +27,6 @@ function validateGetProducts(params = {}) {
     maxPrice
   } = params
 
-  // Search validation
   if (
     search !== undefined &&
     (typeof search !== 'string' || search.trim().length > 100)
@@ -35,7 +34,6 @@ function validateGetProducts(params = {}) {
     errors.push('search must be a string with maximum 100 characters')
   }
 
-  // Category validation
   if (
     category !== undefined &&
     (typeof category !== 'string' || category.trim().length > 100)
@@ -43,7 +41,6 @@ function validateGetProducts(params = {}) {
     errors.push('category must be a string with maximum 100 characters')
   }
 
-  // Brand validation
   if (
     brand !== undefined &&
     (typeof brand !== 'string' || brand.trim().length > 100)
@@ -67,14 +64,12 @@ function validateGetProducts(params = {}) {
     }
   }
 
-  // Sort validation
   if (!Object.prototype.hasOwnProperty.call(SORT_OPTIONS, sort)) {
     errors.push(
       `sort must be one of: ${Object.keys(SORT_OPTIONS).join(', ')}`
     )
   }
 
-  // Page validation
   if (
     String(page).trim() === '' ||
     !Number.isSafeInteger(Number(page)) ||
@@ -84,7 +79,6 @@ function validateGetProducts(params = {}) {
     errors.push('page must be between 1 and 10000')
   }
 
-  // Limit validation
   if (
     String(limit).trim() === '' ||
     !Number.isSafeInteger(Number(limit)) ||
@@ -94,7 +88,6 @@ function validateGetProducts(params = {}) {
     errors.push('limit must be between 1 and 100')
   }
 
-  // Minimum price validation
   if (
     minPrice !== undefined &&
     (
@@ -107,7 +100,6 @@ function validateGetProducts(params = {}) {
     errors.push('minPrice must be a valid non-negative number')
   }
 
-  // Maximum price validation
   if (
     maxPrice !== undefined &&
     (
@@ -120,7 +112,6 @@ function validateGetProducts(params = {}) {
     errors.push('maxPrice must be a valid non-negative number')
   }
 
-  // Price range validation
   if (
     minPrice !== undefined &&
     maxPrice !== undefined &&

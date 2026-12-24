@@ -124,7 +124,6 @@ function validateProducts(products) {
             errors.push(`products[${index}].reviews must be an integer`)
         }
 
-        // Gallery array validation
         if (product.gallery !== undefined) {
             if (
                 !Array.isArray(product.gallery) ||
@@ -141,7 +140,6 @@ function validateProducts(products) {
             }
         }
 
-        // Specifications array validation
         if (product.specifications !== undefined) {
             if (!Array.isArray(product.specifications)) {
                 errors.push(

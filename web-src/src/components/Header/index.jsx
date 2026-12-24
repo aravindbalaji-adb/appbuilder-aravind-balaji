@@ -118,7 +118,6 @@ export default function Header({
   return (
     <header className="site-header">
       <div className="site-header-container">
-        {/* LOGO */}
         <Link
           to="/"
           className="site-header-brand"
@@ -127,7 +126,6 @@ export default function Header({
           <img src={logo} alt={siteName} />
         </Link>
 
-        {/* SEARCH */}
         <form
           className="site-header-search"
           role="search"
@@ -154,7 +152,6 @@ export default function Header({
           </Button>
         </form>
 
-        {/* NAVIGATION */}
         <nav className="site-header-actions" aria-label="Account and shopping">
           <Link
             to="/profile"

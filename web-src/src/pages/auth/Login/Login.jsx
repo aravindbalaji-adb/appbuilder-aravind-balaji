@@ -6,7 +6,6 @@ import Button from "../../../components/Button";
 import FormControl from "../../../components/FormControl";
 
 import { siteInfo } from "../../../helpers/site";
-import { postRequest } from "../../../helpers/api";
 import { setAuthCookie } from "../../../helpers/cookies";
 
 import { EyeIcon, EyeOffIcon } from "../../../icons/Icon";

@@ -3,7 +3,6 @@ import { Link, useParams } from "react-router-dom";
 
 import { getProductDetails } from "../../helpers/services/productDetailsApi";
 import Button from "../../components/Button";
-import AuthFallback from "../../components/AuthFallback/AuthFallback";
 import ProductDetailsSkeleton from "../../components/Skeleton/ProductDetailsSkeleton";
 
 import "./ProductDetails.css";
@@ -138,7 +137,6 @@ export default function ProductDetails() {
       </nav>
 
       <div className="pdp-product-layout">
-        {/* Product gallery */}
         <section className="pdp-gallery" aria-label="Product images">
           <div className="pdp-gallery-thumbnails">
             {visibleImages.map((image, index) => (
@@ -179,7 +177,6 @@ export default function ProductDetails() {
           </div>
         </section>
 
-        {/* Product information */}
         <section className="pdp-product-info">
           <p className="pdp-brand">{product.brand}</p>
 
@@ -227,7 +224,6 @@ export default function ProductDetails() {
         </section>
       </div>
 
-      {/* Product description */}
       {product.description && (
         <section className="pdp-description">
           <h2>Product overview</h2>
@@ -235,7 +231,6 @@ export default function ProductDetails() {
         </section>
       )}
 
-      {/* Specifications */}
       {product.specifications?.length > 0 && (
         <section className="pdp-specifications">
           <h2>Specifications</h2>
