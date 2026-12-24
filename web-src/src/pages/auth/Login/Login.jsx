@@ -129,9 +129,6 @@ export default function Login() {
     const result = await loginUser(payload)
 
     setAuthCookie(result.token)
-
-    signIn()
-
     toast.success('Login successful!')
 
     navigate('/', {
