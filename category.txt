@@ -1,84 +1,87 @@
 {
-  "categories": [
-    {
-      "path": "/category/mobiles",
-      "title": "Mobiles - Shop Latest Smartphones & Mobile Phones",
-      "description": "Explore the latest smartphones and mobile phones. Browse top brands, compare features, and find the best deals on mobiles.",
-      "categoryId": "CAT-MOB",
-      "name": "Mobiles",
-      "slug": "mobiles",
-      "sortOrder": 1,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-mobile.webp"
-    },
-    {
-      "path": "/category/laptops",
-      "title": "Laptops - Shop Latest Laptops & Best Deals Online",
-      "description": "Discover the latest laptops from top brands. Compare performance, features, and prices and shop the best laptop deals online.",
-      "categoryId": "CAT-LAP",
-      "name": "Laptops",
-      "slug": "laptops",
-      "sortOrder": 2,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-laptop.webp"
-    },
-    {
-      "path": "/category/tablets",
-      "title": "Tablets - Shop Latest Tablets & Best Deals Online",
-      "description": "Discover the latest tablets from top brands. Compare features, performance, and prices and shop the best tablet deals online.",
-      "categoryId": "CAT-TAB",
-      "name": "Tablets",
-      "slug": "tablets",
-      "sortOrder": 3,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-tablet.webp"
-    },
-    {
-      "path": "/category/audio",
-      "title": "Audio - Shop Headphones, Speakers & Earbuds Online",
-      "description": "Discover headphones, earbuds, speakers, soundbars, and more. Compare features and prices and shop the latest audio products online.",
-      "categoryId": "CAT-AUD",
-      "name": "Audio",
-      "slug": "audio",
-      "sortOrder": 4,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-audio.webp"
-    },
-    {
-      "path": "/category/televisions",
-      "title": "Televisions - Shop Smart TVs & Latest TVs Online",
-      "description": "Discover the latest Smart TVs and televisions from top brands. Compare display features, screen sizes, and prices and shop the best TV deals online.",
-      "categoryId": "CAT-TV",
-      "name": "Televisions",
-      "slug": "televisions",
-      "sortOrder": 5,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-televisions.webp"
-    },
-    {
-      "path": "/category/air-conditioners",
-      "title": "Air Conditioners - Shop Split AC, Window AC & Inverter AC Online",
-      "description": "Discover the latest air conditioners from top brands. Compare cooling capacity, energy ratings, and prices and shop the best AC deals online.",
-      "categoryId": "CAT-AC",
-      "name": "Air Conditioners",
-      "slug": "air-conditioners",
-      "sortOrder": 6,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-air-conditioners.webp"
-    },
-    {
-      "path": "/category/refrigerators",
-      "title": "Refrigerators - Shop Latest Fridges & Best Deals Online",
-      "description": "Discover the latest refrigerators from top brands. Compare capacity, features, and prices and shop the best fridge deals online.",
-      "categoryId": "CAT-REF",
-      "name": "Refrigerators",
-      "slug": "refrigerators",
-      "sortOrder": 7,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-refrigerators.webp"
-    },
-    {
-      "path": "/category/small-appliances",
-      "title": "Small Appliances - Shop Kitchen & Home Appliances Online",
-      "description": "Discover a wide range of small appliances from top brands. Compare features and prices and shop the best kitchen and home appliance deals online.",
-      "categoryId": "CAT-SMA",
-      "name": "Small Appliances",
-      "slug": "small-appliances",
-      "sortOrder": 8,
-      "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-small-appliances.webp"
-    }
-  ]
+  "query": "mutation BulkAddCategories($categories: [CategoryInput!]!) { bulkAddCategories(categories: $categories) { success message count } }",
+  "variables": {
+    "categories": [
+      {
+        "categoryId": "CAT-MOB",
+        "name": "Mobiles",
+        "slug": "mobiles",
+        "path": "/category/mobiles",
+        "title": "Mobiles - Shop Latest Smartphones & Mobile Phones",
+        "description": "Explore the latest smartphones and mobile phones. Browse top brands, compare features, and find the best deals on mobiles.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-mobile.webp",
+        "sortOrder": 1
+      },
+      {
+        "categoryId": "CAT-LAP",
+        "name": "Laptops",
+        "slug": "laptops",
+        "path": "/category/laptops",
+        "title": "Laptops - Shop Latest Laptops & Best Deals Online",
+        "description": "Discover the latest laptops from top brands. Compare performance, features, and prices and shop the best laptop deals online.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-laptop.webp",
+        "sortOrder": 2
+      },
+      {
+        "categoryId": "CAT-TAB",
+        "name": "Tablets",
+        "slug": "tablets",
+        "path": "/category/tablets",
+        "title": "Tablets - Shop Latest Tablets & Best Deals Online",
+        "description": "Discover the latest tablets from top brands. Compare features, performance, and prices and shop the best tablet deals online.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-tablet.webp",
+        "sortOrder": 3
+      },
+      {
+        "categoryId": "CAT-AUD",
+        "name": "Audio",
+        "slug": "audio",
+        "path": "/category/audio",
+        "title": "Audio - Shop Headphones, Speakers & Earbuds Online",
+        "description": "Discover headphones, earbuds, speakers, soundbars, and more. Compare features and prices and shop the latest audio products online.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-audio.webp",
+        "sortOrder": 4
+      },
+      {
+        "categoryId": "CAT-TV",
+        "name": "Televisions",
+        "slug": "televisions",
+        "path": "/category/televisions",
+        "title": "Televisions - Shop Smart TVs & Latest TVs Online",
+        "description": "Discover the latest Smart TVs and televisions from top brands. Compare display features, screen sizes, and prices and shop the best TV deals online.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-televisions.webp",
+        "sortOrder": 5
+      },
+      {
+        "categoryId": "CAT-AC",
+        "name": "Air Conditioners",
+        "slug": "air-conditioners",
+        "path": "/category/air-conditioners",
+        "title": "Air Conditioners - Shop Split AC, Window AC & Inverter AC Online",
+        "description": "Discover the latest air conditioners from top brands. Compare cooling capacity, energy ratings, and prices and shop the best AC deals online.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-air-conditioners.webp",
+        "sortOrder": 6
+      },
+      {
+        "categoryId": "CAT-REF",
+        "name": "Refrigerators",
+        "slug": "refrigerators",
+        "path": "/category/refrigerators",
+        "title": "Refrigerators - Shop Latest Fridges & Best Deals Online",
+        "description": "Discover the latest refrigerators from top brands. Compare capacity, features, and prices and shop the best fridge deals online.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-refrigerators.webp",
+        "sortOrder": 7
+      },
+      {
+        "categoryId": "CAT-SMA",
+        "name": "Small Appliances",
+        "slug": "small-appliances",
+        "path": "/category/small-appliances",
+        "title": "Small Appliances - Shop Kitchen & Home Appliances Online",
+        "description": "Discover a wide range of small appliances from top brands. Compare features and prices and shop the best kitchen and home appliance deals online.",
+        "imageUrl": "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/assets/shop-categories/category-small-appliances.webp",
+        "sortOrder": 8
+      }
+    ]
+  }
 }

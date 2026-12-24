@@ -27,21 +27,15 @@ const productDetailsResolver = require('./resolvers/productDetailsResolver')
 const profileResolver = require('./resolvers/profileResolver')
 const registerResolver = require('./resolvers/registerResolver')
 const loginResolver = require('./resolvers/loginResolver')
-
-// Add loginResolver here when login is migrated to GraphQL.
-
-// ========================================
-// PUBLIC MUTATIONS
-// ========================================
+const bulkCategoryResolver = require('./resolvers/bulkCategoryResolver')
+const bulkProductResolver = require('./resolvers/bulkProductResolver')
 
 const PUBLIC_MUTATIONS = new Set([
   'registerUser',
-  'loginUser'
+  'loginUser',
+  'bulkAddCategories',
+  'bulkAddProducts'
 ])
-
-// ========================================
-// APOLLO SERVER
-// ========================================
 
 const server = new ApolloServer({
   typeDefs,
@@ -85,9 +79,6 @@ function getGraphQLRequest(params = {}) {
   }
 }
 
-// ========================================
-// CHECK PUBLIC GRAPHQL OPERATION
-// ========================================
 
 function isPublicOperation(request) {
   const { query, operationName } = request
@@ -145,9 +136,6 @@ function isPublicOperation(request) {
   }
 }
 
-// ========================================
-// GRAPHQL EXECUTION
-// ========================================
 
 async function graphql(params = {}, user = null) {
   const logger = Core.Logger('graphql', {
@@ -218,7 +206,9 @@ async function graphql(params = {}, user = null) {
             productDetailsResolver,
             profileResolver,
             registerResolver,
-            loginResolver
+            loginResolver,
+            bulkCategoryResolver,
+            bulkProductResolver
           }
         }
       }
@@ -266,9 +256,6 @@ async function graphql(params = {}, user = null) {
 
 const authenticatedGraphql = authMiddleware(graphql)
 
-// ========================================
-// ADOBE APP BUILDER ENTRY POINT
-// ========================================
 
 exports.main = async function main(params = {}) {
   const method = String(

@@ -1,20 +1,25 @@
 'use strict'
 
 const { GraphQLError } = require('graphql')
+
 const connectDB = require('../../utils/config')
 
 const {
   getDocumentsFromCollection
 } = require('../../utils/db')
 
+const {
+  validateCategoryQuery
+} = require('../../utils/validators/categoryValidator')
+
 const COLLECTION = 'categories'
 
-// Escape special regex characters
+
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-// Build category query
+
 function buildCategoryQuery(params = {}) {
   const query = {}
 
@@ -28,15 +33,12 @@ function buildCategoryQuery(params = {}) {
     'imageUrl'
   ]
 
-  // Exact filtering (case-insensitive)
-  for (const field of fields) {
-    if (params[field] !== undefined && params[field] !== null) {
-      if (typeof params[field] !== 'string') {
-        throw new GraphQLError(`${field} must be a string`, {
-          extensions: { code: 'BAD_USER_INPUT' }
-        })
-      }
 
+  for (const field of fields) {
+    if (
+      params[field] !== undefined &&
+      params[field] !== null
+    ) {
       const value = params[field].trim()
 
       if (value) {
@@ -48,12 +50,15 @@ function buildCategoryQuery(params = {}) {
     }
   }
 
-  // Filter by sortOrder
-  if (params.sortOrder !== undefined && params.sortOrder !== null) {
+
+  if (
+    params.sortOrder !== undefined &&
+    params.sortOrder !== null
+  ) {
     query.sortOrder = params.sortOrder
   }
 
-  // Search categories
+
   if (params.search) {
     const search = params.search.trim()
 
@@ -75,17 +80,17 @@ function buildCategoryQuery(params = {}) {
   return query
 }
 
-// GraphQL Category Resolver
+
 async function getCategories(params = {}, context = {}) {
   let client
 
   try {
-    // Validate sort
-    const sort = (params.sort || 'ASC').toUpperCase()
 
-    if (!['ASC', 'DESC'].includes(sort)) {
+    const validationErrors = validateCategoryQuery(params)
+
+    if (validationErrors.length > 0) {
       throw new GraphQLError(
-        'sort must be ASC or DESC',
+        validationErrors[0],
         {
           extensions: {
             code: 'BAD_USER_INPUT'
@@ -94,18 +99,19 @@ async function getCategories(params = {}, context = {}) {
       )
     }
 
-    // Build database query
+
+    const sort = (params.sort || 'ASC').toUpperCase()
+
     const query = buildCategoryQuery(params)
 
-    // Sort by sortOrder
     const sortOptions = {
       sortOrder: sort === 'ASC' ? 1 : -1
     }
 
-    // Connect database
+
     client = await connectDB(context.params || {})
 
-    // Fetch categories
+
     const categories = await getDocumentsFromCollection(
       client,
       COLLECTION,
