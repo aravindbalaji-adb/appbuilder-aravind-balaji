@@ -27,8 +27,6 @@ const productDetailsResolver = require('./resolvers/productDetailsResolver')
 const profileResolver = require('./resolvers/profileResolver')
 const registerResolver = require('./resolvers/registerResolver')
 const loginResolver = require('./resolvers/loginResolver')
-const bulkCategoryResolver = require('./resolvers/bulkCategoryResolver')
-const bulkProductResolver = require('./resolvers/bulkProductResolver')
 
 const PUBLIC_MUTATIONS = new Set([
   'registerUser',
@@ -207,8 +205,6 @@ async function graphql(params = {}, user = null) {
             profileResolver,
             registerResolver,
             loginResolver,
-            bulkCategoryResolver,
-            bulkProductResolver
           }
         }
       }

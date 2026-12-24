@@ -13,9 +13,6 @@ const {
   validateCategories
 } = require('../../utils/validators/categoryValidator')
 
-/* ========================================
-   BULK ADD CATEGORIES
-======================================== */
 
 async function bulkAddCategories(parent, args, context) {
   const params = context.params || {}
@@ -26,9 +23,6 @@ async function bulkAddCategories(parent, args, context) {
 
   const categories = args.categories || []
 
-  /* ========================================
-     VALIDATE CATEGORIES
-  ======================================== */
 
   const validationErrors = validateCategories(categories)
 
@@ -47,9 +41,6 @@ async function bulkAddCategories(parent, args, context) {
   let connection
 
   try {
-    /* ======================================
-       PREPARE DOCUMENTS
-    ====================================== */
 
     const now = new Date().toISOString()
 
@@ -69,15 +60,9 @@ async function bulkAddCategories(parent, args, context) {
       updatedAt: now
     }))
 
-    /* ======================================
-       CONNECT DATABASE
-    ====================================== */
 
     connection = await connectDB(params)
 
-    /* ======================================
-       INSERT CATEGORIES
-    ====================================== */
 
     await addDocumentsToCollection(
       connection,

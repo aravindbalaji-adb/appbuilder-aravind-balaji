@@ -44,31 +44,10 @@ const typeDefs = `
     sortOrder: Int
   }
 
-  input CategoryInput {
-    categoryId: String!
-    name: String!
-    slug: String!
-    title: String
-    description: String
-    path: String
-    imageUrl: String
-    sortOrder: Int
-  }
-
-  type BulkCategoryResponse {
-    success: Boolean!
-    message: String!
-    count: Int!
-  }
 
   type ProductSpecification {
     name: String
     value: String
-  }
-
-  input ProductSpecificationInput {
-    name: String!
-    value: String!
   }
 
 
@@ -95,38 +74,6 @@ const typeDefs = `
     defaultVariantId: String
     specifications: [ProductSpecification]
     createdAt: String
-  }
-
-
-  input ProductInput {
-    productId: String!
-    categoryId: String!
-    name: String!
-    slug: String!
-    title: String!
-    description: String
-    subtitle: String
-    path: String!
-    image: String
-    category: String!
-    subCategory: String
-    brand: String!
-    currency: String!
-    rating: Float
-    reviews: Int
-    defaultVariantId: String!
-    price: Float!
-    offerPrice: Float!
-    offerPercentage: Float
-    gallery: [String!]
-    specifications: [ProductSpecificationInput!]
-  }
-
-
-  type BulkProductResponse {
-    success: Boolean!
-    message: String!
-    count: Int!
   }
 
 
@@ -200,15 +147,6 @@ const typeDefs = `
     loginUser(
       input: LoginUserInput!
     ): LoginUserResponse!
-
-    bulkAddCategories(
-      categories: [CategoryInput!]!
-    ): BulkCategoryResponse!
-
-    bulkAddProducts(
-      products: [ProductInput!]!
-    ): BulkProductResponse!
-
   }
 `
 
@@ -259,22 +197,6 @@ const resolvers = {
 
     loginUser: (parent, args, context) => {
       return context.resolvers.loginResolver.loginUser(
-        parent,
-        args,
-        context
-      )
-    },
-
-    bulkAddCategories: (parent, args, context) => {
-      return context.resolvers.bulkCategoryResolver.bulkAddCategories(
-        parent,
-        args,
-        context
-      )
-    },
-
-    bulkAddProducts: (parent, args, context) => {
-      return context.resolvers.bulkProductResolver.bulkAddProducts(
         parent,
         args,
         context
