@@ -186,7 +186,6 @@ A responsive e-commerce QuickKart built with **React** and **Adobe App Builder**
         │   │   ├── Login/
         │   │   └── Register/
         │   ├── ComingSoon/
-        │   ├── Home/
         │   ├── NotFound/
         │   ├── ProductDetails/
         │   └── ProductListing/

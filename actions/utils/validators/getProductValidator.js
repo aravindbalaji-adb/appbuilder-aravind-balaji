@@ -48,6 +48,20 @@ function validateGetProducts(params = {}) {
     errors.push('brand must be a string with maximum 100 characters')
   }
 
+  if (params.categories !== undefined) {
+    if (
+      !Array.isArray(params.categories) ||
+      params.categories.some(
+        value =>
+          typeof value !== 'string' ||
+          !value.trim()
+      )
+    ) {
+      errors.push(
+        'categories must be an array of non-empty strings'
+      )
+    }
+  }
   if (params.brands !== undefined) {
     if (!Array.isArray(params.brands)) {
       errors.push('brands must be an array')

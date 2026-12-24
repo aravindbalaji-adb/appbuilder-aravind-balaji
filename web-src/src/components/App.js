@@ -3,9 +3,9 @@
  */
 
 import React, { useEffect } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, Navigate } from "react-router-dom";
 import { Provider, defaultTheme, Grid, View } from "@adobe/react-spectrum";
- import ErrorBoundary from "react-error-boundary";
+import ErrorBoundary from "react-error-boundary";
 import AuthGuard from "./AuthGuard/AuthGuard";
 import Login from "../pages/auth/Login/Login";
 import NotFound from "../pages/NotFound/NotFound";
@@ -23,7 +23,6 @@ import Register from "../pages/auth/Register/Register";
 import { ToastProvider } from "./Toast";
 import Header from "./Header";
 import Footer from "./Footer";
-import Home from "../pages/Home/Home";
 import ProductListing from "../pages/ProductListing/ProductListing";
 import ProductDetails from "../pages/ProductDetails/ProductDetails";
 import ComingSoon from "../pages/ComingSoon/ComingSoon";
@@ -69,8 +68,8 @@ function AppContent(props) {
           <Route path="/about" element={<About />} />
           <Route element={<AuthGuard />}>
             <Route element={<ShopLayout />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/category/:slug" element={<ProductListing />} />
+              <Route path="/" element={<Navigate to="/products" replace />} />
+              <Route path="/products" element={<ProductListing />} />
               <Route
                 path="/products/:category/:slug"
                 element={<ProductDetails />}

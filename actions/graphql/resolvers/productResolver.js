@@ -1,6 +1,7 @@
 'use strict'
 
 const { GraphQLError } = require('graphql')
+
 const connectDB = require('../../utils/config')
 
 const {
@@ -18,10 +19,48 @@ const {
 const COLLECTION = 'products'
 const CATEGORY_COLLECTION = 'categories'
 
+/* ========================================
+   NORMALIZE STRING ARRAY
+======================================== */
+
+function normalizeValues(values) {
+  if (!Array.isArray(values)) {
+    return []
+  }
+
+  const unique = new Map()
+
+  values.forEach(value => {
+    if (typeof value !== 'string') {
+      return
+    }
+
+    const trimmed = value.trim()
+
+    if (!trimmed) {
+      return
+    }
+
+    const key = trimmed.toLowerCase()
+
+    if (!unique.has(key)) {
+      unique.set(key, trimmed)
+    }
+  })
+
+  return Array.from(unique.values())
+}
+
+/* ========================================
+   RESOLVE SINGLE CATEGORY
+======================================== */
+
 async function resolveCategory(client, category) {
   const value = category.trim()
 
-  if (!value) return null
+  if (!value) {
+    return null
+  }
 
   const regex = {
     $regex: `^${escapeRegex(value)}$`,
@@ -35,40 +74,60 @@ async function resolveCategory(client, category) {
       $or: [
         { name: regex },
         { slug: regex },
-        { categoryId: value },
-        { id: value }
+        { categoryId: regex },
+        { id: regex }
       ]
     }
   )
 }
 
+/* ========================================
+   RESOLVE MULTIPLE CATEGORIES
+======================================== */
 
-function normalizeBrands(brands) {
-  if (!Array.isArray(brands)) {
+async function resolveCategories(client, categories = []) {
+  const uniqueCategories = normalizeValues(categories)
+
+  if (uniqueCategories.length === 0) {
     return []
   }
 
-  const uniqueBrands = new Map()
+  const documents = await Promise.all(
+    uniqueCategories.map(category =>
+      resolveCategory(client, category)
+    )
+  )
 
-  brands.forEach((brand) => {
-    if (typeof brand !== 'string') return
+  const categoryIds = new Set()
 
-    const value = brand.trim()
+  documents.forEach(document => {
+    const id = document?.categoryId || document?.id
 
-    if (!value) return
-
-    const key = value.toLowerCase()
-
-    if (!uniqueBrands.has(key)) {
-      uniqueBrands.set(key, value)
+    if (id) {
+      categoryIds.add(id)
     }
   })
 
-  return Array.from(uniqueBrands.values())
+  return Array.from(categoryIds)
 }
 
+/* ========================================
+   NORMALIZE BRANDS
+======================================== */
 
-function buildProductQuery(params, categoryDocument = null) {
+function normalizeBrands(brands) {
+  return normalizeValues(brands)
+}
+
+/* ========================================
+   BUILD PRODUCT QUERY
+======================================== */
+
+function buildProductQuery(
+  params,
+  categoryDocument = null,
+  resolvedCategoryIds = []
+) {
   const query = {}
 
   const search = (params.search || '').trim()
@@ -78,6 +137,13 @@ function buildProductQuery(params, categoryDocument = null) {
 
   const brands = normalizeBrands(params.brands)
 
+  const selectedCategories = normalizeValues(
+    params.categories
+  )
+
+  /* ======================================
+     SEARCH
+  ====================================== */
 
   if (search) {
     const regex = {
@@ -91,9 +157,18 @@ function buildProductQuery(params, categoryDocument = null) {
     ]
   }
 
+  /* ======================================
+     MULTIPLE CATEGORY FILTER
+  ====================================== */
 
-  if (categoryId) {
+  if (selectedCategories.length > 0) {
+    query.categoryId = {
+      $in: resolvedCategoryIds
+    }
+
+  } else if (categoryId) {
     query.categoryId = categoryId
+
   } else if (category) {
     const resolvedId =
       categoryDocument?.categoryId ||
@@ -101,6 +176,7 @@ function buildProductQuery(params, categoryDocument = null) {
 
     if (resolvedId) {
       query.categoryId = resolvedId
+
     } else {
       query.category = {
         $regex: `^${escapeRegex(category)}$`,
@@ -109,11 +185,14 @@ function buildProductQuery(params, categoryDocument = null) {
     }
   }
 
+  /* ======================================
+     BRAND FILTER
+  ====================================== */
 
   if (brands.length > 0) {
     query.$and = [
       {
-        $or: brands.map((value) => ({
+        $or: brands.map(value => ({
           brand: {
             $regex: `^${escapeRegex(value)}$`,
             $options: 'i'
@@ -121,6 +200,7 @@ function buildProductQuery(params, categoryDocument = null) {
         }))
       }
     ]
+
   } else if (brand) {
     query.brand = {
       $regex: `^${escapeRegex(brand)}$`,
@@ -128,6 +208,9 @@ function buildProductQuery(params, categoryDocument = null) {
     }
   }
 
+  /* ======================================
+     PRICE FILTER
+  ====================================== */
 
   if (
     params.minPrice != null ||
@@ -147,31 +230,43 @@ function buildProductQuery(params, categoryDocument = null) {
   return query
 }
 
+/* ========================================
+   BUILD BRAND FACET QUERY
+======================================== */
 
-function buildBrandFacetQuery(params, categoryDocument) {
-
+function buildBrandFacetQuery(
+  params,
+  categoryDocument,
+  resolvedCategoryIds
+) {
   return buildProductQuery(
     {
       ...params,
       brand: '',
       brands: []
     },
-    categoryDocument
+    categoryDocument,
+    resolvedCategoryIds
   )
 }
 
+/* ========================================
+   EXTRACT BRAND FACETS
+======================================== */
 
 function extractBrandFacets(products = []) {
   const brandCounts = new Map()
 
-  products.forEach((product) => {
+  products.forEach(product => {
     if (typeof product?.brand !== 'string') {
       return
     }
 
     const name = product.brand.trim()
 
-    if (!name) return
+    if (!name) {
+      return
+    }
 
     const key = name.toLowerCase()
 
@@ -179,6 +274,7 @@ function extractBrandFacets(products = []) {
 
     if (existing) {
       existing.count += 1
+
     } else {
       brandCounts.set(key, {
         name,
@@ -191,15 +287,20 @@ function extractBrandFacets(products = []) {
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 
+/* ========================================
+   GET BRAND FACETS
+======================================== */
 
 async function getBrandFacets(
   client,
   params,
-  categoryDocument
+  categoryDocument,
+  resolvedCategoryIds
 ) {
   const facetQuery = buildBrandFacetQuery(
     params,
-    categoryDocument
+    categoryDocument,
+    resolvedCategoryIds
   )
 
   const total = await countDocumentsInCollection(
@@ -234,23 +335,35 @@ async function getBrandFacets(
   return extractBrandFacets(facetProducts)
 }
 
+/* ========================================
+   GET PRODUCTS
+======================================== */
 
 async function getProducts(params = {}, context = {}) {
   let client
 
   try {
+    /* ======================================
+       VALIDATION
+    ====================================== */
 
     const errors = validateGetProducts(params)
 
     if (errors.length > 0) {
-      throw new GraphQLError('Validation failed', {
-        extensions: {
-          code: 'BAD_USER_INPUT',
-          details: errors
+      throw new GraphQLError(
+        'Validation failed',
+        {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            details: errors
+          }
         }
-      })
+      )
     }
 
+    /* ======================================
+       PAGINATION
+    ====================================== */
 
     const page = Number(params.page ?? 1)
     const limit = Number(params.limit ?? 12)
@@ -274,13 +387,18 @@ async function getProducts(params = {}, context = {}) {
 
     const skip = (page - 1) * limit
 
+    /* ======================================
+       SORT
+    ====================================== */
 
     const sort = params.sort ?? 'newest'
 
-    if (!Object.prototype.hasOwnProperty.call(
-      SORT_OPTIONS,
-      sort
-    )) {
+    if (
+      !Object.prototype.hasOwnProperty.call(
+        SORT_OPTIONS,
+        sort
+      )
+    ) {
       throw new GraphQLError(
         'Invalid sort option',
         {
@@ -291,25 +409,52 @@ async function getProducts(params = {}, context = {}) {
       )
     }
 
+    /* ======================================
+       DATABASE CONNECTION
+    ====================================== */
 
     client = await connectDB(context.params || {})
 
+    /* ======================================
+       CATEGORY RESOLUTION
+    ====================================== */
 
     let categoryDocument = null
+    let resolvedCategoryIds = []
 
-    if (params.category && !params.categoryId) {
+    const selectedCategories = normalizeValues(
+      params.categories
+    )
+
+    if (selectedCategories.length > 0) {
+      resolvedCategoryIds = await resolveCategories(
+        client,
+        selectedCategories
+      )
+
+    } else if (
+      params.category &&
+      !params.categoryId
+    ) {
       categoryDocument = await resolveCategory(
         client,
         params.category
       )
     }
 
+    /* ======================================
+       BUILD DATABASE QUERY
+    ====================================== */
 
     const query = buildProductQuery(
       params,
-      categoryDocument
+      categoryDocument,
+      resolvedCategoryIds
     )
 
+    /* ======================================
+       FETCH PRODUCTS
+    ====================================== */
 
     const products = await getDocumentsFromCollection(
       client,
@@ -322,6 +467,9 @@ async function getProducts(params = {}, context = {}) {
       }
     )
 
+    /* ======================================
+       TOTAL COUNT
+    ====================================== */
 
     const total = await countDocumentsInCollection(
       client,
@@ -331,13 +479,20 @@ async function getProducts(params = {}, context = {}) {
 
     const totalPages = Math.ceil(total / limit)
 
+    /* ======================================
+       BRAND FACETS
+    ====================================== */
 
     const brandFacets = await getBrandFacets(
       client,
       params,
-      categoryDocument
+      categoryDocument,
+      resolvedCategoryIds
     )
 
+    /* ======================================
+       RESPONSE
+    ====================================== */
 
     return {
       message: 'Products retrieved successfully',
@@ -356,6 +511,7 @@ async function getProducts(params = {}, context = {}) {
 
       brandFacets
     }
+
   } catch (error) {
     if (context.logger) {
       context.logger.error(
@@ -375,6 +531,7 @@ async function getProducts(params = {}, context = {}) {
         }
       }
     )
+
   } finally {
     if (client) {
       try {
@@ -390,4 +547,6 @@ async function getProducts(params = {}, context = {}) {
   }
 }
 
-module.exports = { getProducts }
+module.exports = {
+  getProducts
+}

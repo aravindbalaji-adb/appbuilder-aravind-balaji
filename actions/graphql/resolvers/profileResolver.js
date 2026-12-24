@@ -14,7 +14,6 @@ async function getProfile(parent, args, context) {
   }
 
   return {
-    email: user.email,
     username: user.username
   }
 }

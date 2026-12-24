@@ -4,7 +4,6 @@ const typeDefs = `
 
 
   type UserProfile {
-    email: String
     username: String
   }
 
@@ -120,10 +119,9 @@ const typeDefs = `
 
     products(
       search: String
-      category: String
+      categories: [String!]
       categoryId: String
-      brand: String
-      brands: [String!]
+      brands: [String!] 
       minPrice: Float
       maxPrice: Float
       page: Int

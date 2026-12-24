@@ -1,5 +1,6 @@
 import { postRequest } from '../api'
 
+
 const PRODUCT_FIELDS = `
   productId
   name
@@ -15,6 +16,7 @@ const PRODUCT_FIELDS = `
   offerPrice
   category
 `
+
 
 const PAGINATION_FIELDS = `
   page
@@ -32,28 +34,42 @@ const ALLOWED_SORTS = [
 ]
 
 
-function normalizeBrands(brands = []) {
-  if (!Array.isArray(brands)) {
+function normalizeValues(values = []) {
+  if (!Array.isArray(values)) {
     return []
   }
 
-  const uniqueBrands = new Map()
+  const uniqueValues = new Map()
 
-  brands.forEach((brand) => {
-    if (typeof brand !== 'string') return
+  values.forEach(value => {
+    if (typeof value !== 'string') {
+      return
+    }
 
-    const value = brand.trim()
+    const trimmed = value.trim()
 
-    if (!value) return
+    if (!trimmed) {
+      return
+    }
 
-    const key = value.toLowerCase()
+    const key = trimmed.toLowerCase()
 
-    if (!uniqueBrands.has(key)) {
-      uniqueBrands.set(key, value)
+    if (!uniqueValues.has(key)) {
+      uniqueValues.set(key, trimmed)
     }
   })
 
-  return Array.from(uniqueBrands.values())
+  return Array.from(uniqueValues.values())
+}
+
+
+function normalizeCategories(categories = []) {
+  return normalizeValues(categories)
+}
+
+
+function normalizeBrands(brands = []) {
+  return normalizeValues(brands)
 }
 
 
@@ -79,57 +95,98 @@ function normalizePagination(page, limit) {
 
 
 function validatePriceRange(minPrice, maxPrice) {
-  const hasMin = minPrice !== undefined && minPrice !== null
-  const hasMax = maxPrice !== undefined && maxPrice !== null
+  const hasMin =
+    minPrice !== undefined &&
+    minPrice !== null
 
-  if (hasMin && (!Number.isFinite(minPrice) || minPrice < 0)) {
+  const hasMax =
+    maxPrice !== undefined &&
+    maxPrice !== null
+
+  if (
+    hasMin &&
+    (!Number.isFinite(minPrice) || minPrice < 0)
+  ) {
     throw new Error('Invalid minimum price')
   }
 
-  if (hasMax && (!Number.isFinite(maxPrice) || maxPrice < 0)) {
+  if (
+    hasMax &&
+    (!Number.isFinite(maxPrice) || maxPrice < 0)
+  ) {
     throw new Error('Invalid maximum price')
   }
 
-  if (hasMin && hasMax && minPrice > maxPrice) {
+  if (
+    hasMin &&
+    hasMax &&
+    minPrice > maxPrice
+  ) {
     throw new Error(
       'Minimum price cannot exceed maximum price'
     )
   }
 }
 
+
 function buildProductsQuery(filters = {}) {
   const {
     search = '',
+
     category = '',
+    categories = [],
     categoryId = '',
+
     brand = '',
     brands = [],
+
     minPrice,
     maxPrice,
+
     page = 1,
     limit = 10,
+
     sort = ''
   } = filters
 
   const args = []
 
 
-  if (typeof search === 'string' && search.trim()) {
+  if (
+    typeof search === 'string' &&
+    search.trim()
+  ) {
     args.push(
       `search: ${JSON.stringify(search.trim())}`
     )
   }
 
-  if (typeof category === 'string' && category.trim()) {
+
+  const selectedCategories = normalizeCategories(
+    categories
+  )
+
+  if (selectedCategories.length > 0) {
     args.push(
-      `category: ${JSON.stringify(category.trim())}`
+      `categories: ${JSON.stringify(selectedCategories)}`
     )
-  }
 
-
-  if (typeof categoryId === 'string' && categoryId.trim()) {
+  } else if (
+    typeof categoryId === 'string' &&
+    categoryId.trim()
+  ) {
+    // Backward compatibility for categoryId
     args.push(
       `categoryId: ${JSON.stringify(categoryId.trim())}`
+    )
+
+  } else if (
+    typeof category === 'string' &&
+    category.trim()
+  ) {
+    // Backward compatibility for single category
+    args.push(
+      `category: ${JSON.stringify(category.trim())}`
     )
   }
 
@@ -140,11 +197,11 @@ function buildProductsQuery(filters = {}) {
     args.push(
       `brands: ${JSON.stringify(selectedBrands)}`
     )
+
   } else if (
     typeof brand === 'string' &&
     brand.trim()
   ) {
-    // Backward compatibility for single-brand filtering
     args.push(
       `brand: ${JSON.stringify(brand.trim())}`
     )
@@ -153,16 +210,25 @@ function buildProductsQuery(filters = {}) {
 
   validatePriceRange(minPrice, maxPrice)
 
-  if (minPrice !== undefined && minPrice !== null) {
+  if (
+    minPrice !== undefined &&
+    minPrice !== null
+  ) {
     args.push(`minPrice: ${minPrice}`)
   }
 
-  if (maxPrice !== undefined && maxPrice !== null) {
+  if (
+    maxPrice !== undefined &&
+    maxPrice !== null
+  ) {
     args.push(`maxPrice: ${maxPrice}`)
   }
 
 
-  const pagination = normalizePagination(page, limit)
+  const pagination = normalizePagination(
+    page,
+    limit
+  )
 
   args.push(`page: ${pagination.page}`)
   args.push(`limit: ${pagination.limit}`)
@@ -187,11 +253,11 @@ function buildProductsQuery(filters = {}) {
         pagination {
           ${PAGINATION_FIELDS}
         }
-        
+
         brandFacets {
-        name
-        count
-      }
+          name
+          count
+        }
       }
     }
   `
@@ -205,30 +271,37 @@ function unwrapResponse(response) {
     if (
       !result ||
       typeof result !== 'object' ||
-      !Object.prototype.hasOwnProperty.call(result, 'body')
+      !Object.prototype.hasOwnProperty.call(
+        result,
+        'body'
+      )
     ) {
       break
     }
 
-    result = typeof result.body === 'string'
-      ? JSON.parse(result.body)
-      : result.body
+    result =
+      typeof result.body === 'string'
+        ? JSON.parse(result.body)
+        : result.body
   }
 
   return result
 }
 
 
-
 function handleGraphQLErrors(result) {
-  if (!Array.isArray(result?.errors) || result.errors.length === 0) {
+  if (
+    !Array.isArray(result?.errors) ||
+    result.errors.length === 0
+  ) {
     return
   }
 
   const graphqlError = result.errors[0]
 
   const error = new Error(
-    graphqlError?.message || 'Unable to load products'
+    graphqlError?.message ||
+    'Unable to load products'
   )
 
   error.code = graphqlError?.extensions?.code
@@ -247,7 +320,6 @@ function handleGraphQLErrors(result) {
 
 export async function getProducts(filters = {}) {
 
-
   const query = buildProductsQuery(filters)
 
 
@@ -260,7 +332,9 @@ export async function getProducts(filters = {}) {
     true
   )
 
+
   const result = unwrapResponse(response)
+
 
   handleGraphQLErrors(result)
 
@@ -271,13 +345,13 @@ export async function getProducts(filters = {}) {
     throw new Error('Invalid products response')
   }
 
+
   const requestedPagination = normalizePagination(
     filters.page ?? 1,
     filters.limit ?? 10
   )
 
   const pagination = data.pagination || {}
-
 
 
   return {
@@ -288,13 +362,26 @@ export async function getProducts(filters = {}) {
       : [],
 
     pagination: {
-      page: pagination.page ?? requestedPagination.page,
-      limit: pagination.limit ?? requestedPagination.limit,
+      page:
+        pagination.page ??
+        requestedPagination.page,
+
+      limit:
+        pagination.limit ??
+        requestedPagination.limit,
+
       total: pagination.total ?? 0,
-      totalPages: pagination.totalPages ?? 0,
-      hasNextPage: pagination.hasNextPage ?? false,
-      hasPreviousPage: pagination.hasPreviousPage ?? false
+
+      totalPages:
+        pagination.totalPages ?? 0,
+
+      hasNextPage:
+        pagination.hasNextPage ?? false,
+
+      hasPreviousPage:
+        pagination.hasPreviousPage ?? false
     },
+
     brandFacets: Array.isArray(data.brandFacets)
       ? data.brandFacets
       : []

@@ -130,7 +130,7 @@ export default function Login() {
     setAuthCookie(result.token)
     toast.success('Login successful!')
 
-    navigate('/', {
+    navigate('/products', {
       replace: true
     })
 

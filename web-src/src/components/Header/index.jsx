@@ -153,19 +153,16 @@ export default function Header({
         </form>
 
         <nav className="site-header-actions" aria-label="Account and shopping">
-          <Link
-            to="/profile"
-            className="site-header-action"
-            aria-label="My account"
-          >
-            <UserIcon />
-            <span className="site-header-menu">
-              {profileName || userName
-                ? `Hi, ${profileName || userName}`
-                : "Account"}
-            </span>{" "}
-          </Link>
-
+          {(profileName || userName) && (
+            <p className="site-header-action" aria-label="My account">
+              <UserIcon />
+              <span className="site-header-menu">
+                {profileName || userName
+                  ? `Hi, ${profileName || userName}`
+                  : "Account"}
+              </span>{" "}
+            </p>
+          )}
           <Link
             to="/wishlist"
             className="site-header-action"

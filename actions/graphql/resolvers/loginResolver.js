@@ -89,7 +89,8 @@ async function loginUser(parent, args, context) {
     const token = jwt.sign(
       {
         userId: String(user._id),
-        email: user.email
+        email: user.email,
+        username: user.username
       },
       params.JWT_SECRET,
       {

@@ -1,11 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Link,
-  useParams,
-  useSearchParams
-} from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { getProducts } from "../../helpers/services/productApi";
+import { getCategories } from "../../helpers/services/categoryApi";
 
 import ProductCard from "../../components/ProductCard/ProductCard";
 import ProductSkeleton from "../../components/Skeleton/ProductSkeleton";
@@ -20,13 +17,13 @@ const PRICE_OPTIONS = [
   { label: "Under ₹15,000", value: "0-15000" },
   { label: "₹15,000 - ₹30,000", value: "15000-30000" },
   { label: "₹30,000 - ₹50,000", value: "30000-50000" },
-  { label: "Above ₹50,000", value: "50000-" }
+  { label: "Above ₹50,000", value: "50000-" },
 ];
 
 const SORT_OPTIONS = [
   { label: "Recommended", value: "" },
   { label: "Price: Low to High", value: "price_asc" },
-  { label: "Price: High to Low", value: "price_desc" }
+  { label: "Price: High to Low", value: "price_desc" },
 ];
 
 function getPriceRange(value) {
@@ -38,7 +35,7 @@ function getPriceRange(value) {
 
   return {
     minPrice: min === "" ? undefined : Number(min),
-    maxPrice: max === "" ? undefined : Number(max)
+    maxPrice: max === "" ? undefined : Number(max),
   };
 }
 
@@ -48,7 +45,7 @@ function getErrorStatus(error) {
     error?.statusCode === 401 ||
     error?.code === "UNAUTHENTICATED" ||
     /authentication token not found|please sign in to continue/i.test(
-      error?.message || ""
+      error?.message || "",
     )
   ) {
     return 401;
@@ -57,103 +54,75 @@ function getErrorStatus(error) {
   return error?.status || error?.statusCode;
 }
 
-
 function BrandFilterSkeleton() {
   return (
-    <div
-      className="plp-brand-skeleton"
-      aria-hidden="true"
-    >
-      {Array.from(
-        { length: BRAND_SKELETON_COUNT },
-        (_, index) => (
-          <div
-            className="plp-brand-skeleton-row"
-            key={index}
-          >
-            <span className="plp-brand-skeleton-checkbox" />
-            <span className="plp-brand-skeleton-name" />
-            <span className="plp-brand-skeleton-count" />
-          </div>
-        )
-      )}
+    <div className="plp-brand-skeleton" aria-hidden="true">
+      {Array.from({ length: BRAND_SKELETON_COUNT }, (_, index) => (
+        <div className="plp-brand-skeleton-row" key={index}>
+          <span className="plp-brand-skeleton-checkbox" />
+          <span className="plp-brand-skeleton-name" />
+          <span className="plp-brand-skeleton-count" />
+        </div>
+      ))}
     </div>
   );
 }
 
-
 export default function ProductListing() {
-  const { slug } = useParams();
-
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [data, setData] = useState({
     products: [],
     pagination: null,
-    brandFacets: []
+    brandFacets: [],
   });
+
+  const [categories, setCategories] = useState([]);
+
+  const [categoriesLoading, setCategoriesLoading] = useState(true);
+
+  const [categoriesError, setCategoriesError] = useState(null);
+
+  const [categoryOpen, setCategoryOpen] = useState(true);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryKey, setRetryKey] = useState(0);
 
-
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [brandOpen, setBrandOpen] = useState(true);
   const [priceOpen, setPriceOpen] = useState(true);
-
 
   const search = searchParams.get("search") || "";
   const price = searchParams.get("price") || "";
   const sort = searchParams.get("sort") || "";
 
+  const selectedCategories = searchParams.getAll("category");
+
+  const categoriesKey = [...new Set(selectedCategories)].sort().join("\u0000");
+
   const selectedBrands = searchParams.getAll("brand");
 
-  const brandsKey = [...new Set(selectedBrands)]
-    .sort()
-    .join("\u0000");
+  const brandsKey = [...new Set(selectedBrands)].sort().join("\u0000");
 
-  const requestedPage = Number(
-    searchParams.get("page") || 1
-  );
+  const requestedPage = Number(searchParams.get("page") || 1);
 
   const page = Number.isSafeInteger(requestedPage)
     ? Math.max(1, requestedPage)
     : 1;
 
-
-  const categoryName = useMemo(() => {
-    return (slug || "Products")
-      .split("-")
-      .map(
-        (word) =>
-          word.charAt(0).toUpperCase() + word.slice(1)
-      )
-      .join(" ");
-  }, [slug]);
-
-
   function updateFilters(updates) {
     const next = new URLSearchParams(searchParams);
 
     Object.entries(updates).forEach(([key, value]) => {
-      if (
-        value === "" ||
-        value === null ||
-        value === undefined
-      ) {
+      if (value === "" || value === null || value === undefined) {
         next.delete(key);
       } else {
         next.set(key, String(value));
       }
     });
 
-    if (
-      !Object.prototype.hasOwnProperty.call(
-        updates,
-        "page"
-      )
-    ) {
+    if (!Object.prototype.hasOwnProperty.call(updates, "page")) {
       next.delete("page");
     }
 
@@ -163,7 +132,6 @@ export default function ProductListing() {
   function clearFilters() {
     setSearchParams({});
   }
-
 
   function handleBrandChange(brandName, checked) {
     const next = new URLSearchParams(searchParams);
@@ -179,15 +147,48 @@ export default function ProductListing() {
     next.delete("brand");
     next.delete("page");
 
-    [...brands]
-      .sort()
-      .forEach((name) => {
-        next.append("brand", name);
-      });
+    [...brands].sort().forEach((name) => {
+      next.append("brand", name);
+    });
 
     setSearchParams(next);
   }
+  useEffect(() => {
+    let active = true;
 
+    async function loadCategories() {
+      setCategoriesLoading(true);
+      setCategoriesError(null);
+
+      try {
+        const result = await getCategories();
+
+        if (!active) {
+          return;
+        }
+
+        const categoryList = Array.isArray(result)
+          ? result
+          : result?.categories || [];
+
+        setCategories(categoryList);
+      } catch (error) {
+        if (active) {
+          setCategoriesError(error);
+        }
+      } finally {
+        if (active) {
+          setCategoriesLoading(false);
+        }
+      }
+    }
+
+    loadCategories();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -199,14 +200,12 @@ export default function ProductListing() {
       try {
         const result = await getProducts({
           search,
-          category: slug || "",
-          brands: brandsKey
-            ? brandsKey.split("\u0000")
-            : [],
+          categories: categoriesKey ? categoriesKey.split("\u0000") : [],
+          brands: brandsKey ? brandsKey.split("\u0000") : [],
           ...getPriceRange(price),
           sort,
           page,
-          limit: PAGE_SIZE
+          limit: PAGE_SIZE,
         });
 
         if (active) {
@@ -228,16 +227,7 @@ export default function ProductListing() {
     return () => {
       active = false;
     };
-  }, [
-    slug,
-    search,
-    price,
-    brandsKey,
-    sort,
-    page,
-    retryKey
-  ]);
-
+  }, [search, price, categoriesKey, brandsKey, sort, page, retryKey]);
 
   const pagination = data.pagination;
 
@@ -248,38 +238,33 @@ export default function ProductListing() {
 
   const isAuthError = getErrorStatus(error) === 401;
 
-  const hasActiveFilters = Boolean(
-    search || price || brandsKey || sort
-  );
+  const hasActiveFilters = Boolean(search || price || brandsKey || sort);
 
+  function handleCategoryChange(categorySlug, checked) {
+    const next = new URLSearchParams(searchParams);
 
+    const categories = new Set(next.getAll("category"));
+
+    if (checked) {
+      categories.add(categorySlug);
+    } else {
+      categories.delete(categorySlug);
+    }
+
+    next.delete("category");
+    next.delete("page");
+
+    [...categories].sort().forEach((value) => {
+      next.append("category", value);
+    });
+
+    setSearchParams(next);
+  }
   return (
     <main className="plp-page">
-
-
-      <nav
-        className="plp-breadcrumb"
-        aria-label="Breadcrumb"
-      >
-        <Link to="/">Home</Link>
-
-        <span aria-hidden="true">›</span>
-
-        <span aria-current="page">
-          {categoryName}
-        </span>
-      </nav>
-
       <div className="plp-layout">
-
-        <aside
-          className="plp-sidebar"
-          aria-labelledby="plp-filters-title"
-        >
-
-
+        <aside className="plp-sidebar" aria-labelledby="plp-filters-title">
           <div className="plp-sidebar-header">
-
             <button
               type="button"
               className="plp-filter-toggle"
@@ -289,17 +274,11 @@ export default function ProductListing() {
                 setFiltersOpen((previous) => !previous);
               }}
             >
-              <span
-                id="plp-filters-title"
-                className="plp-filter-title"
-              >
+              <span id="plp-filters-title" className="plp-filter-title">
                 Filters
               </span>
 
-              <span
-                className="plp-filter-chevron"
-                aria-hidden="true"
-              >
+              <span className="plp-filter-chevron" aria-hidden="true">
                 {filtersOpen ? "−" : "+"}
               </span>
             </button>
@@ -313,20 +292,64 @@ export default function ProductListing() {
                 Clear all
               </button>
             )}
-
           </div>
-
 
           <div
             id="plp-filter-content"
-            className={`plp-filter-content ${
-              filtersOpen ? "is-open" : ""
-            }`}
+            className={`plp-filter-content ${filtersOpen ? "is-open" : ""}`}
           >
+            <section className="plp-filter-section">
+              <button
+                type="button"
+                className="plp-filter-section-toggle"
+                aria-expanded={categoryOpen}
+                aria-controls="plp-category-options"
+                onClick={() => {
+                  setCategoryOpen((previous) => !previous);
+                }}
+              >
+                <span>Category</span>
 
+                <span aria-hidden="true">{categoryOpen ? "−" : "+"}</span>
+              </button>
+
+              <div
+                id="plp-category-options"
+                className="plp-filter-section-content"
+                hidden={!categoryOpen}
+              >
+                {categoriesLoading ? (
+                  <BrandFilterSkeleton />
+                ) : categoriesError ? (
+                  <div className="plp-filter-options">
+                    <p role="alert">Unable to load categories.</p>
+                  </div>
+                ) : (
+                  <div className="plp-filter-options">
+                    {categories.map(({ categoryId, name, slug }) => (
+                      <label
+                        key={categoryId || slug}
+                        className="plp-filter-option"
+                      >
+                        <input
+                          type="checkbox"
+                          name="category"
+                          value={slug}
+                          checked={selectedCategories.includes(slug)}
+                          onChange={(event) => {
+                            handleCategoryChange(slug, event.target.checked);
+                          }}
+                        />
+
+                        <span>{name}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
 
             <section className="plp-filter-section">
-
               <button
                 type="button"
                 className="plp-filter-section-toggle"
@@ -338,9 +361,7 @@ export default function ProductListing() {
               >
                 <span>Brand</span>
 
-                <span aria-hidden="true">
-                  {brandOpen ? "−" : "+"}
-                </span>
+                <span aria-hidden="true">{brandOpen ? "−" : "+"}</span>
               </button>
 
               <div
@@ -348,48 +369,33 @@ export default function ProductListing() {
                 className="plp-filter-section-content"
                 hidden={!brandOpen}
               >
-
                 {loading && brandOptions.length === 0 ? (
                   <BrandFilterSkeleton />
                 ) : (
                   <div className="plp-filter-options">
-
                     {brandOptions.map(({ name, count }) => (
-                      <label
-                        key={name}
-                        className="plp-filter-option"
-                      >
+                      <label key={name} className="plp-filter-option">
                         <input
                           type="checkbox"
                           name="brand"
                           value={name}
                           checked={selectedBrands.includes(name)}
                           onChange={(event) => {
-                            handleBrandChange(
-                              name,
-                              event.target.checked
-                            );
+                            handleBrandChange(name, event.target.checked);
                           }}
                         />
 
                         <span>{name}</span>
 
-                        <small className="plp-brand-count">
-                          ({count})
-                        </small>
+                        <small className="plp-brand-count">({count})</small>
                       </label>
                     ))}
-
                   </div>
                 )}
-
               </div>
-
             </section>
 
-
             <section className="plp-filter-section">
-
               <button
                 type="button"
                 className="plp-filter-section-toggle"
@@ -401,9 +407,7 @@ export default function ProductListing() {
               >
                 <span>Price</span>
 
-                <span aria-hidden="true">
-                  {priceOpen ? "−" : "+"}
-                </span>
+                <span aria-hidden="true">{priceOpen ? "−" : "+"}</span>
               </button>
 
               <div
@@ -411,14 +415,9 @@ export default function ProductListing() {
                 className="plp-filter-section-content"
                 hidden={!priceOpen}
               >
-
                 <div className="plp-filter-options">
-
                   {PRICE_OPTIONS.map((option) => (
-                    <label
-                      key={option.value}
-                      className="plp-filter-option"
-                    >
+                    <label key={option.value} className="plp-filter-option">
                       <input
                         type="radio"
                         name="price"
@@ -426,7 +425,7 @@ export default function ProductListing() {
                         checked={price === option.value}
                         onChange={() => {
                           updateFilters({
-                            price: option.value
+                            price: option.value,
                           });
                         }}
                       />
@@ -434,79 +433,50 @@ export default function ProductListing() {
                       <span>{option.label}</span>
                     </label>
                   ))}
-
                 </div>
-
               </div>
-
             </section>
-
           </div>
-
         </aside>
 
-
         <div className="plp-main">
-
-
           <div className="plp-header">
-
             <div className="plp-heading">
-
-              <h1>{categoryName}</h1>
+              <h1>Products</h1>
 
               {!loading && !error && (
                 <p className="plp-product-count">
                   {pagination?.total || 0} products
                 </p>
               )}
-
             </div>
 
             <div className="plp-sort">
-
-              <label htmlFor="plp-sort-select">
-                Sort by
-              </label>
+              <label htmlFor="plp-sort-select">Sort by</label>
 
               <select
                 id="plp-sort-select"
                 value={sort}
                 onChange={(event) => {
                   updateFilters({
-                    sort: event.target.value
+                    sort: event.target.value,
                   });
                 }}
               >
                 {SORT_OPTIONS.map((option) => (
-                  <option
-                    key={option.value}
-                    value={option.value}
-                  >
+                  <option key={option.value} value={option.value}>
                     {option.label}
                   </option>
                 ))}
               </select>
-
             </div>
-
           </div>
 
-
-          {loading && (
-            <ProductSkeleton count={PAGE_SIZE} />
-          )}
-
+          {loading && <ProductSkeleton count={PAGE_SIZE} />}
 
           {!loading && error && !isAuthError && (
-            <div
-              className="plp-error"
-              role="alert"
-            >
-              <p>
-                We couldn't load the products.
-                Please try again.
-              </p>
+            <div className="plp-error" role="alert">
+              <p>We couldn't load the products. Please try again.</p>
 
               <button
                 type="button"
@@ -520,105 +490,77 @@ export default function ProductListing() {
             </div>
           )}
 
+          {!loading && !error && data.products.length === 0 && (
+            <div className="plp-empty">
+              <h2>No products found</h2>
 
-          {!loading &&
-            !error &&
-            data.products.length === 0 && (
-              <div className="plp-empty">
+              <p>Try adjusting your search or filters.</p>
 
-                <h2>No products found</h2>
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={clearFilters}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
 
-                <p>
-                  Try adjusting your search or filters.
-                </p>
-
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  onClick={clearFilters}
-                >
-                  Clear filters
-                </button>
-
+          {!loading && !error && data.products.length > 0 && (
+            <>
+              <div className="plp-products-grid">
+                {data.products.map((product) => (
+                  <ProductCard key={product.productId} product={product} />
+                ))}
               </div>
-            )}
 
+              {totalPages > 1 && (
+                <nav className="plp-pagination" aria-label="Product pages">
+                  <span className="plp-pagination-info">
+                    Page {currentPage} of {totalPages}
+                  </span>
 
-          {!loading &&
-            !error &&
-            data.products.length > 0 && (
-              <>
+                  <div className="plp-pagination-actions">
+                    <button
+                      type="button"
+                      className="button button-sm plp-pagination-button"
+                      disabled={!pagination?.hasPreviousPage}
+                      onClick={() => {
+                        updateFilters({
+                          page: currentPage - 1,
+                        });
+                      }}
+                    >
+                      Previous
+                    </button>
 
-                <div className="plp-products-grid">
-
-                  {data.products.map((product) => (
-                    <ProductCard
-                      key={product.productId}
-                      product={product}
-                    />
-                  ))}
-
-                </div>
-
-
-                {totalPages > 1 && (
-                  <nav
-                    className="plp-pagination"
-                    aria-label="Product pages"
-                  >
-
-                    <span className="plp-pagination-info">
-                      Page {currentPage} of {totalPages}
+                    <span
+                      className="plp-pagination-current"
+                      aria-label={`Current page ${currentPage}`}
+                      aria-current="page"
+                    >
+                      {currentPage}
                     </span>
 
-                    <div className="plp-pagination-actions">
-
-                      <button
-                        type="button"
-                        className="button button-sm plp-pagination-button"
-                        disabled={!pagination?.hasPreviousPage}
-                        onClick={() => {
-                          updateFilters({
-                            page: currentPage - 1
-                          });
-                        }}
-                      >
-                        Previous
-                      </button>
-
-                      <span
-                        className="plp-pagination-current"
-                        aria-label={`Current page ${currentPage}`}
-                        aria-current="page"
-                      >
-                        {currentPage}
-                      </span>
-
-                      <button
-                        type="button"
-                        className="button button-sm plp-pagination-button"
-                        disabled={!pagination?.hasNextPage}
-                        onClick={() => {
-                          updateFilters({
-                            page: currentPage + 1
-                          });
-                        }}
-                      >
-                        Next
-                      </button>
-
-                    </div>
-
-                  </nav>
-                )}
-
-              </>
-            )}
-
+                    <button
+                      type="button"
+                      className="button button-sm plp-pagination-button"
+                      disabled={!pagination?.hasNextPage}
+                      onClick={() => {
+                        updateFilters({
+                          page: currentPage + 1,
+                        });
+                      }}
+                    >
+                      Next
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </>
+          )}
         </div>
-
       </div>
-
     </main>
   );
 }
