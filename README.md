@@ -330,7 +330,13 @@ Send these to **`graphql-admin` only**, with an Adobe IMS bearer token. The publ
         "defaultVariantId": "APL-IP17-BLK",
         "price": 89999,
         "offerPrice": 84999,
-        "gallery": [],
+        "gallery": [
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1b13e1f8e84159aece9302c466a96b0846021996c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_1ebde1040a802c1d4cf472c28d259a87b2e58907c.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_110f43de8da6cdbf60f574d59d876b0424611a36d.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_188a4e83946cd88faa6e7c93f25c2a7bd74098489.jpg?width=2000&format=webply&optimize=medium",
+          "https://main--ecommerce-eds--aravindbalaji-adb.aem.live/pages/products/mobiles/media_14c280cc8c81af0d6f8dcbdc97aba601a1e16ccd6.jpg?width=2000&format=webply&optimize=medium"
+        ],
         "specifications": [
           { "name": "Storage", "value": "128GB" }
         ]
