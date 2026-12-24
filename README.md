@@ -2,6 +2,8 @@
 
 Welcome to my Adobe I/O Application!
 
+Live URL: https://266146-aravindappbuilder-stage.adobeio-static.net/index.html 
+
 ## Setup
 
 - Populate the `.env` file in the project root and fill it as shown [below](#env)
@@ -86,104 +88,3 @@ and make sure you have the below config added
   } 
 ```
 
-
-db commands
-aio app add db  -  create db
-aio app db status - Show database status
-aio app db ping - Check database connection
-aio app db col list - List all collections
-aio app db col create users - Create a collection
-aio app db document find users "{}" - View documents in the users collection
-npm run deploy:local
-
-
-
-
-web-src/
-│
-├── public/
-│
-├── src/
-│   │
-│   ├── components/
-│   │   ├── common/
-│   │   │   ├── Header/
-│   │   │   │   ├── Header.js
-│   │   │   │   └── Header.css
-│   │   │   │
-│   │   │   ├── Footer/
-│   │   │   │   ├── Footer.js
-│   │   │   │   └── Footer.css
-│   │   │   │
-│   │   │   ├── Loader/
-│   │   │   ├── Button/
-│   │   │   └── Modal/
-│   │   │
-│   │   ├── products/
-│   │   │   ├── ProductCard.js
-│   │   │   ├── ProductGrid.js
-│   │   │   ├── ProductFilter.js
-│   │   │   ├── ProductSort.js
-│   │   │   ├── ProductSearch.js
-│   │   │   └── Pagination.js
-│   │   │
-│   │   └── cart/
-│   │       ├── CartItem.js
-│   │       └── CartSummary.js
-│   │
-│   ├── pages/
-│   │   ├── Home/
-│   │   │   └── Home.js
-│   │   │
-│   │   ├── Login/
-│   │   │   └── Login.js
-│   │   │
-│   │   ├── Register/
-│   │   │   └── Register.js
-│   │   │
-│   │   ├── Products/
-│   │   │   └── ProductListing.js
-│   │   │
-│   │   ├── ProductDetails/
-│   │   │   └── ProductDetails.js
-│   │   │
-│   │   └── Cart/
-│   │       └── Cart.js
-│   │
-│   ├── services/
-│   │   ├── api.js
-│   │   ├── authService.js
-│   │   ├── productService.js
-│   │   ├── categoryService.js
-│   │   └── graphqlService.js
-│   │
-│   ├── context/
-│   │   ├── AuthContext.js
-│   │   └── CartContext.js
-│   │
-│   ├── hooks/
-│   │   ├── useAuth.js
-│   │   └── useProducts.js
-│   │
-│   ├── utils/
-│   │   ├── constants.js
-│   │   └── helpers.js
-│   │
-│   ├── styles/
-│   │   ├── global.css
-│   │   └── variables.css
-│   │
-│   ├── design-system/
-│   ├── fonts/
-│   ├── html/
-│   ├── icons/
-│   │
-│   ├── config.json
-│   ├── exc-runtime.js
-│   ├── index.css
-│   ├── index.js
-│   └── utils.js
-│
-├── test/
-├── package.json
-└── README.md
