@@ -97,7 +97,6 @@ A responsive e-commerce QuickKart built with **React** and **Adobe App Builder**
 
 - Registration and login with application-level JWT authentication
 - Authenticated profile retrieval
-- Category listing and ordering
 - Product listing with search/filter/sort inputs, pagination and brand facets
 - Product detail pages with image galleries and specifications
 - Reusable UI components, loading skeletons, notifications, and a shared design system
