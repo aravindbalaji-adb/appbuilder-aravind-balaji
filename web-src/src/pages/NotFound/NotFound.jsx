@@ -39,7 +39,7 @@ export default function NotFound() {
           <Button
             type="button"
             variant="secondary"
-            onClick={() => navigate("/category/mobiles")}
+            onClick={() => navigate("/products")}
           >
             Explore Products
           </Button>

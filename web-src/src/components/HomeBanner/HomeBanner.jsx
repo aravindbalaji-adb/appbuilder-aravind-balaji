@@ -12,7 +12,7 @@ export default function HomeBanner() {
   return (
     <section className='home-banner'>
       <Link
-        to='/category/mobiles'
+        to='/products'
         className='home-banner-link'
         aria-label='Shop latest smartphones'
       >
