@@ -1,4 +1,4 @@
-const TOKEN_COOKIE = "quickkart_auth";
+const TOKEN_COOKIE = "access_token";
 
 export function setAuthCookie(token) {
   if (!token || typeof token !== "string") {
