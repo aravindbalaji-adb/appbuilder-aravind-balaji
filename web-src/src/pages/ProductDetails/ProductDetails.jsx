@@ -28,7 +28,6 @@ export default function ProductDetails() {
   const [error, setError] = useState(null);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
-
   const galleryCloseRef = useRef(null);
   const galleryTriggerRef = useRef(null);
   const VISIBLE_THUMBNAILS = 5;
@@ -129,9 +128,11 @@ export default function ProductDetails() {
   return (
     <main className="pdp-page">
       <nav className="pdp-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/">Home</Link>
+        <Link to="/">Products</Link>
         <span aria-hidden="true">›</span>
-        <Link to={`/category/${category}`}>{category}</Link>
+        <Link to={`/products?category=${encodeURIComponent(category)}`}>
+          {category}
+        </Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{product.name}</span>
       </nav>
@@ -218,9 +219,7 @@ export default function ProductDetails() {
             </Button>
           </div>
 
-          <p className="pdp-action-note">
-            Purchase options are coming soon.
-          </p>
+          <p className="pdp-action-note">Purchase options are coming soon.</p>
         </section>
       </div>
 
