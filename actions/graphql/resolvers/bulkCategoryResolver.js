@@ -10,11 +10,15 @@ const {
 } = require('../../utils/db')
 
 const {
-  validateRequest
-} = require('../../utils/validation')
+  validateCategories
+} = require('../../utils/validators/categoryValidator')
+
+/* ========================================
+   BULK ADD CATEGORIES
+======================================== */
 
 async function bulkAddCategories(parent, args, context) {
-  const params = context.params
+  const params = context.params || {}
 
   const logger = Core.Logger('graphql-bulk-category', {
     level: params.LOG_LEVEL || 'info'
@@ -22,23 +26,19 @@ async function bulkAddCategories(parent, args, context) {
 
   const categories = args.categories || []
 
+  /* ========================================
+     VALIDATE CATEGORIES
+  ======================================== */
 
-  const validationError = validateRequest(
-    'category',
-    {
-      ...params,
-      categories
-    },
-    logger,
-    {}
-  )
+  const validationErrors = validateCategories(categories)
 
-  if (validationError) {
+  if (validationErrors.length > 0) {
     throw new GraphQLError(
-      'Invalid category data',
+      validationErrors[0],
       {
         extensions: {
-          code: 'BAD_USER_INPUT'
+          code: 'BAD_USER_INPUT',
+          details: validationErrors
         }
       }
     )
@@ -47,6 +47,9 @@ async function bulkAddCategories(parent, args, context) {
   let connection
 
   try {
+    /* ======================================
+       PREPARE DOCUMENTS
+    ====================================== */
 
     const now = new Date().toISOString()
 
@@ -54,18 +57,27 @@ async function bulkAddCategories(parent, args, context) {
       categoryId: category.categoryId.trim(),
       name: category.name.trim(),
       slug: category.slug.trim(),
+
       title: category.title || '',
       description: category.description || '',
       path: category.path || '',
       imageUrl: category.imageUrl || '',
+
       sortOrder: Number(category.sortOrder),
+
       createdAt: now,
       updatedAt: now
     }))
 
+    /* ======================================
+       CONNECT DATABASE
+    ====================================== */
 
     connection = await connectDB(params)
 
+    /* ======================================
+       INSERT CATEGORIES
+    ====================================== */
 
     await addDocumentsToCollection(
       connection,
@@ -85,8 +97,12 @@ async function bulkAddCategories(parent, args, context) {
 
   } catch (error) {
     logger.error(
-      `Category insertion failed: ${error.message}`
+      `Category insertion failed: ${error.stack || error.message}`
     )
+
+    if (error instanceof GraphQLError) {
+      throw error
+    }
 
     throw new GraphQLError(
       'Unable to add categories',
@@ -99,11 +115,13 @@ async function bulkAddCategories(parent, args, context) {
 
   } finally {
     if (connection) {
-      await connection.close().catch(error => {
+      try {
+        await connection.close()
+      } catch (error) {
         logger.error(
           `Database close failed: ${error.message}`
         )
-      })
+      }
     }
   }
 }
