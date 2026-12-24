@@ -210,7 +210,11 @@ Stage endpoints used in this project:
 - Customer GraphQL: `https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/graphql`
 - Admin GraphQL: `https://266146-aravindappbuilder-stage.adobeio-static.net/api/v1/web/AppBuilder/graphql-admin`
 
-Both endpoints accept HTTP `POST` with `Content-Type: application/json` and a JSON object containing `query` and optional `variables`/`operationName`. Public registration and login do not need an application JWT. For protected customer operations, use `Authorization: Bearer <QUICKKART_JWT>` according to the existing middleware. The admin endpoint requires `Authorization: Bearer <ADOBE_IMS_ACCESS_TOKEN>` and appropriate catalog-write authorization.
+Both endpoints accept HTTP POST requests with Content-Type: application/json and a JSON body containing query and optional variables or operationName.
+
+Public registration and login do not require an application JWT. For protected customer operations, use Authorization: Bearer <QUICKKART_JWT>. The application's authentication middleware will validate user token before executing protected resolvers.
+
+The Admin GraphQL endpoint requires Authorization: Bearer <ADOBE_IMS_ACCESS_TOKEN>, which is automatically validated by Adobe IMS through require-adobe-auth: true. Appropriate catalog-write authorization must also be enforced.
 
 ### 1. Register
 
